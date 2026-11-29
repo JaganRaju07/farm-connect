@@ -70,11 +70,7 @@ async function runTests() {
       consumerLon: 77.5946,
       items: [{
         productId: PRODUCT_ID,
-        name: 'Test Product',
-        quantity: orderQty,
-        unit: 'kg',
-        price: 40,
-        farmerId: FARMER_ID
+        quantity: orderQty
       }],
       deliveryAddress: 'Test Address, Jayanagar',
       deliveryCity: 'Bengaluru',
@@ -130,7 +126,7 @@ async function runTests() {
     const cancelOrder2 = await placeOrder({
       consumerId: CONSUMER_ID,
       consumerLat: 12.9716, consumerLon: 77.5946,
-      items: [{ productId: PRODUCT_ID, name: 'Test', quantity: 1, unit: 'kg', price: 40, farmerId: FARMER_ID }],
+      items: [{ productId: PRODUCT_ID, quantity: 1 }],
       deliveryAddress: 'Test', deliveryCity: 'Bengaluru', deliveryPincode: '560041'
     });
 

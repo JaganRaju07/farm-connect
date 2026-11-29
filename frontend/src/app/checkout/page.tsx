@@ -72,11 +72,7 @@ function CheckoutContent() {
     try {
       const orderItems = items.map(i => ({
         productId: i.product.id,
-        name: i.product.name,
         quantity: i.quantity,
-        unit: i.product.unit,
-        price: i.product.price,
-        farmerId: i.product.farmerId,
       }));
 
       const order = await placeOrder({
@@ -84,18 +80,26 @@ function CheckoutContent() {
         deliveryAddress: address,
         deliveryCity: city,
         deliveryPincode: pincode,
-        latitude,
-        longitude,
+        consumerLat: latitude,
+        consumerLon: longitude,
         consumerNotes: notes || undefined,
       });
 
       clearCart();
-      success('Order placed successfully!');
+      success(`Order placed successfully! Confirmed total: ${formatPrice(Number(order.total_amount))}`);
       router.push(`/orders/${order.id}?placed=true`);
       // Intentionally NOT resetting loading/isSubmittingRef here.
       // We want the button to remain disabled and spinning while Next.js transitions routes.
     } catch (err: any) {
-      setError(err.response?.data?.error?.message || 'Failed to place order.');
+      const status = err.response?.status;
+      const code = err.response?.data?.error?.code;
+      if (status === 401) {
+        setError('Your session has expired. Please sign in again.');
+      } else if (code === 'INSUFFICIENT_STOCK') {
+        setError(err.response?.data?.error?.message || 'Insufficient stock for one or more items.');
+      } else {
+        setError(err.response?.data?.error?.message || 'Failed to place order.');
+      }
       isSubmittingRef.current = false;
       setLoading(false);
     }

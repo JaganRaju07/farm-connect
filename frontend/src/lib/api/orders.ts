@@ -6,11 +6,7 @@ const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api/v
 
 export interface OrderItem {
   productId: number;
-  name: string;
   quantity: number;
-  unit: string;
-  price: number;
-  farmerId: number;
 }
 
 export interface PlaceOrderData {
@@ -18,8 +14,8 @@ export interface PlaceOrderData {
   deliveryAddress: string;
   deliveryCity: string;
   deliveryPincode: string;
-  latitude: number;
-  longitude: number;
+  consumerLat: number;
+  consumerLon: number;
   consumerNotes?: string;
 }
 

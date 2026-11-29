@@ -123,7 +123,7 @@ The mounted route list is in `backend/src/app.js`.
 
 UNCLEAR: `frontend/.env.local` declares port `4000`, while `frontend/src/lib/api-client.ts` and `frontend/src/lib/api.ts` default to port `5000`. The effective port depends on environment loading and deployment configuration.
 
-## 7. Authentication Flow
+## 7.Authentication Flow
 
 1. The frontend authenticates through backend auth routes.
 2. The backend issues a JWT.
@@ -224,8 +224,7 @@ The consumer and farmer login pages use the same two-step OTP flow. The UI sends
      "userType": "consumer",
      "action": "login"
    }
-   ```
-
+   
    The farmer page sends `"userType": "farmer"`.
 3. `backend/src/app.js` mounts the auth router at `/api/v1/auth`. JSON parsing and input sanitization run before route handling.
 4. `backend/src/routes/auth.routes.js` validates the phone, `userType`, and `action`, then dispatches to `sendOTP` in `src/controllers/authController.js`. This is a legacy-root controller imported by the active backend route.

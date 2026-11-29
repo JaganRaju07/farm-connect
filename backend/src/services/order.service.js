@@ -48,7 +48,7 @@
 
 const db = require('../config/database');
 const { calculateDistance } = require('./location.service');
-const { createNotification, notifyOrderStatusChange } = require('./notification.service');
+const { notifyOrderStatusChange } = require('./notification.service');
 
 // ============================================================
 // VALID STATUS TRANSITIONS
@@ -124,102 +124,184 @@ async function placeOrder(orderData) {
     consumerNotes,
   } = orderData;
 
-  // Validate that all items belong to the same farmer
-  // (MVP constraint: one order = one farmer, simplifies delivery coordination)
-  const uniqueFarmerIds = [...new Set(items.map((i) => i.farmerId))];
-  if (uniqueFarmerIds.length > 1) {
-    throw new Error(
-      'All items in one order must come from the same farmer. ' +
-      'Please place separate orders for different farmers.'
-    );
+  const validationError = (message, code = 'ORDER_VALIDATION_FAILED', statusCode = 400) =>
+    Object.assign(new Error(message), { code, statusCode });
+
+  if (!Number.isInteger(consumerId) || consumerId <= 0) {
+    throw validationError('A valid consumer identity is required.', 'INVALID_IDENTITY', 401);
   }
-  const farmerId = uniqueFarmerIds[0];
+  if (!Array.isArray(items) || items.length === 0) {
+    throw validationError('At least one order item is required.', 'INVALID_ITEMS');
+  }
+  if (items.length > 50) {
+    throw validationError('The order contains too many items.', 'INVALID_ITEMS');
+  }
 
-  // db.executeTransaction wraps everything in BEGIN ... COMMIT / ROLLBACK
-  // (this helper must exist in your database.js config – see note below)
+  const normalizedItems = [];
+  const seenProductIds = new Set();
+  for (const item of items) {
+    if (!item || typeof item !== 'object' || Array.isArray(item)) {
+      throw validationError('Each order item must be a valid object.', 'INVALID_ITEM');
+    }
+    if (!Number.isInteger(item.productId) || item.productId <= 0) {
+      throw validationError('Each order item must include a valid product identifier.', 'INVALID_PRODUCT_ID');
+    }
+    if (seenProductIds.has(item.productId)) {
+      throw validationError('Duplicate products are not allowed in an order.', 'DUPLICATE_ITEM');
+    }
+    seenProductIds.add(item.productId);
+    if (!Number.isInteger(item.quantity) || item.quantity <= 0) {
+      throw validationError('Quantity must be a positive whole number.', 'INVALID_QUANTITY');
+    }
+    if (item.quantity > 100) {
+      throw validationError('Quantity exceeds the maximum allowed per item (100).', 'QUANTITY_LIMIT_EXCEEDED');
+    }
+    normalizedItems.push({ productId: item.productId, quantity: item.quantity });
+  }
+  normalizedItems.sort((a, b) => a.productId - b.productId);
+
+  const lat = Number(consumerLat);
+  const lon = Number(consumerLon);
+  if (!Number.isFinite(lat) || lat < -90 || lat > 90 ||
+      !Number.isFinite(lon) || lon < -180 || lon > 180) {
+    throw validationError('A valid delivery location is required.', 'INVALID_LOCATION');
+  }
+  if (typeof deliveryAddress !== 'string' || deliveryAddress.trim().length < 3 ||
+      deliveryAddress.trim().length > 500) {
+    throw validationError('A valid delivery address is required.', 'INVALID_ADDRESS');
+  }
+  if (typeof deliveryCity !== 'string' || deliveryCity.trim().length < 2 ||
+      deliveryCity.trim().length > 100) {
+    throw validationError('A valid delivery city is required.', 'INVALID_CITY');
+  }
+  if (deliveryPincode !== undefined && deliveryPincode !== null &&
+      deliveryPincode !== '' && !/^\d{6}$/.test(String(deliveryPincode))) {
+    throw validationError('Delivery pincode must contain 6 digits.', 'INVALID_PINCODE');
+  }
+  if (consumerNotes !== undefined && consumerNotes !== null &&
+      (typeof consumerNotes !== 'string' || consumerNotes.length > 500)) {
+    throw validationError('Consumer notes must be text with at most 500 characters.', 'INVALID_NOTES');
+  }
+
   return await db.executeTransaction(async (client) => {
+    const consumerResult = await client.query(
+      'SELECT id FROM consumers WHERE id = $1 AND is_active = TRUE',
+      [consumerId]
+    );
+    if (consumerResult.rows.length === 0) {
+      throw validationError('The authenticated consumer account is invalid or inactive.', 'INVALID_IDENTITY', 403);
+    }
 
-    // ── STEP 1: Validate and lock stock for every item ────────────────
-    // FOR UPDATE locks the row. Any other transaction that tries to SELECT
-    // this same product row will WAIT until our transaction finishes.
-    // This prevents the race condition described above.
-    for (const item of items) {
+    let farmerId = null;
+    const authoritativeItems = [];
+    let subtotalCents = 0;
+
+    // Lock product rows in a deterministic order while validating stock.
+    for (const item of normalizedItems) {
       const stockResult = await client.query(
-        `SELECT id, stock_available, farmer_id, name
-         FROM products
-         WHERE id = $1
+        `SELECT p.id, p.stock_available, p.farmer_id, p.name, p.unit,
+                p.price, p.minimum_order_quantity, p.is_active,
+                f.latitude, f.longitude, f.is_active AS farmer_is_active,
+                f.is_verified, f.verification_status
+         FROM products p
+         JOIN farmers f ON f.id = p.farmer_id
+         WHERE p.id = $1
          FOR UPDATE`,
         [item.productId]
       );
 
       if (stockResult.rows.length === 0) {
-        throw new Error(`Product with id ${item.productId} does not exist.`);
+        throw validationError(`Product ${item.productId} does not exist.`, 'PRODUCT_NOT_FOUND', 404);
       }
 
       const product = stockResult.rows[0];
+      if (!product.is_active) {
+        throw validationError(`"${product.name}" is not available for ordering.`, 'PRODUCT_UNAVAILABLE', 409);
+      }
+      if (!product.farmer_is_active || !product.is_verified ||
+          product.verification_status !== 'approved') {
+        throw validationError(`"${product.name}" is not available for ordering.`, 'PRODUCT_UNAVAILABLE', 409);
+      }
+      if (farmerId !== null && Number(product.farmer_id) !== farmerId) {
+        throw validationError(
+          'All items in one order must come from the same farmer.',
+          'MIXED_FARMERS'
+        );
+      }
+      farmerId = Number(product.farmer_id);
 
-      if (product.farmer_id !== farmerId) {
-        throw new Error(
-          `Product "${product.name}" does not belong to the specified farmer.`
+      const minimumQuantity = Number.isInteger(Number(product.minimum_order_quantity))
+        ? Math.max(1, Number(product.minimum_order_quantity))
+        : 1;
+      if (item.quantity < minimumQuantity) {
+        throw validationError(
+          `Minimum quantity for "${product.name}" is ${minimumQuantity}.`,
+          'MINIMUM_QUANTITY'
+        );
+      }
+      if (Number(product.stock_available) < item.quantity) {
+        throw validationError(
+          `Insufficient stock for "${product.name}". Available: ${product.stock_available}, Requested: ${item.quantity}.`,
+          'INSUFFICIENT_STOCK',
+          409
         );
       }
 
-      if (product.stock_available < item.quantity) {
-        throw new Error(
-          `Insufficient stock for "${product.name}". ` +
-          `Available: ${product.stock_available} ${item.unit}, ` +
-          `Requested: ${item.quantity} ${item.unit}.`
-        );
+      const priceText = String(product.price);
+      if (!/^\d+(?:\.\d{1,2})?$/.test(priceText)) {
+        throw validationError('The product price is invalid.', 'INVALID_PRODUCT_PRICE', 500);
       }
+      const [whole, fraction = ''] = priceText.split('.');
+      const priceCents = Number(whole) * 100 + Number((fraction + '00').slice(0, 2));
+      subtotalCents += priceCents * item.quantity;
+      authoritativeItems.push({
+        productId: Number(product.id),
+        name: product.name,
+        quantity: item.quantity,
+        unit: product.unit,
+        price: (priceCents / 100).toFixed(2),
+        farmerId: Number(product.farmer_id)
+      });
     }
 
-    // ── STEP 2: Get farmer GPS to calculate delivery distance ─────────
     const farmerResult = await client.query(
       'SELECT latitude, longitude FROM farmers WHERE id = $1',
       [farmerId]
     );
-
     if (farmerResult.rows.length === 0) {
-      throw new Error(`Farmer with id ${farmerId} not found.`);
+      throw validationError('The farmer for this order is unavailable.', 'FARMER_UNAVAILABLE', 409);
+    }
+    const farmerLatitude = parseFloat(farmerResult.rows[0].latitude);
+    const farmerLongitude = parseFloat(farmerResult.rows[0].longitude);
+    if (!Number.isFinite(farmerLatitude) || !Number.isFinite(farmerLongitude)) {
+      throw validationError('The farmer location is unavailable.', 'FARMER_LOCATION_INVALID', 409);
     }
 
-    const farmerLat = parseFloat(farmerResult.rows[0].latitude);
-    const farmerLon = parseFloat(farmerResult.rows[0].longitude);
+    const deliveryDistanceKm = calculateDistance(farmerLatitude, farmerLongitude, lat, lon);
 
-    // calculateDistance is our JS Haversine implementation from location.service.js
-    const deliveryDistanceKm = calculateDistance(
-      farmerLat, farmerLon,
-      consumerLat, consumerLon
-    );
-
-    // ── STEP 3: Reduce stock ──────────────────────────────────────────
-    // Only runs AFTER stock validation passes for ALL items.
-    // WHY: If we reduced stock item-by-item and the 3rd item had insufficient
-    // stock, we'd need to manually roll back the first two. The transaction
-    // handles this for us – but we still validate all items first to give the
-    // consumer a single, complete error message rather than one-at-a-time.
-    for (const item of items) {
-      await client.query(
+    for (const item of normalizedItems) {
+      const updateResult = await client.query(
         `UPDATE products
-         SET stock_available = stock_available - $1
-         WHERE id = $2`,
+         SET stock_available = stock_available - $1,
+             updated_at = CURRENT_TIMESTAMP
+         WHERE id = $2
+           AND is_active = TRUE
+           AND stock_available >= $1`,
         [item.quantity, item.productId]
       );
+      if (updateResult.rowCount === 0) {
+        throw validationError('Insufficient stock for this order.', 'INSUFFICIENT_STOCK', 409);
+      }
     }
 
-    // ── STEP 4: Calculate order totals ────────────────────────────────
-    const subtotal = items.reduce(
-      (sum, item) => sum + item.price * item.quantity,
-      0
-    );
+    const deliveryFeeCents = (30 + Math.ceil(deliveryDistanceKm) * 5) * 100;
+    const totalCents = subtotalCents + deliveryFeeCents;
+    const formatCents = (cents) =>
+      `${Math.floor(cents / 100)}.${String(cents % 100).padStart(2, '0')}`;
+    const subtotal = formatCents(subtotalCents);
+    const deliveryFee = formatCents(deliveryFeeCents);
+    const totalAmount = formatCents(totalCents);
 
-    // Delivery fee: ₹30 base + ₹5 per km (rounded up to nearest km)
-    // WHY ceil: Avoids fractional fees (cleaner UX). A 2.3 km delivery
-    // costs the same as a 3 km delivery.
-    const deliveryFee = 30 + Math.ceil(deliveryDistanceKm) * 5;
-    const totalAmount = subtotal + deliveryFee;
-
-    // ── STEP 5: Create the order record ──────────────────────────────
     const orderNumber = generateOrderNumber();
 
     const orderResult = await client.query(
@@ -238,22 +320,27 @@ async function placeOrder(orderData) {
        )
        RETURNING *`,
       [
-        orderNumber, consumerId, farmerId, JSON.stringify(items),
+        orderNumber, consumerId, farmerId, JSON.stringify(authoritativeItems),
         subtotal, deliveryFee, totalAmount,
-        consumerLat, consumerLon,
-        deliveryAddress, deliveryCity, deliveryPincode || null,
+        lat, lon,
+        deliveryAddress.trim(), deliveryCity.trim(), deliveryPincode ? String(deliveryPincode) : null,
         deliveryDistanceKm, consumerNotes || null,
       ]
     );
 
-    await createNotification(
-      farmerId, 'farmer',
-      'New Order Received',
-      `New order #${orderNumber} placed by a customer. Please confirm.`,
-      'order_placed', orderResult.rows[0].id, 'order'
+    await client.query(
+      `INSERT INTO notifications
+       (user_id, user_type, title, message, notification_type, related_id, related_type, action_url)
+       VALUES ($1, 'farmer', $2, $3, 'order_placed', $4, 'order', $5)`,
+      [
+        farmerId,
+        'New Order Received',
+        `New order #${orderNumber} placed by a customer. Please confirm.`,
+        orderResult.rows[0].id,
+        `/orders/${orderResult.rows[0].id}`
+      ]
     );
 
-    // COMMIT happens automatically when executeTransaction resolves successfully.
     return orderResult.rows[0];
   });
 }
