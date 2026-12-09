@@ -119,9 +119,9 @@ export default function LocalFarmNetwork() {
                   </div>
                   <div className="flex items-center justify-between">
                     <span className="text-foreground-muted flex items-center gap-1.5">
-                      <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" /> Emissions:
+                      <ShieldCheck className="w-3.5 h-3.5 text-primary-700 dark:text-emerald-400" /> Emissions:
                     </span>
-                    <span className="font-semibold text-emerald-600 dark:text-emerald-400">{tier.emissionReduction}</span>
+                    <span className="font-semibold text-primary-700 dark:text-emerald-400">{tier.emissionReduction}</span>
                   </div>
                 </div>
               </button>

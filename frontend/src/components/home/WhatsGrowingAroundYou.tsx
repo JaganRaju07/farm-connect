@@ -128,7 +128,7 @@ export default function WhatsGrowingAroundYou({
                   </div>
                   <div className="flex justify-between">
                     <span>Freshness:</span>
-                    <span className="text-emerald-600 dark:text-emerald-400 font-semibold">{cat.shelfLife}</span>
+                    <span className="text-primary-700 dark:text-emerald-400 font-semibold">{cat.shelfLife}</span>
                   </div>
                 </div>
               </div>
