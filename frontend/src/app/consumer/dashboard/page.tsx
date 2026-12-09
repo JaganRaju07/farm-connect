@@ -109,7 +109,7 @@ function ConsumerDashboardContent() {
             <button type="button" onClick={() => setRetryCount(count => count + 1)} className="btn-secondary min-h-11 px-4">
               Try again
             </button>
-            <Link href="/marketplace" className="inline-flex min-h-11 items-center justify-center rounded-lg bg-primary-700 px-4 font-semibold text-white hover:bg-primary-800 dark:bg-primary-400 dark:text-earth-950 dark:hover:bg-primary-300">
+            <Link href="/marketplace" className="inline-flex min-h-11 items-center justify-center rounded-lg bg-primary-700 px-4 font-semibold text-white hover:bg-primary-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:bg-primary-400 dark:text-background dark:hover:bg-primary-300">
               Browse nearby produce
             </Link>
           </div>
@@ -131,7 +131,7 @@ function ConsumerDashboardContent() {
             </h1>
             <p className="mt-2 text-foreground-secondary">Recent orders and account activity.</p>
           </div>
-          <Link href="/marketplace" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-primary-700 px-5 font-semibold text-white hover:bg-primary-800 dark:bg-primary-400 dark:text-earth-950 dark:hover:bg-primary-300">
+          <Link href="/marketplace" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-primary-700 px-5 font-semibold text-white hover:bg-primary-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:bg-primary-400 dark:text-background dark:hover:bg-primary-300">
               <ShoppingBag className="h-5 w-5" aria-hidden="true" />
               Browse nearby produce
             </Link>
@@ -144,8 +144,8 @@ function ConsumerDashboardContent() {
             
             <div className="card p-6 flex flex-col justify-between">
               <div className="flex items-start justify-between">
-                <div className="p-3 bg-blue-50 dark:bg-blue-900/30 rounded-xl border border-blue-100 dark:border-blue-800 transition-colors">
-                  <Package className="w-6 h-6 text-blue-700 dark:text-blue-400" />
+                <div className="rounded-xl border border-primary-100 bg-primary-50 p-3 transition-colors dark:border-primary-800 dark:bg-primary-900/30">
+                  <Package className="h-6 w-6 text-primary-700 dark:text-primary-400" aria-hidden="true" />
                 </div>
               </div>
               <div className="mt-6">
@@ -156,8 +156,8 @@ function ConsumerDashboardContent() {
 
             <div className="card p-6 flex flex-col justify-between">
               <div className="flex items-start justify-between">
-                <div className="p-3 bg-amber-50 dark:bg-amber-900/30 rounded-xl border border-amber-100 dark:border-amber-800 transition-colors">
-                  <Clock className="w-6 h-6 text-amber-700 dark:text-amber-400" />
+                <div className="rounded-xl border border-accent-100 bg-accent-50 p-3 transition-colors dark:border-accent-800 dark:bg-accent-900/30">
+                  <Clock className="h-6 w-6 text-accent-700 dark:text-accent-400" aria-hidden="true" />
                 </div>
               </div>
               <div className="mt-6">

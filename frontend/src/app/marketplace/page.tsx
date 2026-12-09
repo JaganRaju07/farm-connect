@@ -255,7 +255,7 @@ function MarketplaceContent() {
           <button
             onClick={() => setQuickFilter('nearby')}
             aria-pressed={quickFilter === 'nearby'}
-            className={`min-h-11 whitespace-nowrap px-4 rounded-full text-sm font-semibold transition-colors border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 ${quickFilter === 'nearby' ? 'bg-primary-700 text-white dark:bg-primary-400 dark:text-earth-950 border-control-boundary' : 'bg-surface text-foreground-secondary border-control-boundary hover:bg-surface-muted'}`}
+            className={`min-h-11 whitespace-nowrap px-4 rounded-full text-sm font-semibold transition-colors border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 ${quickFilter === 'nearby' ? 'bg-primary-700 text-white dark:bg-primary-400 dark:text-background border-control-boundary' : 'bg-surface text-foreground-secondary border-control-boundary hover:bg-surface-muted'}`}
           >
             Nearby (5 km)
           </button>
@@ -293,7 +293,7 @@ function MarketplaceContent() {
             {(appliedFilters.minPrice || appliedFilters.maxPrice) && (
               <Badge variant="info" className="pl-3 pr-1 py-1 text-sm rounded-lg gap-1.5">
                 ₹{appliedFilters.minPrice || '0'} - ₹{appliedFilters.maxPrice || 'Any'}
-                <button onClick={() => { setFilters(prev => ({ ...prev, minPrice: '', maxPrice: '' })); setAppliedFilters(prev => ({ ...prev, minPrice: '', maxPrice: '' })); }} className="flex h-11 w-11 items-center justify-center rounded-md p-1 transition-colors hover:bg-blue-200 hover:text-blue-800 dark:hover:bg-blue-900/50 dark:hover:text-blue-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"><X className="w-3.5 h-3.5" /></button>
+                <button onClick={() => { setFilters(prev => ({ ...prev, minPrice: '', maxPrice: '' })); setAppliedFilters(prev => ({ ...prev, minPrice: '', maxPrice: '' })); }} className="flex h-11 w-11 items-center justify-center rounded-md p-1 transition-colors hover:bg-surface-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"><X className="w-3.5 h-3.5" /></button>
               </Badge>
             )}
             <button 
@@ -312,7 +312,7 @@ function MarketplaceContent() {
             {loadError ? (
               <div role="alert" className="card flex flex-col items-start gap-4 p-6">
                 <div className="flex items-start gap-3">
-                  <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-red-600" aria-hidden="true" />
+                  <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-red-600 dark:text-red-400" aria-hidden="true" />
                   <div>
                     <h3 className="font-semibold text-foreground">We couldn’t load nearby produce.</h3>
                     <p className="mt-1 text-sm text-foreground-secondary">Try again to reload the nearby listings.</p>
@@ -386,7 +386,7 @@ function MarketplaceContent() {
                             {product.stockAvailable > 0 ? `${product.stockAvailable} ${product.unit} available` : 'Out of stock'}
                           </span>
                           {harvestStamp && (
-                            <span className="inline-flex items-center rounded-md border border-accent-500 bg-accent-300 px-2.5 py-1 text-xs font-semibold text-primary-600 dark:border-accent-500 dark:bg-accent-300 dark:text-earth-950">
+                            <span className="inline-flex items-center rounded-md border border-accent-500 bg-accent-300 px-2.5 py-1 text-xs font-semibold text-primary-600 dark:border-accent-500 dark:bg-accent-300 dark:text-background">
                               {harvestStamp}
                             </span>
                           )}
@@ -402,8 +402,8 @@ function MarketplaceContent() {
           <section className={viewMode === 'grid' ? 'hidden lg:sticky lg:top-24 lg:block' : 'block lg:sticky lg:top-24'}>
             <h2 className="sr-only">Map of nearby farms</h2>
             {loadError && (
-              <div role="alert" className="mb-3 flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 p-4 text-red-800 lg:hidden">
-                <AlertCircle className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
+              <div role="alert" className="mb-3 flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 p-4 text-red-800 dark:border-red-900/50 dark:bg-red-950 dark:text-red-200 lg:hidden">
+                <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-red-700 dark:text-red-300" aria-hidden="true" />
                 <div>
                   <p className="font-semibold">We couldn’t load nearby produce.</p>
                   <p className="mt-1 text-sm">Try again to reload the nearby listings.</p>

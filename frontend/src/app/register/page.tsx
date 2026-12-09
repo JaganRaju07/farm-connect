@@ -6,8 +6,7 @@ import Link from 'next/link';
 import axios from 'axios';
 import { useAuth } from '@/context/AuthContext';
 import { useToast } from '@/context/ToastContext';
-import { Sprout, ArrowRight, Loader2, Leaf, ShieldCheck, MapPin } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { Sprout, ArrowRight, Loader2 } from 'lucide-react';
 import Button from '@/components/ui/button';
 import Input from '@/components/ui/Input';
 
@@ -85,7 +84,7 @@ export default function ConsumerRegisterPage() {
       success('Verification code sent successfully');
       fetchDemoOtp(formData.phone);
     } catch (err: any) {
-      setError(err.response?.data?.error?.message || err.response?.data?.message || 'Failed to send OTP. Try again.');
+      setError(err.response?.data?.error?.message || err.response?.data?.message || 'We couldn’t send a code. Check the number and try again.');
     } finally {
       setLoading(false);
     }
@@ -108,7 +107,7 @@ export default function ConsumerRegisterPage() {
       success('Registration successful! Welcome to Farm Connect.');
       router.push('/complete-profile');
     } catch (err: any) {
-      setError(err.response?.data?.error?.message || err.response?.data?.message || 'Invalid OTP. Try again.');
+      setError(err.response?.data?.error?.message || err.response?.data?.message || 'That code wasn’t accepted. Check it and try again.');
       setOtp(['', '', '', '', '', '']);
       otpRefs.current[0]?.focus();
       setLoading(false);
@@ -163,7 +162,7 @@ export default function ConsumerRegisterPage() {
       success('Verification code resent');
       fetchDemoOtp(formData.phone);
     } catch {
-      setError('Failed to resend OTP');
+      setError('We couldn’t resend the code. Wait a moment, then try again.');
     }
   };
 
@@ -174,78 +173,14 @@ export default function ConsumerRegisterPage() {
   }, [step]);
 
   return (
-    <div className="min-h-screen w-full flex flex-col lg:flex-row items-stretch bg-background p-0 font-sans transition-colors duration-200">
-      
-      {/* ── Left Side: Beautiful Visual ── */}
-      <div className="hidden lg:flex w-[45%] bg-primary-950 relative overflow-hidden flex-col justify-between p-16 shadow-2xl z-10">
-        <div className="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 bg-primary-600 rounded-full blur-3xl opacity-40 mix-blend-multiply" />
-        <div className="absolute bottom-0 left-0 -ml-20 -mb-20 w-96 h-96 bg-accent-500 rounded-full blur-[100px] opacity-20 mix-blend-multiply" />
-        <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1542838132-92c53300491e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80')] opacity-10 mix-blend-overlay object-cover" />
-
-        <div className="relative z-10">
-          <Link href="/" className="inline-flex items-center gap-2 text-white group">
-            <div className="bg-white/10 p-2.5 rounded-xl backdrop-blur-sm group-hover:bg-white/20 transition-colors">
-              <Sprout className="w-6 h-6 text-primary-300" />
-            </div>
-            <span className="text-2xl font-bold tracking-tight font-display">Farm Connect</span>
-          </Link>
-        </div>
-
-        <div className="relative z-10 max-w-md">
-          <h1 className="font-display text-4xl font-extrabold text-white mb-8 leading-tight">
-            Join the local food movement.
-          </h1>
-          
-          <div className="space-y-8">
-            <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.1 }} className="flex items-start gap-5">
-              <div className="p-3 bg-white/5 border border-white/10 rounded-2xl backdrop-blur-md">
-                <Leaf className="w-6 h-6 text-primary-400" />
-              </div>
-              <div>
-                <div className="text-white font-bold text-lg tracking-normal">100% Organic Options</div>
-                <p className="text-earth-300 text-sm mt-1.5 leading-relaxed">Connect with certified organic farmers in your local community.</p>
-              </div>
-            </motion.div>
-            
-            <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.2 }} className="flex items-start gap-5">
-              <div className="p-3 bg-white/5 border border-white/10 rounded-2xl backdrop-blur-md">
-                <ShieldCheck className="w-6 h-6 text-primary-400" />
-              </div>
-              <div>
-                <div className="text-white font-bold text-lg tracking-normal">Fair Trade Verified</div>
-                <p className="text-earth-300 text-sm mt-1.5 leading-relaxed">Your purchase goes directly to the farmer. No middleman cuts.</p>
-              </div>
-            </motion.div>
-
-            <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.3 }} className="flex items-start gap-5">
-              <div className="p-3 bg-white/5 border border-white/10 rounded-2xl backdrop-blur-md">
-                <MapPin className="w-6 h-6 text-primary-400" />
-              </div>
-              <div>
-                <div className="text-white font-bold text-lg tracking-normal">Hyperlocal Delivery</div>
-                <p className="text-earth-300 text-sm mt-1.5 leading-relaxed">Food so fresh it was harvested this morning, delivered today.</p>
-              </div>
-            </motion.div>
-          </div>
-        </div>
-        
-        <div className="relative z-10">
-          <p className="text-earth-400 text-sm font-medium">© {new Date().getFullYear()} Farm Connect. All rights reserved.</p>
-        </div>
-      </div>
-
-      {/* ── Right Side: Auth Form ── */}
-      <div className="flex-1 flex flex-col relative bg-surface backdrop-blur-xl lg:rounded-l-[2rem] lg:-ml-6 z-20 shadow-[0_0_50px_rgba(0,0,0,0.1)] transition-colors duration-200">
-        <div className="lg:hidden sticky top-0 z-50 w-full bg-surface px-6 py-4 border-b border-border-default flex items-center">
-          <Link href="/" className="inline-flex items-center gap-2">
-            <Sprout className="w-6 h-6 text-primary-600 dark:text-primary-500" />
-            <span className="text-lg font-bold text-foreground font-display">Farm Connect</span>
-          </Link>
-        </div>
-
-        <div className="flex-1 flex flex-col justify-center py-12 lg:py-0 px-6 sm:px-12 lg:px-24 xl:px-32">
-
-        <div className="w-full max-w-sm mx-auto">
+    <div className="min-h-screen bg-background px-4 py-8 font-sans sm:px-6 sm:py-12">
+      <main className="mx-auto w-full max-w-md">
+        <Link href="/" className="inline-flex min-h-11 items-center gap-2 rounded-lg text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500">
+          <Sprout className="h-6 w-6 text-primary-700 dark:text-primary-400" aria-hidden="true" />
+          <span className="font-display text-xl font-bold">Farm Connect</span>
+        </Link>
+        <section className="card mt-8 p-5 sm:p-8">
+        <div className="w-full">
           <div className="mb-10">
             <h2 className="font-display text-3xl font-extrabold text-foreground mb-3 tracking-tight">
               {step === 'details' ? 'Create an account' : 'Check your phone'}
@@ -257,32 +192,30 @@ export default function ConsumerRegisterPage() {
             </p>
           </div>
 
-          <AnimatePresence mode="wait">
+          <>
             {/* ── Details Step ── */}
             {step === 'details' && (
-              <motion.form 
-                key="details"
-                initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, x: -20 }} transition={{ duration: 0.3 }}
+              <form
                 onSubmit={handleSendOTP} 
                 className="space-y-5"
               >
                 <div className="space-y-2">
                   <Input
-                    label="Full Name"
+                    label="Full name"
                     type="text"
                     value={formData.name}
                     onChange={e => setFormData({ ...formData, name: e.target.value })}
                     placeholder="e.g. John Doe"
-                    className="py-3 text-base"
+                    className="min-h-11 py-3 text-base disabled:bg-surface"
                     disabled={loading}
                     autoFocus
                   />
                 </div>
 
                 <div className="space-y-2">
-                  <label className="text-sm font-semibold text-foreground-secondary">Mobile Number</label>
+                  <label className="text-sm font-semibold text-foreground-secondary">Mobile number</label>
                   <div className="relative flex flex-row items-center bg-surface border border-border-default rounded-xl overflow-hidden focus-within:border-primary-500 focus-within:ring-2 focus-within:ring-primary-500/20 transition-all shadow-sm">
-                    <div className="flex shrink-0 items-center justify-center bg-surface-muted px-4 py-3 border-r border-border-default h-full">
+                    <div className="flex min-h-11 shrink-0 items-center justify-center bg-surface-muted px-4 border-r border-border-subtle">
                       <span className="text-foreground-secondary font-semibold">+91</span>
                     </div>
                     <input
@@ -290,21 +223,21 @@ export default function ConsumerRegisterPage() {
                       value={formData.phone}
                       onChange={e => setFormData({ ...formData, phone: e.target.value.replace(/\D/g, '').slice(0, 10) })}
                       placeholder="98765 43210"
-                      className="w-full py-3 px-4 font-medium tracking-wide outline-none bg-transparent"
+                      className="min-h-11 w-full bg-transparent px-4 font-medium tracking-wide text-foreground outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
                       disabled={loading}
                     />
                   </div>
                 </div>
 
                 {error && (
-                  <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="p-3.5 bg-red-50 dark:bg-red-900/20 border border-red-100 dark:border-red-900/30 rounded-xl text-sm text-red-600 dark:text-red-400 font-medium">
+                  <div role="alert" className="rounded-xl border border-red-200 bg-red-50 p-3.5 text-sm font-medium text-red-800 dark:border-red-900/50 dark:bg-red-950 dark:text-red-200">
                     {error}
                     {error.includes('already registered') && (
                       <Link href="/login" className="block mt-1 font-bold underline underline-offset-2 hover:text-red-700 dark:hover:text-red-300 transition-colors">
                         Log in instead
                       </Link>
                     )}
-                  </motion.div>
+                  </div>
                 )}
 
                 <Button 
@@ -313,23 +246,19 @@ export default function ConsumerRegisterPage() {
                   isLoading={loading}
                   loadingText="Sending code..."
                   variant="primary"
-                  className="w-full h-12 mt-4 text-base shadow-md"
+                  className="mt-4 min-h-11 w-full border border-control-boundary text-base shadow-md dark:bg-primary-950 dark:text-white dark:hover:bg-primary-900"
                 >
                   Continue
                 </Button>
-              </motion.form>
+              </form>
             )}
 
             {/* ── OTP Step ── */}
             {step === 'otp' && (
-              <motion.div 
-                key="otp"
-                initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, y: -20 }} transition={{ duration: 0.3 }}
-                className="space-y-6"
-              >
+              <div className="space-y-6">
                 <div className="space-y-3">
-                  <label className="text-sm font-semibold text-foreground-secondary">Verification Code</label>
-                  <div className="flex gap-3 justify-between" onPaste={handleOtpPaste}>
+                  <label className="text-sm font-semibold text-foreground-secondary">Verification code</label>
+                  <div className="flex justify-between gap-2" onPaste={handleOtpPaste}>
                     {otp.map((digit, i) => (
                       <input
                         key={i}
@@ -341,97 +270,69 @@ export default function ConsumerRegisterPage() {
                         onChange={e => handleOtpChange(i, e.target.value)}
                         onKeyDown={e => handleOtpKeyDown(i, e)}
                         disabled={loading}
-                        className={`w-12 h-14 md:w-14 md:h-16 text-center text-2xl font-bold rounded-xl outline-none transition-all duration-200 
-                          ${digit ? 'border-primary-600 ring-1 ring-primary-600 bg-primary-50 text-primary-900 dark:bg-primary-900/30 dark:text-primary-300' : 'border-border-default bg-surface hover:border-border-subtle focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20'}
-                          disabled:bg-surface-muted disabled:border-border-default border shadow-sm text-foreground`}
+                        className={`h-12 min-w-0 flex-1 rounded-lg border bg-surface text-center text-xl font-semibold text-foreground outline-none focus-visible:ring-2 focus-visible:ring-primary-500 disabled:bg-surface
+                          ${digit ? 'border-primary-600 ring-1 ring-primary-600' : 'border-control-boundary hover:border-primary-500'}`}
                       />
                     ))}
                   </div>
                 </div>
 
                 {error && (
-                  <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="p-3.5 bg-red-50 dark:bg-red-900/20 border border-red-100 dark:border-red-900/30 rounded-xl text-sm text-red-600 dark:text-red-400 font-medium text-center">
+                  <div role="alert" className="rounded-xl border border-red-200 bg-red-50 p-3.5 text-sm font-medium text-red-800 dark:border-red-900/50 dark:bg-red-950 dark:text-red-200">
                     {error}
-                  </motion.div>
+                  </div>
                 )}
 
                 {process.env.NEXT_PUBLIC_OTP_DEMO_MODE === 'true' && (demoOtp || demoOtpError) && (
-                  <div className="mt-4 p-4 bg-primary-50 dark:bg-primary-900/20 border border-primary-200 dark:border-primary-800 rounded-xl text-center">
-                    <p className="text-sm font-semibold text-primary-700 dark:text-primary-300">Development OTP</p>
+                  <div className="mt-4 rounded-xl border border-border-subtle bg-surface-muted p-4">
+                    <p className="text-sm font-semibold text-foreground">Development OTP</p>
                     {demoOtp ? (
-                      <p className="text-2xl font-bold tracking-widest text-primary-900 dark:text-primary-100 my-1">{demoOtp}</p>
+                      <p className="my-1 text-2xl font-bold tracking-widest text-foreground">{demoOtp}</p>
                     ) : (
-                      <p className="text-sm text-red-600 dark:text-red-400 mt-1">{demoOtpError}</p>
+                      <p className="mt-1 text-sm text-red-700 dark:text-red-300">{demoOtpError}</p>
                     )}
-                    <p className="text-xs text-primary-600/80 dark:text-primary-400/80">Demo mode — SMS delivery disabled</p>
+                    <p className="text-xs text-foreground-secondary">Demo mode — SMS delivery disabled</p>
                   </div>
                 )}
 
                 <div className="flex items-center justify-between mt-8 pt-4 border-t border-border-subtle">
                   <button
+                    type="button"
                     onClick={() => { setStep('details'); setOtp(['', '', '', '', '', '']); setError(''); }}
-                    className="text-sm text-foreground-muted hover:text-foreground font-semibold transition-colors flex items-center gap-1 group"
+                    className="inline-flex min-h-11 items-center gap-1 rounded-lg px-2 text-sm font-semibold text-foreground-muted transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
                   >
-                    <ArrowRight className="w-4 h-4 rotate-180 group-hover:-translate-x-1 transition-transform" />
+                    <ArrowRight className="h-4 w-4 rotate-180" aria-hidden="true" />
                     Edit number
                   </button>
 
                   {resendTimer > 0 ? (
-                    <span className="text-sm font-medium text-foreground-muted bg-surface-muted px-3 py-1.5 rounded-md border border-border-default">
+                    <span className="rounded-md border border-border-subtle bg-surface-muted px-3 py-1.5 text-sm font-medium text-foreground-muted">
                       Resend in {resendTimer}s
                     </span>
                   ) : (
-                    <button onClick={handleResend} className="text-sm text-primary-600 hover:text-primary-500 dark:text-primary-400 dark:hover:text-primary-300 font-bold transition-colors">
+                    <button type="button" onClick={handleResend} className="inline-flex min-h-11 items-center rounded-lg px-2 text-sm font-bold text-primary-700 transition-colors hover:text-primary-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:text-primary-400 dark:hover:text-primary-300">
                       Resend code
                     </button>
                   )}
                 </div>
-              </motion.div>
+              </div>
             )}
-          </AnimatePresence>
+          </>
 
           {step === 'details' && (
-            <div className="mt-10 text-center">
+            <div className="mt-8 border-t border-border-subtle pt-6">
               <p className="text-sm text-foreground-muted">
                 Already have an account?{' '}
-                <Link href="/login" className="text-primary-600 dark:text-primary-400 font-bold hover:text-primary-500 transition-colors">
+                <Link href="/login" className="inline-flex min-h-11 items-center rounded px-1 font-bold text-primary-700 transition-colors hover:text-primary-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:text-primary-400 dark:hover:text-primary-300">
                   Sign in
                 </Link>
               </p>
             </div>
           )}
 
-          {/* ── Value Proposition Section ── */}
-          <div className="mt-12 pt-8 border-t border-border-default hidden sm:block">
-            <h3 className="text-sm font-bold text-foreground-secondary uppercase tracking-widest text-center mb-6">Why Farm Connect?</h3>
-            <div className="grid gap-5">
-              <div className="flex items-start gap-4">
-                <div className="p-2 bg-primary-50 dark:bg-primary-900/30 rounded-lg text-primary-600 dark:text-primary-400 shrink-0"><Leaf className="w-5 h-5" /></div>
-                <div>
-                  <div className="text-foreground font-bold text-sm tracking-normal">Fresh from the Source</div>
-                  <p className="text-sm text-foreground-muted leading-relaxed mt-0.5">Discover products directly from local farmers.</p>
-                </div>
-              </div>
-              <div className="flex items-start gap-4">
-                <div className="p-2 bg-primary-50 dark:bg-primary-900/30 rounded-lg text-primary-600 dark:text-primary-400 shrink-0"><MapPin className="w-5 h-5" /></div>
-                <div>
-                  <div className="text-foreground font-bold text-sm tracking-normal">Nearby by Design</div>
-                  <p className="text-sm text-foreground-muted leading-relaxed mt-0.5">Find products based on actual geographic proximity.</p>
-                </div>
-              </div>
-              <div className="flex items-start gap-4">
-                <div className="p-2 bg-primary-50 dark:bg-primary-900/30 rounded-lg text-primary-600 dark:text-primary-400 shrink-0"><ShieldCheck className="w-5 h-5" /></div>
-                <div>
-                  <div className="text-foreground font-bold text-sm tracking-normal">Know Your Farmer</div>
-                  <p className="text-sm text-foreground-muted leading-relaxed mt-0.5">See farmer information and locality for a transparent experience.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
         </div>
-      </div>
-      </div>
+        </section>
+      </main>
     </div>
   );
 }

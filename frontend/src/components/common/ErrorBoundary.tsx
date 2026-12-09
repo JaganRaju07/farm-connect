@@ -34,20 +34,21 @@ export class ErrorBoundary extends Component<Props, State> {
       }
 
       return (
-        <div className="min-h-[400px] flex items-center justify-center p-6 bg-gray-50 rounded-3xl border border-red-100 m-4">
+        <div role="alert" className="card m-4 flex min-h-[400px] items-center justify-center p-6">
           <div className="text-center max-w-md">
-            <div className="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
-              <AlertTriangle className="w-8 h-8 text-red-600" />
+            <div className="mx-auto mb-4 flex h-11 w-11 items-center justify-center rounded-full bg-surface-muted">
+              <AlertTriangle className="h-5 w-5 text-red-700 dark:text-red-300" aria-hidden="true" />
             </div>
-            <h2 className="text-xl font-bold text-gray-900 mb-2">Something went wrong</h2>
-            <p className="text-gray-500 mb-6 text-sm">
-              We encountered an unexpected error while trying to load this component.
+            <h2 className="mb-2 text-xl font-bold text-foreground">We couldn’t load this part of the page.</h2>
+            <p className="mb-6 text-sm text-foreground-secondary">
+              Try again. If it still doesn’t load, reload the page.
             </p>
             <button
+              type="button"
               onClick={() => this.setState({ hasError: false, error: null })}
-              className="inline-flex items-center gap-2 bg-white border border-gray-300 text-gray-700 px-5 py-2.5 rounded-xl font-medium hover:bg-gray-50 transition-colors shadow-sm"
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-control-boundary bg-primary-700 px-5 font-semibold text-white transition-colors hover:bg-primary-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:bg-primary-950 dark:hover:bg-primary-900"
             >
-              <RefreshCcw className="w-4 h-4" /> Try again
+              <RefreshCcw className="h-4 w-4" aria-hidden="true" /> Try again
             </button>
           </div>
         </div>

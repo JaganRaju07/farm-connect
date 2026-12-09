@@ -1,8 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
-import { AlertTriangle, RefreshCcw, Home } from 'lucide-react';
-import Link from 'next/link';
+import { AlertTriangle, RefreshCcw } from 'lucide-react';
 
 export default function GlobalError({
   error,
@@ -17,29 +16,22 @@ export default function GlobalError({
   }, [error]);
 
   return (
-    <div className="min-h-screen bg-earth-50 flex items-center justify-center p-4">
-      <div className="bg-white p-8 md:p-12 rounded-3xl shadow-sm border border-red-100 text-center max-w-lg w-full">
-        <div className="w-20 h-20 bg-red-50 rounded-full flex items-center justify-center mx-auto mb-6 border border-red-100">
-          <AlertTriangle className="w-10 h-10 text-red-500" />
+    <div className="flex min-h-screen items-center justify-center bg-background px-4 py-8">
+      <div role="alert" className="card w-full max-w-lg p-5 sm:p-8">
+        <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-full bg-surface-muted text-red-700 dark:text-red-300">
+          <AlertTriangle className="h-5 w-5" aria-hidden="true" />
         </div>
-        <h2 className="text-2xl font-bold font-display text-earth-900 mb-2">Something went wrong</h2>
-        <p className="text-earth-500 mb-8">
-          We encountered an unexpected error. Please try again or return to the homepage.
+        <h1 className="mb-2 font-display text-2xl font-bold text-foreground">We couldn’t load this page.</h1>
+        <p className="mb-6 text-foreground-secondary">
+          Try again. If it still doesn’t load, check your connection and reload the page.
         </p>
-        <div className="flex flex-col sm:flex-row gap-3 justify-center">
-          <button
-            onClick={() => reset()}
-            className="inline-flex items-center justify-center gap-2 bg-white border border-earth-200 text-earth-700 px-6 py-3 rounded-xl font-bold hover:bg-earth-50 transition-colors"
-          >
-            <RefreshCcw className="w-5 h-5" /> Try again
-          </button>
-          <Link
-            href="/"
-            className="inline-flex items-center justify-center gap-2 bg-primary-600 text-white dark:bg-primary-400 dark:text-earth-950 px-6 py-3 rounded-xl font-bold hover:bg-primary-700 dark:hover:bg-primary-300 transition-colors shadow-subtle"
-          >
-            <Home className="w-5 h-5" /> Back to Home
-          </Link>
-        </div>
+        <button
+          type="button"
+          onClick={() => reset()}
+          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-control-boundary bg-primary-700 px-5 font-semibold text-white transition-colors hover:bg-primary-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:bg-primary-950 dark:text-white dark:hover:bg-primary-900"
+        >
+          <RefreshCcw className="h-4 w-4" aria-hidden="true" /> Try again
+        </button>
       </div>
     </div>
   );

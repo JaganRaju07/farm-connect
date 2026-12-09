@@ -1,9 +1,8 @@
-import React from 'react';
-import Skeleton from '@/components/ui/Skeleton';
+import { Skeleton } from '@/components/common/Skeleton';
 
 export default function ProductSkeleton() {
   return (
-    <div className="card h-full flex flex-col relative overflow-hidden bg-surface w-full !min-w-0 !p-0">
+    <div role="status" aria-label="Loading product" className="card relative flex h-full w-full !min-w-0 !p-0 flex-col overflow-hidden bg-surface">
       {/* Image Skeleton */}
       <Skeleton className="relative h-56 w-full rounded-none border-0" />
       
@@ -22,7 +21,7 @@ export default function ProductSkeleton() {
         </div>
         
         {/* Footer info box */}
-        <div className="mt-auto space-y-2 bg-surface-muted p-3 rounded-lg border border-border-default">
+        <div className="mt-auto space-y-2 rounded-lg border border-border-subtle bg-surface-muted p-3">
           <div className="flex items-center justify-between">
             <Skeleton className="h-4 w-24 border-none" />
             <Skeleton className="h-4 w-16 border-none" />

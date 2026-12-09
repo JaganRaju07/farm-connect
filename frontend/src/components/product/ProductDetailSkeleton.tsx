@@ -3,7 +3,7 @@ import { ArrowLeft } from 'lucide-react';
 
 export default function ProductDetailSkeleton() {
   return (
-    <div className="min-h-screen bg-background font-sans pb-24 animate-pulse">
+    <div role="status" aria-label="Loading product details" className="min-h-screen animate-pulse bg-background pb-24 font-sans">
       {/* Top Nav Area Skeleton */}
       <div className="bg-surface border-b border-border-subtle sticky top-0 z-40">
         <div className="max-w-6xl mx-auto px-4 h-16 flex items-center">

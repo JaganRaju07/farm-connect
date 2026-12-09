@@ -81,7 +81,7 @@ export default function ConsumerOrdersPage() {
           <ShoppingBag className="w-12 h-12 text-foreground-muted mx-auto mb-3" aria-hidden="true" />
           <p className="text-foreground font-semibold text-lg">No orders yet</p>
           <p className="text-foreground-secondary text-sm mt-1 mb-6">Your orders will appear here after checkout.</p>
-          <Link href="/marketplace" className="inline-flex min-h-11 items-center rounded-lg bg-primary-700 px-6 font-semibold text-white hover:bg-primary-800 dark:bg-primary-400 dark:text-earth-950 dark:hover:bg-primary-300">
+          <Link href="/marketplace" className="inline-flex min-h-11 items-center rounded-lg bg-primary-700 px-6 font-semibold text-white hover:bg-primary-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:bg-primary-400 dark:text-background dark:hover:bg-primary-300">
             Browse nearby produce
           </Link>
         </div>
@@ -97,9 +97,9 @@ export default function ConsumerOrdersPage() {
                   <span className="font-bold text-foreground text-base">#{order.order_number}</span>
                   <span className={`inline-flex text-xs px-2.5 py-1 rounded-full font-semibold ${
                     order.order_status === 'pending'
-                      ? 'bg-amber-100 text-amber-700'
+                      ? 'bg-accent-100 text-accent-800'
                       : order.order_status === 'confirmed'
-                      ? 'bg-blue-100 text-blue-700'
+                      ? 'bg-primary-50 text-primary-700'
                       : order.order_status === 'delivered' || order.order_status === 'completed'
                       ? 'bg-primary-100 text-primary-700 dark:bg-primary-900 dark:text-primary-300'
                       : 'bg-surface-muted text-foreground-secondary'

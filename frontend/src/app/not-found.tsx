@@ -1,35 +1,21 @@
 import Link from 'next/link';
-import { getButtonClasses } from '@/components/ui/button';
-import { Sprout, Home, Search } from 'lucide-react';
+import { Search } from 'lucide-react';
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-earth-50 px-4 font-sans animate-in fade-in duration-500">
-      <div className="text-center max-w-md">
-        
-        <div className="relative mb-8 inline-block">
-          <div className="text-9xl font-black text-earth-200 tracking-tighter">404</div>
-          <div className="absolute inset-0 flex items-center justify-center">
-            <div className="bg-white p-4 rounded-full shadow-[0_8px_30px_rgb(0,0,0,0.08)] border border-earth-100">
-              <Sprout className="w-12 h-12 text-primary-600" />
-            </div>
-          </div>
-        </div>
-
-        <h1 className="text-4xl font-black text-earth-900 mb-4 tracking-tight font-display">Page Not Found</h1>
-        <p className="text-earth-500 mb-10 font-medium text-lg leading-relaxed">
-          Oops! The page you're looking for seems to have been moved or no longer exists.
+    <div className="flex min-h-screen items-center justify-center bg-background px-4 py-8 font-sans">
+      <div className="w-full max-w-md">
+        <p className="mb-3 text-sm font-semibold text-foreground-secondary">404</p>
+        <h1 className="mb-3 font-display text-3xl font-bold text-foreground">That page isn’t here.</h1>
+        <p className="mb-8 max-w-sm leading-relaxed text-foreground-secondary">
+          This address doesn’t match a Farm Connect page. Browse nearby produce instead.
         </p>
-
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-          <Link href="/" className={getButtonClasses('primary', 'md', false, 'w-full sm:w-auto justify-center shadow-[0_4px_20px_rgba(21,128,61,0.2)]')}>
-            <Home className="w-5 h-5" /> Go Home
-          </Link>
-          <Link href="/marketplace" className="btn-secondary w-full sm:w-auto justify-center">
-            <Search className="w-5 h-5" /> Browse Products
-          </Link>
-        </div>
-
+        <Link
+          href="/marketplace"
+          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-control-boundary bg-primary-700 px-5 font-semibold text-white transition-colors hover:bg-primary-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:bg-primary-950 dark:text-white dark:hover:bg-primary-900"
+        >
+          <Search className="h-4 w-4" aria-hidden="true" /> Go to marketplace
+        </Link>
       </div>
     </div>
   );

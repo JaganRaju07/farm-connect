@@ -85,18 +85,18 @@ function ConsumerOrdersContent() {
 
   const getStatusConfig = (status: string) => {
     switch(status?.toLowerCase()) {
-      case 'pending': return { icon: Clock, color: 'text-amber-700', bg: 'bg-amber-50', border: 'border-amber-200' };
-      case 'confirmed': return { icon: CheckCircle, color: 'text-blue-700', bg: 'bg-blue-50', border: 'border-blue-200' };
+      case 'pending': return { icon: Clock, color: 'text-accent-800 dark:text-accent-500', bg: 'bg-accent-100', border: 'border-accent-200' };
+      case 'confirmed': return { icon: CheckCircle, color: 'text-primary-700', bg: 'bg-primary-50', border: 'border-primary-200' };
       case 'delivered': 
       case 'completed': return { icon: CheckCircle, color: 'text-primary-700', bg: 'bg-primary-50', border: 'border-primary-200' };
-      case 'out_for_delivery': return { icon: MapPin, color: 'text-orange-700', bg: 'bg-orange-50', border: 'border-orange-200' };
-      case 'cancelled': return { icon: XCircle, color: 'text-red-700', bg: 'bg-red-50', border: 'border-red-200' };
-      default: return { icon: Package, color: 'text-earth-700', bg: 'bg-earth-100', border: 'border-earth-200' };
+      case 'out_for_delivery': return { icon: MapPin, color: 'text-primary-700', bg: 'bg-primary-50', border: 'border-primary-200' };
+      case 'cancelled': return { icon: XCircle, color: 'text-red-700 dark:text-red-200', bg: 'bg-red-50 dark:bg-red-950', border: 'border-red-200 dark:border-red-900/50' };
+      default: return { icon: Package, color: 'text-foreground-secondary', bg: 'bg-surface-muted', border: 'border-border-subtle' };
     }
   };
 
   return (
-    <div className="min-h-screen bg-earth-50 font-sans pb-24 pt-10">
+    <div className="min-h-screen bg-background pb-24 pt-10 font-sans">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <div className="mb-8">
@@ -111,9 +111,9 @@ function ConsumerOrdersContent() {
               key={tab.key}
               onClick={() => setActiveTab(tab.key)}
               aria-pressed={activeTab === tab.key}
-              className={`min-h-11 px-4 rounded-lg text-sm font-semibold transition-colors whitespace-nowrap ${
+              className={`min-h-11 px-4 rounded-lg text-sm font-semibold transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 ${
                 activeTab === tab.key
-                  ? 'bg-primary-700 text-white dark:bg-primary-400 dark:text-earth-950'
+                  ? 'bg-primary-700 text-white dark:bg-primary-400 dark:text-background'
                   : 'text-foreground-secondary hover:text-foreground hover:bg-surface-muted'
               }`}>
               {tab.label}
@@ -125,7 +125,7 @@ function ConsumerOrdersContent() {
         {loading ? (
           <div className="space-y-4">
             {[1, 2, 3].map(i => (
-              <div key={i} className="card h-32 animate-pulse bg-white border border-earth-200" />
+              <div key={i} className="card h-32 animate-pulse" />
             ))}
           </div>
         ) : loadError ? (
@@ -151,7 +151,7 @@ function ConsumerOrdersContent() {
           </div>
         ) : orders.length === 0 ? (
           <EmptyState
-            icon={<Package className="w-10 h-10 text-earth-400" />}
+            icon={<Package className="w-10 h-10 text-foreground-muted" />}
             title={activeTab === 'all' ? 'No orders yet' : `No ${activeTab} orders`}
             description="Your orders will appear here after checkout."
             actionText="Browse nearby produce"

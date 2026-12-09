@@ -5,7 +5,7 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useGeolocation } from '@/hooks/useGeolocation';
 import axios from 'axios';
-import { User, MapPin, Leaf, Camera } from 'lucide-react';
+import { User, MapPin, Camera } from 'lucide-react';
 
 /**
  * Profile Completion Page
@@ -123,19 +123,19 @@ export default function CompleteProfilePage() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 py-12 px-4">
+    <div className="min-h-screen bg-background px-4 py-8 sm:py-12">
       <div className="max-w-2xl mx-auto">
         {/* Header */}
-        <div className="text-center mb-8">
-          <h1 className="text-3xl font-bold text-gray-900 mb-2">Complete Your Profile</h1>
-          <p className="text-gray-600">
+        <div className="mb-8 text-left">
+          <h1 className="mb-2 font-display text-3xl font-bold text-foreground">Complete your profile</h1>
+          <p className="text-foreground-secondary">
             {userRole === 'farmer'
-              ? 'Set up your farm profile to start listing products'
-              : 'Set up your profile to start ordering fresh produce'}
+              ? 'Add the details for your farmer profile.'
+              : 'Add the details for your buyer profile.'}
           </p>
         </div>
 
-        <form onSubmit={handleSubmit} className="bg-white rounded-2xl shadow-sm p-8 space-y-6">
+        <form onSubmit={handleSubmit} className="card space-y-6 p-4 sm:p-8">
           {/* Profile Photo */}
           <div className="flex flex-col items-center gap-4">
             <div className="relative w-24 h-24">
@@ -143,18 +143,18 @@ export default function CompleteProfilePage() {
                 <img
                   src={photoPreview}
                   alt="Profile preview"
-                  className="w-24 h-24 rounded-full object-cover border-4 border-primary-100"
+                  className="h-24 w-24 rounded-full border border-border-subtle object-cover"
                 />
               ) : (
-                <div className="w-24 h-24 rounded-full bg-primary-50 border-4 border-primary-100 flex items-center justify-center">
-                  <User className="w-10 h-10 text-primary-400" />
+                <div className="flex h-24 w-24 items-center justify-center rounded-full border border-border-subtle bg-surface-muted">
+                  <User className="h-10 w-10 text-foreground-muted" aria-hidden="true" />
                 </div>
               )}
               <label
                 htmlFor="photo"
-                className="absolute bottom-0 right-0 bg-primary-600 text-white dark:bg-primary-400 dark:text-earth-950 p-1.5 rounded-full cursor-pointer hover:bg-primary-700 dark:hover:bg-primary-300 transition-colors"
+                className="absolute -bottom-1 -right-1 inline-flex h-11 w-11 items-center justify-center rounded-full border border-control-boundary bg-surface text-foreground-secondary transition-colors hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
               >
-                <Camera className="w-4 h-4" />
+                <Camera className="h-4 w-4" aria-hidden="true" />
               </label>
               <input
                 id="photo"
@@ -164,12 +164,12 @@ export default function CompleteProfilePage() {
                 onChange={handlePhotoChange}
               />
             </div>
-            <p className="text-sm text-gray-500">Upload profile photo (optional)</p>
+            <p className="text-sm text-foreground-secondary">Upload profile photo (optional)</p>
           </div>
 
           {/* Name */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
+            <label className="mb-1 block text-sm font-medium text-foreground-secondary">
               Full Name *
             </label>
             <input
@@ -177,28 +177,28 @@ export default function CompleteProfilePage() {
               required
               value={formData.name}
               onChange={e => setFormData(prev => ({ ...prev, name: e.target.value }))}
-              className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all"
+              className="min-h-11 w-full rounded-lg border border-control-boundary bg-surface px-4 py-2.5 text-foreground placeholder:text-foreground-muted outline-none transition-colors focus-visible:ring-2 focus-visible:ring-primary-500"
               placeholder={userRole === 'farmer' ? 'Ravi Kumar' : 'Arjun Mehta'}
             />
           </div>
 
           {/* Email */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
+            <label className="mb-1 block text-sm font-medium text-foreground-secondary">
               Email (optional)
             </label>
             <input
               type="email"
               value={formData.email}
               onChange={e => setFormData(prev => ({ ...prev, email: e.target.value }))}
-              className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all"
+              className="min-h-11 w-full rounded-lg border border-control-boundary bg-surface px-4 py-2.5 text-foreground placeholder:text-foreground-muted outline-none transition-colors focus-visible:ring-2 focus-visible:ring-primary-500"
               placeholder="yourname@email.com"
             />
           </div>
 
           {/* Address */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
+            <label className="mb-1 block text-sm font-medium text-foreground-secondary">
               {userRole === 'farmer' ? 'Farm Address *' : 'Delivery Address *'}
             </label>
             <textarea
@@ -206,7 +206,7 @@ export default function CompleteProfilePage() {
               rows={2}
               value={formData.address}
               onChange={e => setFormData(prev => ({ ...prev, address: e.target.value }))}
-              className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all"
+              className="min-h-11 w-full resize-y rounded-lg border border-control-boundary bg-surface px-4 py-2.5 text-foreground placeholder:text-foreground-muted outline-none transition-colors focus-visible:ring-2 focus-visible:ring-primary-500"
               placeholder="House/Farm number, Street, Landmark..."
             />
           </div>
@@ -214,24 +214,24 @@ export default function CompleteProfilePage() {
           {/* City + Pincode */}
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">City *</label>
+              <label className="mb-1 block text-sm font-medium text-foreground-secondary">City *</label>
               <input
                 type="text"
                 required
                 value={formData.city}
                 onChange={e => setFormData(prev => ({ ...prev, city: e.target.value }))}
-                className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all"
+                className="min-h-11 w-full rounded-lg border border-control-boundary bg-surface px-4 py-2.5 text-foreground placeholder:text-foreground-muted outline-none transition-colors focus-visible:ring-2 focus-visible:ring-primary-500"
                 placeholder="Bengaluru"
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Pincode *</label>
+              <label className="mb-1 block text-sm font-medium text-foreground-secondary">Pincode *</label>
               <input
                 type="text"
                 required
                 value={formData.pincode}
                 onChange={e => setFormData(prev => ({ ...prev, pincode: e.target.value.replace(/\D/g, '').slice(0, 6) }))}
-                className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all"
+                className="min-h-11 w-full rounded-lg border border-control-boundary bg-surface px-4 py-2.5 text-foreground placeholder:text-foreground-muted outline-none transition-colors focus-visible:ring-2 focus-visible:ring-primary-500"
                 placeholder="560001"
                 maxLength={6}
                 pattern="[0-9]{6}"
@@ -244,43 +244,40 @@ export default function CompleteProfilePage() {
           {userRole === 'farmer' && (
             <>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="mb-2 block text-sm font-medium text-foreground-secondary">
                   Farming Type *
                 </label>
-                <div className="grid grid-cols-3 gap-3">
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-3">
                   {['organic', 'conventional', 'mixed'].map(type => (
                     <button
                       key={type}
                       type="button"
                       onClick={() => setFormData(prev => ({ ...prev, farming_type: type }))}
-                      className={`py-2 px-4 rounded-lg border text-sm font-medium capitalize flex items-center justify-center gap-1.5 transition-all ${
+                      className={`flex min-h-11 items-center justify-center rounded-lg border border-control-boundary px-4 py-2 text-sm font-medium capitalize transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 ${
                         formData.farming_type === type
-                          ? 'bg-primary-600 text-white dark:bg-primary-400 dark:text-earth-950 border-primary-600 dark:border-primary-400 shadow-sm'
-                          : 'bg-white text-gray-700 border-gray-300 hover:border-primary-400'
+                          ? 'bg-primary-700 text-white dark:bg-primary-950 dark:hover:bg-primary-900'
+                          : 'bg-surface text-foreground hover:bg-surface-muted'
                       }`}
                     >
-                      {type === 'organic' && '🌿'}
-                      {type === 'conventional' && '🚜'}
-                      {type === 'mixed' && '🔄'}
                       {type}
                     </button>
                   ))}
                 </div>
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
+                <label className="mb-1 block text-sm font-medium text-foreground-secondary">
                   About Your Farm (optional)
                 </label>
                 <textarea
                   rows={3}
                   value={formData.bio}
                   onChange={e => setFormData(prev => ({ ...prev, bio: e.target.value }))}
-                  className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all"
+                  className="min-h-11 w-full resize-y rounded-lg border border-control-boundary bg-surface px-4 py-2.5 text-foreground placeholder:text-foreground-muted outline-none transition-colors focus-visible:ring-2 focus-visible:ring-primary-500"
                   placeholder="Tell consumers about your farm, your practices..."
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
+                <label className="mb-1 block text-sm font-medium text-foreground-secondary">
                   Years of Farming Experience
                 </label>
                 <input
@@ -289,7 +286,7 @@ export default function CompleteProfilePage() {
                   max="70"
                   value={formData.years_of_farming}
                   onChange={e => setFormData(prev => ({ ...prev, years_of_farming: e.target.value }))}
-                  className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all"
+                  className="min-h-11 w-full rounded-lg border border-control-boundary bg-surface px-4 py-2.5 text-foreground placeholder:text-foreground-muted outline-none transition-colors focus-visible:ring-2 focus-visible:ring-primary-500"
                   placeholder="10"
                 />
               </div>
@@ -297,15 +294,15 @@ export default function CompleteProfilePage() {
           )}
 
           {/* GPS Location indicator */}
-          <div className="bg-primary-50 border border-primary-200 rounded-xl p-4 flex items-center gap-3">
-            <MapPin className="w-5 h-5 text-primary-600 flex-shrink-0" />
-            <div className="text-sm text-primary-800">
+          <div className="flex items-center gap-3 rounded-xl border border-border-subtle bg-surface-muted p-4">
+            <MapPin className="h-5 w-5 shrink-0 text-foreground-secondary" aria-hidden="true" />
+            <div className="text-sm text-foreground-secondary">
               {latitude && longitude ? (
                 `Location detected: ${latitude.toFixed(5)}°N, ${longitude.toFixed(5)}°E`
               ) : (
                 <>
                   <p>{error || 'Detecting your location...'}</p>
-                  <p className="text-xs mt-1 opacity-80">If location cannot be detected, a default city center location will be used.</p>
+                  <p className="mt-1 text-xs">If location cannot be detected, a default location will be used.</p>
                 </>
               )}
             </div>
@@ -313,7 +310,7 @@ export default function CompleteProfilePage() {
 
           {/* Error */}
           {error && (
-            <p className="text-sm text-red-600 bg-red-50 border border-red-200 rounded-xl p-3">
+            <p role="alert" className="rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-800 dark:border-red-900/50 dark:bg-red-950 dark:text-red-200">
               {error}
             </p>
           )}
@@ -322,15 +319,10 @@ export default function CompleteProfilePage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-primary-600 text-white dark:bg-primary-400 dark:text-earth-950 py-3 rounded-xl font-semibold hover:bg-primary-700 dark:hover:bg-primary-300 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+            className="min-h-11 w-full rounded-xl border border-control-boundary bg-primary-700 px-4 py-3 font-semibold text-white transition-colors hover:bg-primary-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-primary-950 dark:text-white dark:hover:bg-primary-900"
           >
-            {loading ? 'Saving...' : 'Complete Profile'}
+            {loading ? 'Saving...' : 'Complete profile'}
           </button>
-          {userRole === 'farmer' && (
-            <p className="text-xs text-gray-500 text-center">
-              Your profile will be reviewed by our team before you can list products (usually within 24 hours).
-            </p>
-          )}
         </form>
       </div>
     </div>

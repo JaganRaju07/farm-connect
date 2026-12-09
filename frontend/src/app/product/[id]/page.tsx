@@ -232,7 +232,7 @@ export default function ProductDetailPage() {
                 <div className="flex items-center gap-2 mb-4">
                   <div className="flex gap-0.5">
                     {[1,2,3,4,5].map(s => (
-                      <Star key={s} className={`w-4 h-4 ${s <= Math.round(product.rating) ? 'text-amber-400 fill-amber-400' : 'text-foreground-muted'}`} />
+                      <Star key={s} className={`w-4 h-4 ${s <= Math.round(product.rating) ? 'text-accent-400 fill-accent-400' : 'text-foreground-muted'}`} />
                     ))}
                   </div>
                   <span className="text-sm font-bold text-foreground-secondary">
@@ -348,7 +348,7 @@ export default function ProductDetailPage() {
                 </p>
                 <div className="flex gap-1 mt-3 mb-2">
                   {[1,2,3,4,5].map(s => (
-                    <Star key={s} className={`w-5 h-5 ${s <= Math.round(reviews.summary.average_rating) ? 'text-amber-400 fill-amber-400' : 'text-foreground-muted'}`} />
+                    <Star key={s} className={`w-5 h-5 ${s <= Math.round(reviews.summary.average_rating) ? 'text-accent-400 fill-accent-400' : 'text-foreground-muted'}`} />
                   ))}
                 </div>
                 <p className="text-sm font-semibold text-foreground-secondary">Based on {reviews.summary.review_count} verified ratings</p>
@@ -374,7 +374,7 @@ export default function ProductDetailPage() {
                     <p className="font-bold text-foreground">{review.consumer_name}</p>
                     <div className="flex gap-0.5 mt-0.5">
                       {[1,2,3,4,5].map(s => (
-                        <Star key={s} className={`w-3.5 h-3.5 ${s <= review.rating ? 'text-amber-400 fill-amber-400' : 'text-foreground-muted'}`} />
+                        <Star key={s} className={`w-3.5 h-3.5 ${s <= review.rating ? 'text-accent-400 fill-accent-400' : 'text-foreground-muted'}`} />
                       ))}
                     </div>
                   </div>
