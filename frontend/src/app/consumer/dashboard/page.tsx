@@ -5,7 +5,7 @@ import Link from 'next/link';
 import axios from 'axios';
 import { useAuth } from '@/context/AuthContext';
 import ProtectedRoute from '@/components/common/ProtectedRoute';
-import { ShoppingBag, Clock, CheckCircle, MapPin, Package, ArrowRight, Store, Star, User } from 'lucide-react';
+import { ShoppingBag, Clock, CheckCircle, MapPin, Package, ArrowRight, Store, Star, User, AlertCircle } from 'lucide-react';
 
 import Badge from '@/components/ui/Badge';
 import { EmptyState } from '@/components/common/EmptyState';
@@ -28,13 +28,36 @@ function ConsumerDashboardContent() {
   const { user } = useAuth();
   const [data, setData] = useState<ConsumerDashboardData | null>(null);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
+  const [responseError, setResponseError] = useState(false);
+  const [retryCount, setRetryCount] = useState(0);
 
   useEffect(() => {
+    let active = true;
+    setLoading(true);
+    setLoadError(false);
+    setResponseError(false);
     axios.get(`${API}/consumer/dashboard`)
-      .then(res => setData(res.data.data))
-      .catch(console.error)
-      .finally(() => setLoading(false));
-  }, []);
+      .then(res => {
+        if (!active) return;
+        if (!res.data.data || typeof res.data.data !== 'object' || Array.isArray(res.data.data)) {
+          setResponseError(true);
+          setLoadError(true);
+          return;
+        }
+        setData(res.data.data);
+      })
+      .catch(error => {
+        console.error('Failed to load consumer dashboard:', error);
+        if (active) setLoadError(true);
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [retryCount]);
 
   const formatCurrency = (amount: number | string) => {
     return new Intl.NumberFormat('en-IN', {
@@ -57,7 +80,7 @@ function ConsumerDashboardContent() {
 
   if (loading) {
     return (
-      <div className="max-w-6xl mx-auto space-y-8 py-10 px-4">
+      <div className="max-w-6xl mx-auto space-y-8 py-10 px-4" role="status" aria-label="Loading dashboard">
         <Skeleton className="h-8 w-48" />
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
           {[1, 2, 3, 4].map(i => (
@@ -73,32 +96,50 @@ function ConsumerDashboardContent() {
     );
   }
 
+  if (loadError || !data) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center px-4 py-12">
+        <div role="alert" className="card w-full max-w-md p-8 text-center">
+          <AlertCircle className="mx-auto mb-4 h-10 w-10 text-red-700 dark:text-red-400" aria-hidden="true" />
+          <h1 className="text-xl font-bold text-foreground">We couldn’t load your dashboard.</h1>
+          <p className="mt-2 text-sm text-foreground-secondary">
+            {responseError ? 'The dashboard response was incomplete. Try again.' : 'Check your connection, then try again.'}
+          </p>
+          <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
+            <button type="button" onClick={() => setRetryCount(count => count + 1)} className="btn-secondary min-h-11 px-4">
+              Try again
+            </button>
+            <Link href="/marketplace" className="inline-flex min-h-11 items-center justify-center rounded-lg bg-primary-700 px-4 font-semibold text-white hover:bg-primary-800 dark:bg-primary-400 dark:text-earth-950 dark:hover:bg-primary-300">
+              Browse nearby produce
+            </Link>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   const stats = data?.stats;
 
   return (
     <div className="min-h-screen bg-background pt-10 pb-20 font-sans transition-colors duration-200">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         
-        {/* ── Welcome Banner ── */}
-        <div className="bg-primary-900 dark:bg-primary-950 rounded-3xl p-8 md:p-10 text-white shadow-xl relative overflow-hidden transition-colors">
-          <div className="absolute top-0 right-0 p-12 opacity-10">
-            <ShoppingBag className="w-48 h-48" />
-          </div>
-          <div className="relative z-10 max-w-2xl">
-            <h1 className="text-3xl md:text-4xl font-extrabold mb-2 tracking-tight">
-              Welcome back, {user?.name?.split(' ')[0]}! 👋
+        <div className="flex flex-col gap-4 border-b border-border-subtle pb-6 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <h1 className="text-3xl font-extrabold font-display tracking-tight text-foreground">
+              {user?.name ? `Welcome back, ${user.name.split(' ')[0]}` : 'Your activity'}
             </h1>
-            <p className="text-primary-200 text-lg mb-8 font-medium">Ready to discover fresh produce from local farmers?</p>
-            <Link href="/marketplace" className="inline-flex items-center gap-2 bg-white text-primary-900 px-6 py-3 rounded-xl font-bold hover:bg-primary-50 transition-colors shadow-sm">
-              <ShoppingBag className="w-5 h-5" />
-              Start Shopping
-            </Link>
+            <p className="mt-2 text-foreground-secondary">Recent orders and account activity.</p>
           </div>
+          <Link href="/marketplace" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-primary-700 px-5 font-semibold text-white hover:bg-primary-800 dark:bg-primary-400 dark:text-earth-950 dark:hover:bg-primary-300">
+              <ShoppingBag className="h-5 w-5" aria-hidden="true" />
+              Browse nearby produce
+            </Link>
         </div>
 
         {/* ── Metrics Row ── */}
         <div>
-          <h2 className="text-xl font-bold text-foreground mb-4 tracking-tight">Your Activity</h2>
+          <h2 className="text-xl font-bold text-foreground mb-4 tracking-tight">Your activity</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             
             <div className="card p-6 flex flex-col justify-between">
@@ -108,8 +149,8 @@ function ConsumerDashboardContent() {
                 </div>
               </div>
               <div className="mt-6">
-                <p className="text-sm font-semibold text-foreground-secondary mb-1 uppercase tracking-wider">Total Orders</p>
-                <p className="text-3xl font-black text-foreground tracking-tight">{stats?.total_orders || 0}</p>
+                <p className="text-sm font-semibold text-foreground-secondary mb-1">Total orders</p>
+                <p className="text-3xl font-black text-foreground tracking-tight">{stats?.total_orders ?? '—'}</p>
               </div>
             </div>
 
@@ -120,8 +161,8 @@ function ConsumerDashboardContent() {
                 </div>
               </div>
               <div className="mt-6">
-                <p className="text-sm font-semibold text-foreground-secondary mb-1 uppercase tracking-wider">Active Orders</p>
-                <p className="text-3xl font-black text-foreground tracking-tight">{stats?.active_orders || 0}</p>
+                <p className="text-sm font-semibold text-foreground-secondary mb-1">Active orders</p>
+                <p className="text-3xl font-black text-foreground tracking-tight">{stats?.active_orders ?? '—'}</p>
               </div>
             </div>
 
@@ -132,8 +173,8 @@ function ConsumerDashboardContent() {
                 </div>
               </div>
               <div className="mt-6">
-                <p className="text-sm font-semibold text-foreground-secondary mb-1 uppercase tracking-wider">Completed</p>
-                <p className="text-3xl font-black text-foreground tracking-tight">{stats?.completed_orders || 0}</p>
+                <p className="text-sm font-semibold text-foreground-secondary mb-1">Completed orders</p>
+                <p className="text-3xl font-black text-foreground tracking-tight">{stats?.completed_orders ?? '—'}</p>
               </div>
             </div>
 
@@ -144,8 +185,8 @@ function ConsumerDashboardContent() {
                 </div>
               </div>
               <div className="mt-6">
-                <p className="text-sm font-semibold text-foreground-secondary mb-1 uppercase tracking-wider">Total Spent</p>
-                <p className="text-3xl font-black text-primary-700 dark:text-primary-400 tracking-tight">{formatCurrency(stats?.total_spent || 0)}</p>
+                <p className="text-sm font-semibold text-foreground-secondary mb-1">Total spent</p>
+                <p className="text-3xl font-black text-primary-700 dark:text-primary-400 tracking-tight">{stats?.total_spent === undefined ? '—' : formatCurrency(stats.total_spent)}</p>
               </div>
             </div>
 
@@ -159,18 +200,29 @@ function ConsumerDashboardContent() {
           <div className="lg:col-span-2">
             <div className="card overflow-hidden h-full flex flex-col">
               <div className="p-6 border-b border-border-default flex items-center justify-between bg-surface transition-colors">
-                <h2 className="text-lg font-bold text-foreground tracking-tight">Recent Orders</h2>
-                <Link href="/consumer/orders" className="text-sm font-semibold text-primary-600 dark:text-primary-400 hover:text-primary-800 dark:hover:text-primary-300 flex items-center gap-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 rounded px-1 -mr-1">
+                <h2 className="text-lg font-bold text-foreground tracking-tight">Recent orders</h2>
+                <Link href="/consumer/orders" className="min-h-11 text-sm font-semibold text-primary-700 dark:text-primary-400 hover:text-primary-800 dark:hover:text-primary-300 flex items-center gap-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 rounded px-1 -mr-1">
                   View all <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>
 
               <div className="p-6 flex-1 bg-surface-muted/30 transition-colors">
-                {!data?.recentOrders?.length ? (
+                {data.recentOrders === undefined ? (
+                  <EmptyState
+                    title="Recent orders are unavailable"
+                    description="This dashboard did not include recent order details."
+                    icon={<ShoppingBag className="w-12 h-12 text-foreground-muted" />}
+                    actionText="Open order history"
+                    actionHref="/consumer/orders"
+                    className="shadow-none border-0 py-12 bg-transparent"
+                  />
+                ) : data.recentOrders.length === 0 ? (
                   <EmptyState 
                     title="No orders yet" 
-                    description="Your recent purchases will appear here." 
+                    description="Your recent purchases will appear here after checkout." 
                     icon={<ShoppingBag className="w-12 h-12 text-foreground-muted" />} 
+                    actionText="Browse nearby produce"
+                    actionHref="/marketplace"
                     className="shadow-none border-0 py-12 bg-transparent" 
                   />
                 ) : (
@@ -180,7 +232,7 @@ function ConsumerDashboardContent() {
                       const StatusIcon = statusConf.icon;
                       return (
                         <Link key={order.id} href={`/orders/${order.id}`}
-                          className="flex flex-col sm:flex-row sm:items-center justify-between p-5 bg-surface border border-border-default rounded-xl hover:border-primary-500 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 transition-all group">
+                          className="flex min-h-11 flex-col sm:flex-row sm:items-center justify-between p-4 bg-surface border border-border-default rounded-xl hover:border-primary-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 transition-colors group sm:p-5">
                           <div>
                             <div className="flex items-center gap-3 mb-1">
                               <p className="font-bold text-foreground text-lg group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
@@ -198,8 +250,8 @@ function ConsumerDashboardContent() {
                           </div>
                           <div className="mt-4 sm:mt-0 sm:text-right">
                             <span className="text-lg font-black text-foreground">{formatCurrency(order.total_amount)}</span>
-                            <div className="text-xs font-semibold text-primary-600 dark:text-primary-400 mt-1 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-end gap-1">
-                              View Details <ArrowRight className="w-3 h-3" />
+                            <div className="text-xs font-semibold text-primary-700 dark:text-primary-400 mt-1 flex items-center justify-end gap-1">
+                              View details <ArrowRight className="w-3 h-3" />
                             </div>
                           </div>
                         </Link>
@@ -215,15 +267,26 @@ function ConsumerDashboardContent() {
           <div className="lg:col-span-1">
             <div className="card h-full flex flex-col mb-8">
               <div className="p-6 border-b border-border-default bg-surface transition-colors">
-                <h2 className="text-lg font-bold text-foreground tracking-tight">Favourite Farmers</h2>
+                <h2 className="text-lg font-bold text-foreground tracking-tight">Favourite farmers</h2>
                 <p className="text-sm text-foreground-secondary mt-1">Farms you frequently buy from</p>
               </div>
 
               <div className="p-6 flex-1 bg-surface-muted/30 transition-colors">
-                {!data?.favouriteFarmers?.length ? (
+                {data.favouriteFarmers === undefined ? (
+                  <div className="text-center py-10">
+                    <Star className="w-10 h-10 text-foreground-muted mx-auto mb-3" aria-hidden="true" />
+                    <p className="text-sm text-foreground-secondary">Favourite farmer details are unavailable.</p>
+                    <Link href="/marketplace" className="mt-4 inline-flex min-h-11 items-center font-semibold text-primary-700 dark:text-primary-400 hover:underline">
+                      Browse nearby produce
+                    </Link>
+                  </div>
+                ) : data.favouriteFarmers.length === 0 ? (
                   <div className="text-center py-10">
                     <Star className="w-10 h-10 text-foreground-muted mx-auto mb-3" />
-                    <p className="text-sm text-foreground-secondary">You haven't ordered enough from a specific farmer yet.</p>
+                    <p className="text-sm text-foreground-secondary">No favourite farmers to show yet.</p>
+                    <Link href="/marketplace" className="mt-4 inline-flex min-h-11 items-center font-semibold text-primary-700 dark:text-primary-400 hover:underline">
+                      Browse nearby produce
+                    </Link>
                   </div>
                 ) : (
                   <div className="space-y-4">
@@ -254,20 +317,20 @@ function ConsumerDashboardContent() {
             {/* Quick Actions */}
             <div className="card flex flex-col">
               <div className="p-6 border-b border-border-default bg-surface transition-colors">
-                <h2 className="text-lg font-bold text-foreground tracking-tight">Quick Actions</h2>
+                <h2 className="text-lg font-bold text-foreground tracking-tight">Quick actions</h2>
               </div>
               <div className="p-4 flex-1 bg-surface-muted/30 space-y-2 transition-colors">
                 <Link href="/marketplace" className="flex items-center gap-3 p-3 bg-surface rounded-lg border border-border-default hover:border-primary-500 hover:text-primary-600 dark:hover:text-primary-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500">
                   <div className="p-2 bg-primary-50 dark:bg-primary-900/30 rounded-md text-primary-600 dark:text-primary-400"><ShoppingBag className="w-5 h-5" /></div>
-                  <span className="font-semibold text-foreground">Browse Marketplace</span>
+                  <span className="font-semibold text-foreground">Browse marketplace</span>
                 </Link>
                 <Link href="/consumer/orders" className="flex items-center gap-3 p-3 bg-surface rounded-lg border border-border-default hover:border-primary-500 hover:text-primary-600 dark:hover:text-primary-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500">
                   <div className="p-2 bg-surface-elevated rounded-md text-foreground-secondary border border-border-default"><Package className="w-5 h-5" /></div>
-                  <span className="font-semibold text-foreground">View All Orders</span>
+                  <span className="font-semibold text-foreground">View all orders</span>
                 </Link>
                 <Link href="/profile" className="flex items-center gap-3 p-3 bg-surface rounded-lg border border-border-default hover:border-primary-500 hover:text-primary-600 dark:hover:text-primary-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500">
                   <div className="p-2 bg-surface-elevated rounded-md text-foreground-secondary border border-border-default"><User className="w-5 h-5" /></div>
-                  <span className="font-semibold text-foreground">Manage Profile</span>
+                  <span className="font-semibold text-foreground">Manage profile</span>
                 </Link>
               </div>
             </div>

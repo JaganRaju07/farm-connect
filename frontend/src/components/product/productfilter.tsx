@@ -1,6 +1,6 @@
 import React from 'react';
-import { X, SlidersHorizontal, Check } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { X, SlidersHorizontal } from 'lucide-react';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import Button from '@/components/ui/button';
 import Input from '@/components/ui/Input';
 
@@ -24,7 +24,8 @@ interface ProductFilterProps {
 const CATEGORIES = ['All', 'Vegetables', 'Fruits', 'Dairy', 'Grains', 'Spices', 'Meat', 'Other'];
 
 export function ProductFilter({ isOpen, onClose, filters, setFilters, onApply, onReset }: ProductFilterProps) {
-  
+  const reduceMotion = useReducedMotion();
+
   const handleCategory = (cat: string) => {
     setFilters(prev => ({ ...prev, category: cat === 'All' ? '' : cat }));
   };
@@ -40,19 +41,20 @@ export function ProductFilter({ isOpen, onClose, filters, setFilters, onApply, o
         <>
           {/* Backdrop */}
           <motion.div
-            initial={{ opacity: 0 }}
+            initial={reduceMotion ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
+            transition={reduceMotion ? { duration: 0 } : undefined}
             onClick={onClose}
             className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 transition-opacity"
           />
 
           {/* Drawer / Bottom Sheet */}
           <motion.div
-            initial={{ y: '100%', x: 0 }}
+            initial={reduceMotion ? false : { y: '100%', x: 0 }}
             animate={{ y: 0, x: 0 }}
-            exit={{ y: '100%', x: 0 }}
-            transition={{ type: 'spring', damping: 25, stiffness: 200 }}
+            exit={reduceMotion ? { opacity: 0 } : { y: '100%', x: 0 }}
+            transition={reduceMotion ? { duration: 0 } : { type: 'spring', damping: 25, stiffness: 200 }}
             className="fixed inset-x-0 bottom-0 z-50 w-full h-[85vh] bg-surface rounded-t-3xl shadow-2xl flex flex-col overflow-hidden md:inset-y-0 md:right-0 md:left-auto md:h-full md:max-w-sm md:rounded-none md:border-l md:border-border-default transition-colors duration-200"
           >
             {/* Mobile Drag Handle */}
@@ -68,7 +70,8 @@ export function ProductFilter({ isOpen, onClose, filters, setFilters, onApply, o
               </div>
               <button 
                 onClick={onClose}
-                className="w-8 h-8 rounded-full bg-surface-elevated flex items-center justify-center text-foreground-muted hover:text-foreground hover:bg-surface-muted transition-colors"
+                aria-label="Close filters"
+                className="h-11 w-11 rounded-full border border-control-boundary bg-surface flex items-center justify-center text-foreground-muted hover:text-foreground hover:bg-surface-muted transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -79,7 +82,7 @@ export function ProductFilter({ isOpen, onClose, filters, setFilters, onApply, o
               
               {/* Category */}
               <div className="space-y-4">
-                <h3 className="text-sm font-bold text-foreground-secondary uppercase tracking-wider">Category</h3>
+                <h3 className="text-sm font-bold text-foreground-secondary">Category</h3>
                 <div className="flex flex-wrap gap-2">
                   {CATEGORIES.map(cat => {
                     const isActive = (cat === 'All' && !filters.category) || filters.category === cat.toLowerCase();
@@ -87,10 +90,11 @@ export function ProductFilter({ isOpen, onClose, filters, setFilters, onApply, o
                       <button
                         key={cat}
                         onClick={() => handleCategory(cat.toLowerCase())}
-                        className={`px-4 py-2 rounded-xl text-sm font-medium transition-all border ${
+                        aria-pressed={isActive}
+                        className={`min-h-11 px-4 rounded-xl text-sm font-medium transition-colors border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 ${
                           isActive 
-                            ? 'bg-primary-50 dark:bg-primary-900/30 text-primary-700 dark:text-primary-400 border-primary-200 dark:border-primary-800 shadow-sm' 
-                            : 'bg-surface text-foreground-secondary border-border-default hover:border-primary-500 hover:bg-surface-muted'
+                            ? 'bg-surface text-primary-700 dark:text-primary-400 border-control-boundary shadow-sm' 
+                            : 'bg-surface text-foreground-secondary border-control-boundary hover:border-primary-500 hover:bg-surface-muted'
                         }`}
                       >
                         {cat}
@@ -105,7 +109,7 @@ export function ProductFilter({ isOpen, onClose, filters, setFilters, onApply, o
               {/* Radius */}
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
-                  <h3 className="text-sm font-bold text-foreground-secondary uppercase tracking-wider">Distance Radius</h3>
+                  <h3 className="text-sm font-bold text-foreground-secondary">Distance radius</h3>
                   <span className="text-sm font-bold text-primary-600 dark:text-primary-400 bg-primary-50 dark:bg-primary-900/30 px-2 py-0.5 rounded-md">
                     {filters.radius} km
                   </span>
@@ -117,7 +121,7 @@ export function ProductFilter({ isOpen, onClose, filters, setFilters, onApply, o
                   step="5"
                   value={filters.radius}
                   onChange={(e) => setFilters(prev => ({ ...prev, radius: Number(e.target.value) }))}
-                  className="w-full accent-primary-600 dark:accent-primary-500 h-2 bg-border-default rounded-lg appearance-none cursor-pointer"
+                  className="h-11 w-full rounded-lg border border-control-boundary bg-surface px-2 accent-primary-600 dark:accent-primary-500 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
                 />
                 <div className="flex justify-between text-xs font-medium text-foreground-muted">
                   <span>5km</span>
@@ -129,7 +133,7 @@ export function ProductFilter({ isOpen, onClose, filters, setFilters, onApply, o
 
               {/* Price Range */}
               <div className="space-y-4">
-                <h3 className="text-sm font-bold text-foreground-secondary uppercase tracking-wider">Price Range (₹)</h3>
+                <h3 className="text-sm font-bold text-foreground-secondary">Price range (₹)</h3>
                 <div className="flex items-center gap-4">
                   <div className="flex-1">
                     <label className="text-xs text-foreground-secondary mb-1 block">Min</label>
@@ -138,7 +142,7 @@ export function ProductFilter({ isOpen, onClose, filters, setFilters, onApply, o
                       placeholder="0"
                       value={filters.minPrice}
                       onChange={(e: any) => setFilters(prev => ({ ...prev, minPrice: e.target.value }))}
-                      className="py-2"
+                      className="min-h-11"
                     />
                   </div>
                   <div className="text-foreground-muted mt-5">-</div>
@@ -149,7 +153,7 @@ export function ProductFilter({ isOpen, onClose, filters, setFilters, onApply, o
                       placeholder="Max"
                       value={filters.maxPrice}
                       onChange={(e: any) => setFilters(prev => ({ ...prev, maxPrice: e.target.value }))}
-                      className="py-2"
+                      className="min-h-11"
                     />
                   </div>
                 </div>
@@ -158,8 +162,8 @@ export function ProductFilter({ isOpen, onClose, filters, setFilters, onApply, o
               <hr className="border-border-default" />
 
               {/* Organic Only */}
-              <label className="flex items-center justify-between cursor-pointer group">
-                <span className="text-sm font-bold text-foreground">Organic Produce Only</span>
+              <label className="flex min-h-11 items-center justify-between cursor-pointer group focus-within:outline-none focus-within:ring-2 focus-within:ring-primary-500 focus-within:rounded-lg">
+                <span className="text-sm font-bold text-foreground">Organic produce only</span>
                 <div className="relative">
                   <input
                     type="checkbox"
@@ -167,7 +171,7 @@ export function ProductFilter({ isOpen, onClose, filters, setFilters, onApply, o
                     checked={filters.isOrganic}
                     onChange={(e) => setFilters(prev => ({ ...prev, isOrganic: e.target.checked }))}
                   />
-                  <div className={`w-12 h-6 rounded-full transition-colors ${filters.isOrganic ? 'bg-primary-600 dark:bg-primary-500' : 'bg-border-default group-hover:bg-border-strong'}`}>
+                  <div className={`w-12 h-6 rounded-full border border-control-boundary transition-colors ${filters.isOrganic ? 'bg-primary-600 dark:bg-primary-500' : 'bg-surface'}`}>
                     <div className={`absolute top-1 left-1 bg-white w-4 h-4 rounded-full transition-transform ${filters.isOrganic ? 'translate-x-6' : 'translate-x-0'}`} />
                   </div>
                 </div>
@@ -185,10 +189,10 @@ export function ProductFilter({ isOpen, onClose, filters, setFilters, onApply, o
                 }} 
                 className="flex-1"
               >
-                Clear All
+                Clear all
               </Button>
               <Button onClick={handleApply} variant="primary" className="flex-1">
-                Apply Filters
+                Apply filters
               </Button>
             </div>
           </motion.div>

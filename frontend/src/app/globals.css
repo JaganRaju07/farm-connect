@@ -194,6 +194,30 @@
     border-color: var(--foreground-muted);
   }
 
+  .farm-connect-map .leaflet-control-zoom a {
+    width: 44px;
+    height: 44px;
+    line-height: 42px;
+    background-color: var(--surface);
+    color: var(--foreground);
+    border-bottom-color: var(--control-boundary);
+  }
+
+  .farm-connect-map .leaflet-control-zoom {
+    border: 1px solid var(--control-boundary);
+    border-radius: 0.5rem;
+    overflow: hidden;
+  }
+
+  .farm-connect-map .leaflet-control-zoom a:hover {
+    background-color: var(--surface-muted);
+  }
+
+  .farm-connect-map .leaflet-control-zoom a:focus-visible {
+    outline: 2px solid var(--focus-color);
+    outline-offset: 2px;
+  }
+
   .btn-accent {
     display: inline-flex;
     align-items: center;

@@ -4,7 +4,7 @@
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { getMyOrders, Order } from '@/lib/api/orders';
-import { ShoppingBag, Calendar, ArrowRight, Loader2 } from 'lucide-react';
+import { ShoppingBag, Calendar, ArrowRight, Loader2, AlertCircle } from 'lucide-react';
 import Link from 'next/link';
 
 export default function ConsumerOrdersPage() {
@@ -12,6 +12,7 @@ export default function ConsumerOrdersPage() {
   const [orders, setOrders] = useState<Order[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [retryCount, setRetryCount] = useState(0);
 
   const token = typeof window !== 'undefined' ? localStorage.getItem('auth_token') : '';
 
@@ -22,55 +23,66 @@ export default function ConsumerOrdersPage() {
     }
 
     const fetchOrders = async () => {
+      setLoading(true);
+      setError('');
       try {
         const data = await getMyOrders();
-        setOrders(data || []);
+        if (!Array.isArray(data)) {
+          setError('The order list response was incomplete. Try again.');
+          return;
+        }
+        setOrders(data);
       } catch (err) {
-        setError('Failed to load your orders. Please try again.');
+        setError('We couldn’t retrieve the order list. Check your connection, then try again.');
       } finally {
         setLoading(false);
       }
     };
 
     fetchOrders();
-  }, [token, router]);
+  }, [token, router, retryCount]);
 
   if (loading) {
     return (
-      <div className="container mx-auto px-4 py-16 text-center">
-        <Loader2 className="w-10 h-10 animate-spin text-primary-600 mx-auto" />
+      <div className="container mx-auto max-w-4xl space-y-4 px-4 py-12" role="status" aria-label="Loading orders">
+        <Loader2 className="w-8 h-8 animate-spin text-primary-600 mx-auto" aria-hidden="true" />
+        {[1, 2, 3].map(index => <div key={index} className="card h-24 animate-pulse bg-surface" />)}
       </div>
     );
   }
 
   return (
-    <div className="container mx-auto px-4 py-8 max-w-4xl animate-fade-in">
+    <div className="container mx-auto px-4 py-8 max-w-4xl">
       <div className="flex items-center justify-between mb-8">
-        <h1 className="text-3xl font-bold text-gray-900">My Orders</h1>
+        <h1 className="text-3xl font-bold font-display text-foreground">My orders</h1>
         <Link 
           href="/marketplace" 
-          className="text-sm font-semibold text-primary-650 hover:text-primary-700 flex items-center gap-1 transition-colors"
+          className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-primary-700 dark:text-primary-400 hover:underline transition-colors"
         >
-          Back to Marketplace <ArrowRight className="w-4 h-4" />
+          Browse produce <ArrowRight className="w-4 h-4" />
         </Link>
       </div>
 
-      {error && (
-        <div className="bg-red-50 text-red-700 p-4 rounded-xl border border-red-200 mb-6">
-          {error}
+      {error ? (
+        <div role="alert" className="card flex flex-col items-start gap-4 p-6">
+          <div className="flex items-start gap-3">
+            <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-red-700 dark:text-red-400" aria-hidden="true" />
+            <div>
+              <p className="font-semibold text-foreground">We couldn’t load your orders.</p>
+              <p className="mt-1 text-sm text-foreground-secondary">{error}</p>
+            </div>
+          </div>
+          <button type="button" onClick={() => setRetryCount(count => count + 1)} className="btn-secondary min-h-11 px-4">
+            Try again
+          </button>
         </div>
-      )}
-
-      {orders.length === 0 ? (
-        <div className="bg-white rounded-2xl border border-gray-200 p-12 text-center shadow-xs">
-          <ShoppingBag className="w-12 h-12 text-gray-300 mx-auto mb-3" />
-          <p className="text-gray-600 font-semibold text-lg">No orders placed yet!</p>
-          <p className="text-gray-500 text-sm mt-1 mb-6">Explore our fresh products from local farmers.</p>
-          <Link
-            href="/marketplace"
-            className="inline-block bg-primary-600 text-white dark:bg-primary-400 dark:text-earth-950 font-semibold px-6 py-2.5 rounded-lg hover:bg-primary-700 dark:hover:bg-primary-300 transition-colors"
-          >
-            Start Shopping
+      ) : orders.length === 0 ? (
+        <div className="card p-8 text-center sm:p-12">
+          <ShoppingBag className="w-12 h-12 text-foreground-muted mx-auto mb-3" aria-hidden="true" />
+          <p className="text-foreground font-semibold text-lg">No orders yet</p>
+          <p className="text-foreground-secondary text-sm mt-1 mb-6">Your orders will appear here after checkout.</p>
+          <Link href="/marketplace" className="inline-flex min-h-11 items-center rounded-lg bg-primary-700 px-6 font-semibold text-white hover:bg-primary-800 dark:bg-primary-400 dark:text-earth-950 dark:hover:bg-primary-300">
+            Browse nearby produce
           </Link>
         </div>
       ) : (
@@ -78,43 +90,43 @@ export default function ConsumerOrdersPage() {
           {orders.map(order => (
             <div 
               key={order.id} 
-              className="bg-white rounded-xl border border-gray-200 shadow-sm p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:border-gray-300 transition-all"
+              className="card flex flex-col gap-4 p-4 transition-colors sm:p-6 md:flex-row md:items-center md:justify-between"
             >
               <div className="space-y-1">
-                <div className="flex items-center gap-3">
-                  <span className="font-bold text-gray-950 text-base">#{order.order_number}</span>
-                  <span className={`inline-flex text-xs px-2.5 py-0.5 rounded-full font-medium ${
+                <div className="flex flex-wrap items-center gap-3">
+                  <span className="font-bold text-foreground text-base">#{order.order_number}</span>
+                  <span className={`inline-flex text-xs px-2.5 py-1 rounded-full font-semibold ${
                     order.order_status === 'pending'
                       ? 'bg-amber-100 text-amber-700'
                       : order.order_status === 'confirmed'
                       ? 'bg-blue-100 text-blue-700'
                       : order.order_status === 'delivered' || order.order_status === 'completed'
-                      ? 'bg-primary-100 text-primary-700'
-                      : 'bg-gray-100 text-gray-700'
+                      ? 'bg-primary-100 text-primary-700 dark:bg-primary-900 dark:text-primary-300'
+                      : 'bg-surface-muted text-foreground-secondary'
                   }`}>
-                    {order.order_status}
+                    {order.order_status.replace('_', ' ')}
                   </span>
                 </div>
-                <div className="flex items-center gap-4 text-xs text-gray-500">
+                <div className="flex flex-wrap items-center gap-4 text-xs text-foreground-secondary">
                   <span className="flex items-center gap-1">
-                    <Calendar className="w-3.5 h-3.5" />
+                    <Calendar className="w-3.5 h-3.5" aria-hidden="true" />
                     {new Date(order.created_at).toLocaleDateString('en-IN', { dateStyle: 'medium' })}
                   </span>
-                  <span>Farmer: <strong className="text-gray-750 font-semibold">{order.farmer_name}</strong></span>
+                  <span>Farmer: <strong className="text-foreground font-semibold">{order.farmer_name}</strong></span>
                 </div>
               </div>
 
               <div className="flex items-center justify-between md:justify-end gap-6 border-t md:border-t-0 pt-3 md:pt-0">
                 <div className="text-left md:text-right">
-                  <p className="text-xs text-gray-500">Total Amount</p>
-                  <p className="text-base font-bold text-primary-600">₹{order.total_amount.toFixed(2)}</p>
+                  <p className="text-xs text-foreground-secondary">Total</p>
+                  <p className="text-base font-bold text-primary-700 dark:text-primary-400">₹{order.total_amount.toFixed(2)}</p>
                 </div>
                 <Link
                   href={`/orders/${order.id}`}
-                  className="px-4 py-2 border border-gray-250 text-gray-700 hover:bg-gray-50 rounded-lg text-sm font-semibold transition-colors flex items-center gap-1"
+                  className="inline-flex min-h-11 items-center gap-1 rounded-lg border border-control-boundary bg-surface px-4 text-sm font-semibold text-foreground hover:bg-surface-muted transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
                 >
-                  Track Order
-                  <ArrowRight className="w-4 h-4 text-gray-400" />
+                  Track order
+                  <ArrowRight className="w-4 h-4 text-foreground-muted" />
                 </Link>
               </div>
             </div>

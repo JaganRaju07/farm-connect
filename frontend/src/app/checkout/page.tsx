@@ -122,9 +122,9 @@ function CheckoutContent() {
       {/* ── Top Nav ── */}
       <div className="bg-surface border-b border-border-default sticky top-0 z-40 transition-colors">
         <div className="max-w-6xl mx-auto px-4 h-16 flex items-center">
-          <Link href="/cart" className="inline-flex items-center gap-2 text-foreground-secondary hover:text-foreground font-medium transition-colors">
+          <Link href="/cart" className="inline-flex min-h-11 items-center gap-2 px-2 text-foreground-secondary hover:text-foreground font-medium transition-colors">
             <ArrowLeft className="w-4 h-4" />
-            Back to Cart
+            Back to cart
           </Link>
         </div>
       </div>
@@ -132,7 +132,7 @@ function CheckoutContent() {
       <div className="max-w-6xl mx-auto px-4 py-8 md:py-12 animate-enter">
         <div className="mb-10">
           <h1 className="text-3xl font-extrabold font-display text-foreground tracking-tight">Checkout</h1>
-          <p className="text-foreground-secondary mt-2">Complete your order with farm-fresh products.</p>
+          <p className="text-foreground-secondary mt-2">Add your delivery details to place this order.</p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
@@ -143,20 +143,28 @@ function CheckoutContent() {
               
               <div className="border-b border-border-default pb-6 transition-colors">
                 <h2 className="text-lg font-bold font-display text-foreground mb-6 flex items-center gap-2">
-                  <span className="w-6 h-6 rounded-full bg-primary-100 dark:bg-primary-900/30 text-primary-700 dark:text-primary-400 flex items-center justify-center text-sm border border-primary-200 dark:border-primary-800">1</span>
-                  Delivery Details
+                  Delivery details
                 </h2>
                 
                 {/* Location indicator */}
-                <div className="bg-primary-50/50 dark:bg-primary-900/10 border border-primary-100 dark:border-primary-900/50 rounded-xl p-4 flex items-start gap-4 mb-6">
+                <div className="bg-surface border border-control-boundary rounded-xl p-4 flex items-start gap-4 mb-6">
                   <div className="bg-surface p-2 rounded-lg shadow-sm border border-border-default">
                     <MapPin className="w-5 h-5 text-primary-600 dark:text-primary-400" />
                   </div>
                   <div>
-                    <p className="font-semibold text-foreground">GPS Location Active</p>
-                    <p className="text-sm text-foreground-secondary mt-0.5">
-                      {latitude?.toFixed(4)}°N, {longitude?.toFixed(4)}°E
-                    </p>
+                    {latitude != null && longitude != null ? (
+                      <>
+                        <p className="font-semibold text-foreground">Delivery location available</p>
+                        <p className="text-sm text-foreground-secondary mt-0.5">
+                          {latitude.toFixed(4)}°N, {longitude.toFixed(4)}°E
+                        </p>
+                      </>
+                    ) : (
+                      <>
+                        <p className="font-semibold text-foreground">Delivery location needed</p>
+                        <p className="text-sm text-foreground-secondary mt-0.5">Allow location access to place your order.</p>
+                      </>
+                    )}
                   </div>
                 </div>
 
@@ -168,7 +176,7 @@ function CheckoutContent() {
                       value={address}
                       onChange={e => setAddress(e.target.value)}
                       rows={3}
-                      className="w-full px-4 py-2 bg-surface border rounded-lg text-foreground placeholder:text-foreground-muted transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-offset-0 dark:focus:ring-offset-surface border-border-default focus:border-primary-500 focus:ring-primary-500 disabled:bg-surface-muted disabled:cursor-not-allowed resize-none"
+                      className="w-full min-h-11 px-4 py-2 bg-surface border rounded-lg text-foreground placeholder:text-foreground-muted transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-offset-0 dark:focus:ring-offset-surface border-control-boundary focus:border-primary-500 focus:ring-primary-500 disabled:bg-surface-muted disabled:cursor-not-allowed resize-none"
                       placeholder="House/Flat, Street, Landmark..."
                     />
                   </div>
@@ -181,6 +189,7 @@ function CheckoutContent() {
                       value={city}
                       onChange={e => setCity(e.target.value)}
                       placeholder="Bengaluru"
+                      className="min-h-11"
                     />
                     <Input
                       label="Pincode *"
@@ -192,18 +201,19 @@ function CheckoutContent() {
                       maxLength={6}
                       pattern="[0-9]{6}"
                       inputMode="numeric"
+                      className="min-h-11"
                     />
                   </div>
 
                   <div>
                     <label className="block text-sm font-medium text-foreground-secondary mb-1">
-                      Special Instructions (Optional)
+                      Special instructions (optional)
                     </label>
                     <textarea
                       value={notes}
                       onChange={e => setNotes(e.target.value)}
                       rows={2}
-                      className="w-full px-4 py-2 bg-surface border rounded-lg text-foreground placeholder:text-foreground-muted transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-offset-0 dark:focus:ring-offset-surface border-border-default focus:border-primary-500 focus:ring-primary-500 disabled:bg-surface-muted disabled:cursor-not-allowed resize-none"
+                      className="w-full min-h-11 px-4 py-2 bg-surface border rounded-lg text-foreground placeholder:text-foreground-muted transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-offset-0 dark:focus:ring-offset-surface border-control-boundary focus:border-primary-500 focus:ring-primary-500 disabled:bg-surface-muted disabled:cursor-not-allowed resize-none"
                       placeholder="Any requests for the farmer (e.g. ring bell upon arrival)..."
                     />
                   </div>
@@ -211,8 +221,8 @@ function CheckoutContent() {
               </div>
 
               {error && (
-                <div className="bg-red-50 dark:bg-red-900/30 border border-red-200 dark:border-red-800/50 rounded-xl p-4 flex items-start gap-3">
-                  <AlertCircle className="w-5 h-5 text-red-600 dark:text-red-400 mt-0.5" />
+                <div role="alert" className="bg-red-50 dark:bg-red-900/30 border border-red-200 dark:border-red-800/50 rounded-xl p-4 flex items-start gap-3">
+                  <AlertCircle className="w-5 h-5 text-red-600 dark:text-red-400 mt-0.5" aria-hidden="true" />
                   <p className="text-sm text-red-800 dark:text-red-300 font-medium">{error}</p>
                 </div>
               )}
@@ -228,7 +238,7 @@ function CheckoutContent() {
                 className="h-14 text-lg"
               >
                 <CheckCircle2 className="w-5 h-5" />
-                Place Order (Cash on Delivery)
+                Place order (cash on delivery)
               </Button>
             </form>
           </div>
@@ -237,8 +247,7 @@ function CheckoutContent() {
           <div className="lg:col-span-1">
             <div className="card p-6 sticky top-24 bg-surface border-border-default transition-colors">
               <h2 className="text-lg font-bold font-display text-foreground mb-6 flex items-center gap-2">
-                <span className="w-6 h-6 rounded-full bg-surface-muted border border-border-default text-foreground-secondary flex items-center justify-center text-sm">2</span>
-                Order Summary
+                Order summary
               </h2>
 
               <div className="space-y-4 mb-6 max-h-64 overflow-y-auto pr-2 scrollbar-hide">
@@ -261,7 +270,7 @@ function CheckoutContent() {
                   <span className="text-foreground font-semibold">{formatPrice(subtotal)}</span>
                 </div>
                 <div className="flex justify-between text-sm text-foreground-secondary font-medium">
-                  <span>Platform & Delivery</span>
+                  <span>Platform and delivery</span>
                   <span className="text-foreground font-semibold">{formatPrice(DELIVERY_FEE)}</span>
                 </div>
                 
@@ -271,11 +280,10 @@ function CheckoutContent() {
                 </div>
               </div>
 
-              <div className="mt-8 bg-amber-50 dark:bg-amber-900/10 border border-amber-200/50 dark:border-amber-900/50 rounded-xl p-4 flex items-start gap-3">
-                <div className="text-lg">💰</div>
+              <div className="mt-8 bg-accent-50 dark:bg-accent-50 border border-accent-200 dark:border-accent-200 rounded-xl p-4">
                 <div>
-                  <p className="text-sm font-bold text-amber-900 dark:text-amber-500">Cash on Delivery</p>
-                  <p className="text-xs text-amber-700 dark:text-amber-600/90 mt-0.5 leading-relaxed">
+                  <p className="text-sm font-bold text-primary-700 dark:text-accent-700">Cash on delivery</p>
+                  <p className="text-sm text-foreground-secondary mt-0.5 leading-relaxed">
                     You only pay when your order arrives. No online payment required today.
                   </p>
                 </div>

@@ -84,7 +84,7 @@ export default function MapExplorer({ products, consumerLocation }: MapExplorerP
   }
 
   return (
-    <div className="h-[600px] w-full rounded-2xl overflow-hidden border border-earth-200 shadow-sm relative z-0">
+    <div className="farm-connect-map h-[600px] w-full rounded-2xl overflow-hidden border border-earth-200 shadow-sm relative z-0">
       <MapContainer 
         center={bounds ? undefined : center} 
         zoom={bounds ? undefined : 11} 
@@ -110,7 +110,7 @@ export default function MapExplorer({ products, consumerLocation }: MapExplorerP
         {/* Consumer Marker */}
         <Marker position={center}>
           <Popup>
-            <div className="font-bold text-earth-900">Your Location</div>
+            <div className="font-bold text-earth-900">Your location</div>
             <div className="text-sm text-earth-500">Searching for farms nearby.</div>
           </Popup>
         </Marker>
@@ -126,7 +126,7 @@ export default function MapExplorer({ products, consumerLocation }: MapExplorerP
                 </p>
                 
                 <div className="space-y-2">
-                  <p className="text-xs font-bold text-earth-500 uppercase tracking-wider">Available Produce</p>
+                  <p className="text-sm font-semibold text-earth-500">Available produce</p>
                   <ul className="text-sm space-y-2">
                     {farmer.products.slice(0, 3).map((p: any) => (
                       <li key={p.id} className="bg-earth-50 px-3 py-2 rounded flex flex-col gap-1 border border-earth-100">
@@ -135,13 +135,13 @@ export default function MapExplorer({ products, consumerLocation }: MapExplorerP
                           <span className="font-bold text-primary-700 whitespace-nowrap">₹{p.price}/{p.unit}</span>
                         </div>
                         {p.harvestDate && getRelativeHarvestDate(p.harvestDate) && (
-                          <div className="flex items-center text-[10px] font-medium text-success-700 bg-success-100/50 w-fit px-1.5 py-0.5 rounded">
+                          <div className="flex items-center text-xs font-semibold text-primary-600 bg-accent-300 border border-accent-500 w-fit px-2 py-1 rounded-md dark:bg-accent-300 dark:text-earth-950 dark:border-accent-500">
                             <Leaf className="w-2.5 h-2.5 mr-1" />
                             {getRelativeHarvestDate(p.harvestDate)}
                           </div>
                         )}
-                        <Link href={`/product/${p.id}`} className="text-xs text-primary-600 hover:underline flex items-center mt-1">
-                          View Details <ExternalLink className="w-3 h-3 ml-1" />
+                        <Link href={`/product/${p.id}`} className="inline-flex min-h-11 items-center gap-1 text-sm text-primary-700 dark:text-primary-400 hover:underline mt-1">
+                          View details <ExternalLink className="w-3 h-3 ml-1" />
                         </Link>
                       </li>
                     ))}

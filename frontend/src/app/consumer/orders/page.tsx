@@ -1,17 +1,17 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
 import axios from 'axios';
 import ProtectedRoute from '@/components/common/ProtectedRoute';
 import { useToast } from '@/context/ToastContext';
-import { Package, XCircle, ChevronRight, Loader2, Clock, CheckCircle, MapPin, Store } from 'lucide-react';
+import { Package, XCircle, ChevronRight, Loader2, Clock, CheckCircle, MapPin, Store, AlertCircle } from 'lucide-react';
 import { EmptyState } from '@/components/common/EmptyState';
 
 const API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api/v1';
 
 const TABS = [
-  { key: 'all', label: 'All Orders' },
+  { key: 'all', label: 'All orders' },
   { key: 'active', label: 'Active' },
   { key: 'completed', label: 'Completed' },
   { key: 'cancelled', label: 'Cancelled' }
@@ -24,30 +24,40 @@ function ConsumerOrdersContent() {
   const [loading, setLoading] = useState(true);
   const [cancelling, setCancelling] = useState<number | null>(null);
   const [apiError, setApiError] = useState(false);
+  const [loadError, setLoadError] = useState(false);
+  const [responseError, setResponseError] = useState(false);
+  const [retryCount, setRetryCount] = useState(0);
 
-  useEffect(() => {
-    fetchOrders();
-  }, [activeTab]);
-
-  const fetchOrders = async () => {
+  const fetchOrders = useCallback(async () => {
     setLoading(true);
+    setLoadError(false);
+    setApiError(false);
+    setResponseError(false);
     try {
       const params = activeTab !== 'all' ? `?status=${activeTab}` : '';
       const res = await axios.get(`${API}/consumer/orders${params}`, {
         headers: { Authorization: `Bearer ${localStorage.getItem('auth_token')}` }
       });
-      setOrders(res.data.data?.orders || []);
-      setApiError(false);
+      const responseOrders = res.data.data?.orders;
+      if (!Array.isArray(responseOrders)) {
+        setResponseError(true);
+        setLoadError(true);
+        return;
+      }
+      setOrders(responseOrders);
     } catch (error: any) {
       if (error.response?.status === 404) {
         setApiError(true);
-      } else {
-        showError('Failed to load orders');
       }
+      setLoadError(true);
     } finally {
       setLoading(false);
     }
-  };
+  }, [activeTab, retryCount]);
+
+  useEffect(() => {
+    fetchOrders();
+  }, [fetchOrders]);
 
   const handleCancel = async (orderId: number) => {
     if (!confirm('Cancel this order? Stock will be restored.')) return;
@@ -90,20 +100,21 @@ function ConsumerOrdersContent() {
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <div className="mb-8">
-          <h1 className="text-3xl font-extrabold font-display text-earth-900 tracking-tight">Order History</h1>
-          <p className="text-earth-500 mt-1">Track and manage your farm-fresh deliveries.</p>
+          <h1 className="text-3xl font-extrabold font-display text-foreground tracking-tight">Your orders</h1>
+          <p className="text-foreground-secondary mt-1">Track deliveries and review past orders.</p>
         </div>
         
         {/* ── Tabs ── */}
-        <div className="flex overflow-x-auto gap-2 bg-earth-100 p-1.5 rounded-xl mb-8 w-fit scrollbar-hide border border-earth-200">
+        <div className="flex max-w-full overflow-x-auto gap-2 bg-surface p-1 rounded-xl mb-8 w-fit scrollbar-hide border border-control-boundary" role="group" aria-label="Filter orders">
           {TABS.map(tab => (
             <button
               key={tab.key}
               onClick={() => setActiveTab(tab.key)}
-              className={`px-5 py-2.5 rounded-lg text-sm font-bold transition-all whitespace-nowrap ${
+              aria-pressed={activeTab === tab.key}
+              className={`min-h-11 px-4 rounded-lg text-sm font-semibold transition-colors whitespace-nowrap ${
                 activeTab === tab.key
-                  ? 'bg-white text-primary-700 shadow-sm border border-earth-200'
-                  : 'text-earth-600 hover:text-earth-900 hover:bg-surface-muted'
+                  ? 'bg-primary-700 text-white dark:bg-primary-400 dark:text-earth-950'
+                  : 'text-foreground-secondary hover:text-foreground hover:bg-surface-muted'
               }`}>
               {tab.label}
             </button>
@@ -117,20 +128,33 @@ function ConsumerOrdersContent() {
               <div key={i} className="card h-32 animate-pulse bg-white border border-earth-200" />
             ))}
           </div>
-        ) : apiError ? (
-          <EmptyState
-            icon={<Package className="w-10 h-10 text-blue-500" />}
-            title="Backend Integration Pending"
-            description="The orders API endpoint is not yet available. Your order history will appear here once connected."
-            actionText="Browse Marketplace"
-            actionHref="/marketplace"
-          />
+        ) : loadError ? (
+          <div role="alert" className="card flex flex-col items-start gap-4 p-6">
+            <div className="flex items-start gap-3">
+              <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-red-700 dark:text-red-400" aria-hidden="true" />
+              <div>
+                <p className="font-semibold text-foreground">
+                  {apiError ? 'Your order history is unavailable.' : 'We couldn’t load your orders.'}
+                </p>
+                <p className="mt-1 text-sm text-foreground-secondary">
+                  {apiError
+                    ? 'The order list could not be retrieved. Try again, or browse nearby produce.'
+                    : responseError
+                    ? 'The response did not include order details. Try again.'
+                    : 'Check your connection, then try again.'}
+                </p>
+              </div>
+            </div>
+            <button type="button" onClick={() => setRetryCount(count => count + 1)} className="btn-secondary min-h-11 px-4">
+              Try again
+            </button>
+          </div>
         ) : orders.length === 0 ? (
           <EmptyState
             icon={<Package className="w-10 h-10 text-earth-400" />}
-            title={`No ${activeTab !== 'all' ? activeTab : ''} orders found`}
-            description="Looks like you haven't placed any orders yet."
-            actionText="Start Shopping"
+            title={activeTab === 'all' ? 'No orders yet' : `No ${activeTab} orders`}
+            description="Your orders will appear here after checkout."
+            actionText="Browse nearby produce"
             actionHref="/marketplace"
           />
         ) : (
@@ -140,11 +164,11 @@ function ConsumerOrdersContent() {
               const StatusIcon = statusConf.icon;
               
               return (
-                <div key={order.id} className="card p-6 flex flex-col sm:flex-row sm:items-center justify-between group hover:border-primary-300 transition-colors">
+                <div key={order.id} className="card p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between group transition-colors sm:p-6">
                   
                   <div className="mb-4 sm:mb-0">
                     <div className="flex items-center gap-3 mb-2">
-                      <p className="font-bold text-earth-900 text-lg group-hover:text-primary-700 transition-colors">
+                      <p className="font-bold text-foreground text-lg group-hover:text-primary-700 dark:group-hover:text-primary-400 transition-colors">
                         {order.order_number}
                       </p>
                       <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-bold border ${statusConf.bg} ${statusConf.color} ${statusConf.border}`}>
@@ -153,32 +177,32 @@ function ConsumerOrdersContent() {
                       </span>
                     </div>
                     
-                    <p className="text-sm font-medium text-earth-500 flex items-center gap-2">
+                    <p className="flex flex-wrap items-center gap-2 text-sm font-medium text-foreground-secondary">
                       <span>{new Date(order.created_at).toLocaleDateString('en-IN', { dateStyle: 'medium' })}</span>
-                      <span className="w-1 h-1 rounded-full bg-earth-300" />
-                      <span className="flex items-center gap-1 text-earth-700">
-                        <Store className="w-3.5 h-3.5 text-earth-400" />
+                      <span className="w-1 h-1 rounded-full bg-border-default" />
+                      <span className="flex items-center gap-1 text-foreground">
+                        <Store className="w-3.5 h-3.5 text-foreground-muted" aria-hidden="true" />
                         {order.farmer_name}
                       </span>
                     </p>
                   </div>
 
                   <div className="flex items-center justify-between sm:flex-col sm:items-end gap-3 sm:gap-2">
-                    <p className="font-black text-xl text-primary-700">{formatCurrency(order.total_amount)}</p>
+                    <p className="font-black text-xl text-primary-700 dark:text-primary-400">{formatCurrency(order.total_amount)}</p>
                     
                     <div className="flex items-center gap-3">
                       {order.order_status === 'pending' && (
                         <button
                           onClick={() => handleCancel(order.id)}
                           disabled={cancelling === order.id}
-                          className="flex items-center gap-1.5 text-sm font-bold text-red-600 hover:text-red-700 bg-red-50 px-3 py-1.5 rounded-lg border border-red-200 transition-colors disabled:opacity-50">
+                          className="flex min-h-11 items-center gap-1.5 rounded-lg border border-control-boundary bg-surface px-3 text-sm font-bold text-red-700 hover:bg-surface-muted dark:text-red-400 transition-colors disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500">
                           {cancelling === order.id ? <Loader2 className="w-4 h-4 animate-spin" /> : <XCircle className="w-4 h-4" />}
                           Cancel
                         </button>
                       )}
                       <Link href={`/orders/${order.id}`}
-                        className="flex items-center gap-1.5 text-sm font-bold text-primary-700 bg-primary-50 hover:bg-primary-100 px-4 py-1.5 rounded-lg border border-primary-200 transition-colors">
-                        Track Order <ChevronRight className="w-4 h-4" />
+                        className="flex min-h-11 items-center gap-1.5 rounded-lg border border-control-boundary bg-surface px-4 text-sm font-bold text-foreground hover:bg-surface-muted transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500">
+                        Track order <ChevronRight className="w-4 h-4" />
                       </Link>
                     </div>
                   </div>
