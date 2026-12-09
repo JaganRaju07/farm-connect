@@ -94,7 +94,7 @@ export default function WhatsGrowingAroundYou({
 
             <Link
               href="/marketplace"
-              className="inline-flex items-center justify-center gap-2 bg-primary-700 hover:bg-primary-800 dark:bg-primary-600 dark:hover:bg-primary-500 text-white font-semibold px-6 py-3.5 rounded-xl shadow-sm transition-transform hover:-translate-y-0.5 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-600"
+              className="inline-flex items-center justify-center gap-2 bg-primary-700 hover:bg-primary-800 dark:bg-primary-400 dark:text-earth-950 dark:hover:bg-primary-300 text-white font-semibold px-6 py-3.5 rounded-xl shadow-sm transition-transform hover:-translate-y-0.5 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-600"
             >
               Explore Local Farms <ArrowRight className="w-4 h-4" />
             </Link>

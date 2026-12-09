@@ -117,7 +117,7 @@ export default function FarmJourneyTimeline() {
                 >
                   <div className={`w-10 h-10 rounded-full flex items-center justify-center border transition-all ${
                     isActive 
-                      ? 'bg-primary-700 text-white border-primary-700 shadow-md dark:bg-primary-600 dark:border-primary-600' 
+                      ? 'bg-primary-700 text-white border-primary-700 shadow-md dark:bg-primary-400 dark:text-earth-950 dark:border-primary-400' 
                       : isPast 
                       ? 'bg-primary-100 dark:bg-primary-950 text-primary-800 dark:text-primary-300 border-primary-300' 
                       : 'bg-surface border-border-default'

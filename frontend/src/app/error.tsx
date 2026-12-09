@@ -35,7 +35,7 @@ export default function GlobalError({
           </button>
           <Link
             href="/"
-            className="inline-flex items-center justify-center gap-2 bg-primary-600 text-white px-6 py-3 rounded-xl font-bold hover:bg-primary-700 transition-colors shadow-[0_4px_20px_rgba(21,128,61,0.2)]"
+            className="inline-flex items-center justify-center gap-2 bg-primary-600 text-white dark:bg-primary-400 dark:text-earth-950 px-6 py-3 rounded-xl font-bold hover:bg-primary-700 dark:hover:bg-primary-300 transition-colors shadow-subtle"
           >
             <Home className="w-5 h-5" /> Back to Home
           </Link>

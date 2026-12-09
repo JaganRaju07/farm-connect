@@ -86,14 +86,14 @@ function SearchPageContent() {
           />
         </div>
         <button type="submit"
-          className="bg-primary-600 text-white px-6 py-3 rounded-xl font-medium hover:bg-primary-700 shadow-sm transition-colors hidden sm:block">
+          className="bg-primary-600 text-white dark:bg-primary-400 dark:text-earth-950 px-6 py-3 rounded-xl font-medium hover:bg-primary-700 dark:hover:bg-primary-300 shadow-sm transition-colors hidden sm:block">
           Search
         </button>
         <button type="button" onClick={() => setShowFilters(f => !f)}
           className={`border px-4 py-3 rounded-xl flex items-center gap-2 text-sm font-medium transition-colors shadow-sm ${showFilters ? 'bg-primary-50 border-primary-300 text-primary-700' : 'border-gray-300 text-gray-700 hover:bg-gray-50'}`}>
           <SlidersHorizontal className="w-4 h-4" />
           <span className="hidden sm:block">Filters</span>
-          {hasFilters && <span className="bg-primary-600 text-white text-xs w-4 h-4 rounded-full flex items-center justify-center font-bold">!</span>}
+          {hasFilters && <span className="bg-primary-600 text-white dark:bg-primary-400 dark:text-earth-950 text-xs w-4 h-4 rounded-full flex items-center justify-center font-bold">!</span>}
         </button>
       </form>
 
@@ -188,7 +188,7 @@ function SearchPageContent() {
                       name={p.name} 
                     />
                     {p.isOrganic && (
-                      <span className="absolute top-3 left-3 bg-primary-500/90 backdrop-blur-sm text-white text-xs px-2.5 py-1 rounded-full font-medium shadow-sm flex items-center gap-1">
+                      <span className="absolute top-3 left-3 bg-primary-500/90 dark:bg-primary-400 dark:text-earth-950 backdrop-blur-sm text-white text-xs px-2.5 py-1 rounded-full font-medium shadow-sm flex items-center gap-1">
                         <Leaf className="w-3 h-3" /> Organic
                       </span>
                     )}

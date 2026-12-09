@@ -11,7 +11,7 @@ interface FarmerSpotlightCardProps {
 
 export default function FarmerSpotlightCard({ farmer }: FarmerSpotlightCardProps) {
   return (
-    <div className="col-span-full bg-earth-900 text-white rounded-3xl overflow-hidden shadow-xl mb-4 flex flex-col md:flex-row relative group">
+    <div className="col-span-full bg-primary-950 text-white rounded-3xl overflow-hidden shadow-xl mb-4 flex flex-col md:flex-row relative group">
       <div className="absolute inset-0 opacity-20 bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-primary-400 via-transparent to-transparent transition-opacity group-hover:opacity-30 duration-500" />
       
       <div className="md:w-1/3 relative min-h-[200px] md:min-h-full bg-earth-800 overflow-hidden">
@@ -33,7 +33,7 @@ export default function FarmerSpotlightCard({ farmer }: FarmerSpotlightCardProps
         
         <h3 className="text-3xl md:text-4xl font-extrabold font-display mb-4 tracking-tight">{farmer.name}</h3>
         
-        <div className="flex flex-wrap items-center gap-3 text-earth-300 mb-8 text-sm">
+        <div className="flex flex-wrap items-center gap-3 text-white/80 mb-8 text-sm">
           <div className="flex items-center gap-1.5 bg-earth-800/60 backdrop-blur-md px-3 py-1.5 rounded-lg border border-earth-700/50">
             <MapPin className="w-4 h-4 text-primary-400" />
             <span className="font-medium text-white">{farmer.city}</span>
@@ -51,7 +51,7 @@ export default function FarmerSpotlightCard({ farmer }: FarmerSpotlightCardProps
         </div>
 
         <div className="flex gap-4">
-          <Link href={`/farmers/${farmer.id}`} className="inline-flex items-center justify-center bg-primary-600 hover:bg-primary-500 text-white font-bold py-3 px-6 rounded-xl transition-colors shadow-lg shadow-primary-900/50">
+          <Link href={`/farmers/${farmer.id}`} className="inline-flex items-center justify-center bg-primary-600 hover:bg-primary-500 text-white dark:bg-primary-400 dark:text-earth-950 dark:hover:bg-primary-300 font-bold py-3 px-6 rounded-xl transition-colors shadow-lg shadow-primary-900/50">
             <User className="w-4 h-4 mr-2" />
             View Farm Store
           </Link>

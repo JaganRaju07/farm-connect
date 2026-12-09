@@ -153,7 +153,7 @@ export default function ProductCard({ product }: ProductCardProps) {
 
           {/* Hover CTA */}
           <div className="absolute bottom-3 left-1/2 -translate-x-1/2 translate-y-10 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 z-10 w-[90%]">
-            <div className="bg-primary-600 text-white text-center py-2 rounded-lg text-sm font-semibold shadow-md">
+            <div className="bg-primary-600 text-white dark:bg-primary-400 dark:text-earth-950 text-center py-2 rounded-lg text-sm font-semibold shadow-md">
               View Details
             </div>
           </div>

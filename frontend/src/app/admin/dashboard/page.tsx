@@ -67,7 +67,7 @@ function AdminDashboardContent() {
           <nav className="flex flex-col gap-2">
             <Link 
               href="/admin/dashboard" 
-              className="flex items-center gap-3 px-4 py-2.5 rounded-lg bg-primary-600 dark:bg-primary-500 text-white font-medium shadow-xs"
+              className="flex items-center gap-3 px-4 py-2.5 rounded-lg bg-primary-600 dark:bg-primary-400 text-white dark:text-earth-950 font-medium shadow-xs"
             >
               <span>📊 Dashboard</span>
             </Link>

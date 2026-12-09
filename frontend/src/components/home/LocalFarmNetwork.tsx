@@ -132,7 +132,7 @@ export default function LocalFarmNetwork() {
         {/* ── Active Tier Summary Strip ── */}
         <div className="bg-surface-muted rounded-2xl p-5 border border-border-default flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-primary-700 text-white flex items-center justify-center shrink-0">
+            <div className="w-9 h-9 rounded-xl bg-primary-700 text-white dark:bg-primary-400 dark:text-earth-950 flex items-center justify-center shrink-0">
               <Truck className="w-4 h-4" />
             </div>
             <div>

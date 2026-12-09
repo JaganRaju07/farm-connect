@@ -30,7 +30,7 @@ export default function FarmerStorefrontCard({ farmer }: FarmerStorefrontCardPro
         color={["#e1f3e7", "#c3e6d1"]}
         className="card h-full flex flex-col relative overflow-hidden bg-surface w-full !min-w-0 !p-0 transition-transform duration-300 hover:-translate-y-1"
       >
-        <div className="relative h-20 bg-earth-200 w-full overflow-hidden">
+        <div className="relative h-20 bg-surface-muted w-full overflow-hidden">
           <Image 
             src="/products/organic_vegetables_basket.jpg" 
             alt="Farm Cover" 

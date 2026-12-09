@@ -1,6 +1,6 @@
 // frontend/src/app/layout.tsx
 import type { Metadata } from "next";
-import { Inter, Outfit, Geist_Mono } from "next/font/google";
+import { Bricolage_Grotesque, Geist_Mono, Onest } from "next/font/google";
 import "./globals.css";
 import { CartProvider } from "@/context/cartcontext";
 import { LocationProvider } from "@/context/LocationContext";
@@ -24,13 +24,13 @@ const themeScript = `
   })();
 `;
 
-const inter = Inter({
-  variable: "--font-inter",
+const onest = Onest({
+  variable: "--font-onest",
   subsets: ["latin"],
 });
 
-const outfit = Outfit({
-  variable: "--font-outfit",
+const bricolage = Bricolage_Grotesque({
+  variable: "--font-bricolage",
   subsets: ["latin"],
 });
 
@@ -66,7 +66,7 @@ export default function RootLayout({
   return (
       <html
         lang="en"
-        className={`${inter.variable} ${outfit.variable} ${geistMono.variable} h-full antialiased`}
+        className={`${onest.variable} ${bricolage.variable} ${geistMono.variable} h-full antialiased`}
         suppressHydrationWarning
       >
         <head>

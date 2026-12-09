@@ -82,7 +82,7 @@ export default function AdminLoginPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-primary-700 text-white py-2.5 rounded-lg font-semibold hover:bg-primary-800 disabled:opacity-50 transition-all cursor-pointer shadow-sm"
+            className="w-full bg-primary-700 text-white dark:bg-primary-400 dark:text-earth-950 py-2.5 rounded-lg font-semibold hover:bg-primary-800 dark:hover:bg-primary-300 disabled:opacity-50 transition-all cursor-pointer shadow-sm"
           >
             {loading ? 'Signing in...' : 'Sign In'}
           </button>

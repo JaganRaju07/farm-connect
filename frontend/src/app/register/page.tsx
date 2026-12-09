@@ -177,7 +177,7 @@ export default function ConsumerRegisterPage() {
     <div className="min-h-screen w-full flex flex-col lg:flex-row items-stretch bg-background p-0 font-sans transition-colors duration-200">
       
       {/* ── Left Side: Beautiful Visual ── */}
-      <div className="hidden lg:flex w-[45%] bg-earth-900 relative overflow-hidden flex-col justify-between p-16 shadow-2xl z-10">
+      <div className="hidden lg:flex w-[45%] bg-primary-950 relative overflow-hidden flex-col justify-between p-16 shadow-2xl z-10">
         <div className="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 bg-primary-600 rounded-full blur-3xl opacity-40 mix-blend-multiply" />
         <div className="absolute bottom-0 left-0 -ml-20 -mb-20 w-96 h-96 bg-accent-500 rounded-full blur-[100px] opacity-20 mix-blend-multiply" />
         <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1542838132-92c53300491e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80')] opacity-10 mix-blend-overlay object-cover" />
@@ -235,7 +235,7 @@ export default function ConsumerRegisterPage() {
       </div>
 
       {/* ── Right Side: Auth Form ── */}
-      <div className="flex-1 flex flex-col relative bg-surface/80 backdrop-blur-xl lg:rounded-l-[2rem] lg:-ml-6 z-20 shadow-[0_0_50px_rgba(0,0,0,0.1)] transition-colors duration-200">
+      <div className="flex-1 flex flex-col relative bg-surface backdrop-blur-xl lg:rounded-l-[2rem] lg:-ml-6 z-20 shadow-[0_0_50px_rgba(0,0,0,0.1)] transition-colors duration-200">
         <div className="lg:hidden sticky top-0 z-50 w-full bg-surface px-6 py-4 border-b border-border-default flex items-center">
           <Link href="/" className="inline-flex items-center gap-2">
             <Sprout className="w-6 h-6 text-primary-600 dark:text-primary-500" />

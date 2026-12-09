@@ -80,7 +80,7 @@ export default function ReviewForm({ productId, orderId, onSubmitted }: ReviewFo
       />
 
       <button onClick={handleSubmit} disabled={loading || rating === 0}
-        className="flex items-center justify-center gap-2 bg-primary-600 text-white px-8 py-3.5 rounded-full font-bold text-lg hover:bg-primary-700 hover:shadow-lg hover:shadow-primary-600/20 disabled:opacity-50 disabled:hover:shadow-none transition-all w-full sm:w-auto">
+        className="flex items-center justify-center gap-2 bg-primary-600 text-white dark:bg-primary-400 dark:text-earth-950 px-8 py-3.5 rounded-full font-bold text-lg hover:bg-primary-700 dark:hover:bg-primary-300 hover:shadow-lg hover:shadow-primary-600/20 disabled:opacity-50 disabled:hover:shadow-none transition-all w-full sm:w-auto">
         {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : <CheckCircle className="w-5 h-5" />}
         {loading ? 'Submitting...' : 'Submit Review'}
       </button>

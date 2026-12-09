@@ -41,7 +41,7 @@ export default function OrderTimeline({ status, timestamps }: OrderTimelineProps
 
   return (
     <div className="relative pt-4 pb-4">
-      <div className="absolute left-[31px] top-6 bottom-6 w-0.5 bg-earth-200" />
+      <div className="absolute left-[31px] top-6 bottom-6 w-0.5 bg-border-subtle" />
       
       {steps.map((step, idx) => {
         const Icon = step.icon;
@@ -70,7 +70,7 @@ export default function OrderTimeline({ status, timestamps }: OrderTimelineProps
             {/* Icon */}
             <div
               className={`relative z-10 w-16 h-16 rounded-full flex items-center justify-center flex-shrink-0 transition-colors duration-500
-                ${done ? 'bg-primary-600 text-white shadow-md shadow-primary-600/20' : 'bg-earth-100 text-earth-400 border-2 border-earth-200'}
+                ${done ? 'bg-primary-600 text-white dark:bg-primary-400 dark:text-earth-950 shadow-md shadow-primary-600/20' : 'bg-earth-100 text-earth-400 border-2 border-earth-200'}
                 ${current ? 'ring-8 ring-primary-100 scale-110' : ''}
                 ${isCancelled && idx === 0 ? 'bg-red-600 text-white ring-8 ring-red-100' : ''}
               `}

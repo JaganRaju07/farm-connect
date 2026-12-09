@@ -27,17 +27,17 @@ export default function Header() {
   const cartCount = getItemCount();
 
   return (
-    <header className="bg-surface/95 backdrop-blur-md border-b border-border-default sticky top-0 z-40 transition-colors duration-200">
+    <header className="bg-surface border-b border-border-default sticky top-0 z-40 transition-colors duration-200">
       <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
         
         {/* Logo */}
         <Link 
           href={isAuthenticated ? dashboardLink : '/'} 
-          className="flex items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-600"
+          className="flex items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
           aria-label="Farm Connect Home"
         >
-          <div className="bg-primary-50 dark:bg-primary-950 p-1.5 rounded-lg border border-primary-200 dark:border-primary-800">
-            <Sprout className="w-5 h-5 text-primary-700 dark:text-primary-400" aria-hidden="true" />
+          <div className="bg-surface-muted p-1.5 rounded-lg border border-border-default">
+            <Sprout className="w-5 h-5 text-market" aria-hidden="true" />
           </div>
           <span className="font-bold text-lg text-foreground font-display tracking-tight">Farm Connect</span>
         </Link>
@@ -50,13 +50,13 @@ export default function Header() {
               {role === 'consumer' && (
                 <Link 
                   href="/cart" 
-                  className="relative p-2 text-foreground-secondary hover:text-foreground hover:bg-surface-muted rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-600"
+                  className="relative flex h-11 w-11 items-center justify-center text-foreground-secondary hover:text-foreground hover:bg-surface-muted rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
                   aria-label={`Shopping cart with ${cartCount} items`}
                 >
                   <ShoppingCart className="w-5 h-5" aria-hidden="true" />
                   {cartCount > 0 && (
                     <span 
-                      className="absolute -top-1 -right-1 bg-primary-700 dark:bg-primary-600 text-white text-[11px] w-5 h-5 rounded-full flex items-center justify-center font-bold"
+                      className="absolute -top-1 -right-1 bg-primary-700 text-white dark:bg-primary-400 dark:text-earth-950 text-[11px] w-5 h-5 rounded-full flex items-center justify-center font-bold"
                       aria-hidden="true"
                     >
                       {cartCount}
@@ -69,7 +69,7 @@ export default function Header() {
               {role === 'consumer' && (
                 <Link 
                   href="/consumer/wishlist" 
-                  className="p-2 text-foreground-secondary hover:text-red-500 hover:bg-surface-muted rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-600" 
+                  className="flex h-11 w-11 items-center justify-center text-foreground-secondary hover:text-red-500 hover:bg-surface-muted rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500" 
                   title="My Wishlist"
                   aria-label="View My Wishlist"
                 >
@@ -97,7 +97,7 @@ export default function Header() {
               {/* Logout */}
               <button 
                 onClick={logout}
-                className="flex items-center gap-1.5 text-xs font-medium text-foreground-muted hover:text-red-600 dark:hover:text-red-400 hover:bg-surface-muted rounded-lg transition-colors p-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-600"
+                className="flex min-h-11 items-center gap-1.5 text-xs font-medium text-foreground-muted hover:text-red-600 dark:hover:text-red-400 hover:bg-surface-muted rounded-lg transition-colors px-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
                 aria-label="Sign out of your account"
               >
                 <LogOut className="w-4 h-4" aria-hidden="true" />
@@ -109,13 +109,13 @@ export default function Header() {
               <ThemeToggle />
               <Link 
                 href="/login" 
-                className="text-xs sm:text-sm text-foreground-secondary hover:text-foreground font-semibold px-3 py-2 transition-colors rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-600"
+                className="flex min-h-11 items-center text-xs sm:text-sm text-foreground-secondary hover:text-foreground font-semibold px-3 transition-colors rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
               >
                 Sign In
               </Link>
               <Link 
                 href="/register" 
-                className="bg-primary-700 hover:bg-primary-800 dark:bg-primary-600 dark:hover:bg-primary-500 text-white text-xs sm:text-sm px-4 py-2 rounded-xl font-semibold transition-colors shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-600"
+                className="flex min-h-11 items-center bg-primary-700 hover:bg-primary-800 text-white dark:bg-primary-400 dark:text-earth-950 dark:hover:bg-primary-300 text-xs sm:text-sm px-4 rounded-xl font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
               >
                 Get Started
               </Link>

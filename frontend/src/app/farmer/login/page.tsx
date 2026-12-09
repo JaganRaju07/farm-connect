@@ -170,7 +170,7 @@ function FarmerLoginContent() {
     <div className="min-h-screen w-full flex flex-col lg:flex-row items-stretch bg-background p-0 font-sans transition-colors duration-200">
       
       {/* ── Left Side: Beautiful Visual ── */}
-      <div className="hidden lg:flex w-1/2 bg-earth-900 relative overflow-hidden flex-col justify-between p-12">
+      <div className="hidden lg:flex w-1/2 bg-primary-950 relative overflow-hidden flex-col justify-between p-12">
         <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1625246333195-78d9c38ad449?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80')] opacity-30 mix-blend-overlay object-cover" />
         <div className="absolute inset-0 bg-gradient-to-t from-earth-900 via-transparent to-earth-900/50" />
 
@@ -221,7 +221,7 @@ function FarmerLoginContent() {
       </div>
 
       {/* ── Right Side: Auth Form ── */}
-      <div className="flex-1 flex flex-col relative bg-surface/80 backdrop-blur-xl transition-colors duration-200">
+      <div className="flex-1 flex flex-col relative bg-surface backdrop-blur-xl transition-colors duration-200">
         <div className="lg:hidden sticky top-0 z-50 w-full bg-surface px-6 py-4 border-b border-border-default flex items-center">
           <Link href="/" className="inline-flex items-center gap-2">
             <Sprout className="w-6 h-6 text-primary-600 dark:text-primary-500" />

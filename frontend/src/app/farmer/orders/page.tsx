@@ -153,7 +153,7 @@ export default function FarmerOrdersPage() {
               className={`px-5 py-2.5 rounded-lg text-sm font-bold transition-all whitespace-nowrap ${
                 filter === tab.id
                   ? 'bg-white text-primary-700 shadow-sm border border-earth-200'
-                  : 'text-earth-600 hover:text-earth-900 hover:bg-earth-200/50'
+                  : 'text-earth-600 hover:text-earth-900 hover:bg-surface-muted'
               }`}
             >
               {tab.label}
@@ -165,7 +165,7 @@ export default function FarmerOrdersPage() {
       {loading ? (
         <div className="space-y-4">
           {[1, 2, 3].map(i => (
-            <div key={i} className="h-32 bg-earth-200 rounded-2xl animate-pulse" />
+            <div key={i} className="h-32 bg-surface-muted rounded-2xl animate-pulse" />
           ))}
         </div>
       ) : apiError ? (

@@ -87,7 +87,7 @@ function ProfileContent() {
         <h1 className="text-2xl font-bold">My Profile</h1>
         {!editing && (
           <button onClick={() => setEditing(true)}
-            className="bg-primary-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-primary-700 transition-colors">
+            className="bg-primary-600 text-white dark:bg-primary-400 dark:text-earth-950 px-4 py-2 rounded-lg text-sm font-medium hover:bg-primary-700 dark:hover:bg-primary-300 transition-colors">
             Edit Profile
           </button>
         )}
@@ -107,7 +107,7 @@ function ProfileContent() {
               }
             </div>
             {editing && (
-              <label className="absolute bottom-0 right-0 bg-primary-600 text-white p-1.5 rounded-full cursor-pointer hover:bg-primary-700 shadow-sm transition-transform hover:scale-105">
+              <label className="absolute bottom-0 right-0 bg-primary-600 text-white dark:bg-primary-400 dark:text-earth-950 p-1.5 rounded-full cursor-pointer hover:bg-primary-700 dark:hover:bg-primary-300 shadow-sm transition-transform hover:scale-105">
                 <Camera className="w-4 h-4" />
                 <input ref={fileRef} type="file" accept="image/*" onChange={handlePhotoChange} className="hidden" />
               </label>
@@ -172,7 +172,7 @@ function ProfileContent() {
               <X className="w-4 h-4" /> Cancel
             </button>
             <button onClick={handleSave} disabled={loading}
-              className="flex-1 bg-primary-600 text-white px-4 py-2.5 rounded-xl font-medium hover:bg-primary-700 disabled:opacity-50 flex items-center justify-center gap-2 transition-colors shadow-sm">
+              className="flex-1 bg-primary-600 text-white dark:bg-primary-400 dark:text-earth-950 px-4 py-2.5 rounded-xl font-medium hover:bg-primary-700 dark:hover:bg-primary-300 disabled:opacity-50 flex items-center justify-center gap-2 transition-colors shadow-sm">
               {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
               {loading ? 'Saving...' : 'Save Changes'}
             </button>

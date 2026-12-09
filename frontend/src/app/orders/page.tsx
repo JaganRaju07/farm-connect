@@ -68,7 +68,7 @@ export default function ConsumerOrdersPage() {
           <p className="text-gray-500 text-sm mt-1 mb-6">Explore our fresh products from local farmers.</p>
           <Link
             href="/marketplace"
-            className="inline-block bg-primary-600 text-white font-semibold px-6 py-2.5 rounded-lg hover:bg-primary-700 transition-colors"
+            className="inline-block bg-primary-600 text-white dark:bg-primary-400 dark:text-earth-950 font-semibold px-6 py-2.5 rounded-lg hover:bg-primary-700 dark:hover:bg-primary-300 transition-colors"
           >
             Start Shopping
           </Link>

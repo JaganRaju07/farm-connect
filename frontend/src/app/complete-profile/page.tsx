@@ -152,7 +152,7 @@ export default function CompleteProfilePage() {
               )}
               <label
                 htmlFor="photo"
-                className="absolute bottom-0 right-0 bg-primary-600 text-white p-1.5 rounded-full cursor-pointer hover:bg-primary-700 transition-colors"
+                className="absolute bottom-0 right-0 bg-primary-600 text-white dark:bg-primary-400 dark:text-earth-950 p-1.5 rounded-full cursor-pointer hover:bg-primary-700 dark:hover:bg-primary-300 transition-colors"
               >
                 <Camera className="w-4 h-4" />
               </label>
@@ -255,7 +255,7 @@ export default function CompleteProfilePage() {
                       onClick={() => setFormData(prev => ({ ...prev, farming_type: type }))}
                       className={`py-2 px-4 rounded-lg border text-sm font-medium capitalize flex items-center justify-center gap-1.5 transition-all ${
                         formData.farming_type === type
-                          ? 'bg-primary-600 text-white border-primary-600 shadow-sm'
+                          ? 'bg-primary-600 text-white dark:bg-primary-400 dark:text-earth-950 border-primary-600 dark:border-primary-400 shadow-sm'
                           : 'bg-white text-gray-700 border-gray-300 hover:border-primary-400'
                       }`}
                     >
@@ -322,7 +322,7 @@ export default function CompleteProfilePage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-primary-600 text-white py-3 rounded-xl font-semibold hover:bg-primary-700 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+            className="w-full bg-primary-600 text-white dark:bg-primary-400 dark:text-earth-950 py-3 rounded-xl font-semibold hover:bg-primary-700 dark:hover:bg-primary-300 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
           >
             {loading ? 'Saving...' : 'Complete Profile'}
           </button>

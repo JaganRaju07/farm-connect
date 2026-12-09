@@ -66,7 +66,7 @@ function EarningsContent() {
               className={`px-5 py-2.5 rounded-lg text-sm font-bold transition-all ${
                 period === p.key
                   ? 'bg-white text-primary-700 shadow-sm border border-earth-200'
-                  : 'text-earth-600 hover:text-earth-900 hover:bg-earth-200/50'
+                  : 'text-earth-600 hover:text-earth-900 hover:bg-surface-muted'
               }`}>
               {p.label}
             </button>
@@ -76,7 +76,7 @@ function EarningsContent() {
 
       {loading ? (
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-          {[1,2,3,4].map(i => <div key={i} className="h-32 bg-earth-200 rounded-2xl animate-pulse" />)}
+          {[1,2,3,4].map(i => <div key={i} className="h-32 bg-surface-muted rounded-2xl animate-pulse" />)}
         </div>
       ) : (
         <div className="space-y-8">

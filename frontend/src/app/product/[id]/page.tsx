@@ -182,7 +182,7 @@ export default function ProductDetailPage() {
               />
               {product.isOrganic && (
                 <div className="absolute top-4 left-4 z-10">
-                  <Badge variant="primary" className="bg-surface/90 backdrop-blur-md shadow-sm border border-border-default">
+                  <Badge variant="primary" className="bg-surface backdrop-blur-md shadow-sm border border-border-default">
                     <ShieldCheck className="w-4 h-4" /> Organic Certified
                   </Badge>
                 </div>

@@ -248,7 +248,7 @@ function MarketplaceContent() {
           <button
             onClick={() => setQuickFilter('nearby')}
             aria-pressed={quickFilter === 'nearby'}
-            className={`whitespace-nowrap px-4 py-1.5 rounded-full text-sm font-semibold transition-colors border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-600 ${quickFilter === 'nearby' ? 'bg-primary-600 text-white border-primary-600' : 'bg-surface text-foreground-secondary border-border-default hover:bg-surface-muted'}`}
+            className={`whitespace-nowrap px-4 py-1.5 rounded-full text-sm font-semibold transition-colors border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-600 ${quickFilter === 'nearby' ? 'bg-primary-600 text-white dark:bg-primary-400 dark:text-earth-950 border-primary-600 dark:border-primary-400' : 'bg-surface text-foreground-secondary border-border-default hover:bg-surface-muted'}`}
           >
             Nearby (5km)
           </button>

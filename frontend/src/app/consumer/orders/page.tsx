@@ -103,7 +103,7 @@ function ConsumerOrdersContent() {
               className={`px-5 py-2.5 rounded-lg text-sm font-bold transition-all whitespace-nowrap ${
                 activeTab === tab.key
                   ? 'bg-white text-primary-700 shadow-sm border border-earth-200'
-                  : 'text-earth-600 hover:text-earth-900 hover:bg-earth-200/50'
+                  : 'text-earth-600 hover:text-earth-900 hover:bg-surface-muted'
               }`}>
               {tab.label}
             </button>

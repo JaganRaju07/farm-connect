@@ -149,14 +149,14 @@ function OrderTrackingContent() {
         )}
 
         {/* ── Animated Tracking Visual ── */}
-        <div ref={containerRef} className="relative w-full h-32 lg:h-40 bg-earth-900 rounded-[2rem] p-6 lg:px-12 flex justify-between items-center overflow-hidden shadow-xl border border-earth-800 mb-8">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-primary-900/40 via-earth-900 to-earth-900" />
+        <div ref={containerRef} className="relative w-full h-32 lg:h-40 bg-primary-950 rounded-[2rem] p-6 lg:px-12 flex justify-between items-center overflow-hidden shadow-xl border border-earth-800 mb-8">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-primary-900/40 via-primary-950 to-primary-950" />
           
           <div ref={farmRef} className="relative z-10 w-16 h-16 lg:w-20 lg:h-20 bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl flex items-center justify-center shadow-lg">
             <Store className="w-8 h-8 lg:w-10 lg:h-10 text-primary-400" />
           </div>
           
-          <div className="relative z-10 text-center px-4 bg-earth-900/50 backdrop-blur-sm rounded-full py-2 px-6 border border-white/5">
+          <div className="relative z-10 text-center px-4 bg-primary-950/50 backdrop-blur-sm rounded-full py-2 px-6 border border-white/5">
             <h3 className="text-white font-bold text-sm tracking-widest uppercase flex items-center gap-2">
               <Truck className="w-4 h-4 text-primary-400" /> 
               {order.order_status.replace('_', ' ')}
@@ -187,7 +187,7 @@ function OrderTrackingContent() {
                 <h1 className="text-3xl font-extrabold text-earth-900 tracking-tight">Order {order.order_number}</h1>
                 <button 
                   onClick={handleCopy}
-                  className="p-1.5 text-earth-400 hover:text-earth-900 bg-earth-100 hover:bg-earth-200 rounded-lg transition-colors"
+                  className="flex h-11 w-11 items-center justify-center text-earth-400 hover:text-earth-900 bg-surface-muted hover:bg-surface-elevated rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
                   title="Copy Order Number"
                 >
                   <Copy className="w-5 h-5" />

@@ -28,32 +28,33 @@ export default function FarmerLayout({ children }: { children: React.ReactNode }
   };
 
   return (
-    <div className="flex h-screen bg-earth-50 overflow-hidden font-sans">
+    <div className="flex h-screen bg-background overflow-hidden font-sans">
       
       {/* ── Mobile Sidebar Overlay ── */}
       {sidebarOpen && (
         <div 
-          className="fixed inset-0 bg-earth-900/50 backdrop-blur-sm z-40 md:hidden animate-fade-in"
+          className="fixed inset-0 bg-black/50 backdrop-blur-sm z-40 md:hidden animate-fade-in"
           onClick={() => setSidebarOpen(false)}
         />
       )}
 
       {/* ── Sidebar ── */}
       <aside className={`
-        fixed inset-y-0 left-0 z-50 w-64 bg-white border-r border-earth-200 shadow-sm
+        fixed inset-y-0 left-0 z-50 w-64 bg-surface border-r border-border-default
         transform transition-transform duration-300 ease-in-out flex flex-col
         ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'}
         md:relative md:translate-x-0
       `}>
         {/* Brand */}
-        <div className="flex items-center justify-between h-16 px-6 border-b border-earth-100 flex-shrink-0">
+        <div className="flex items-center justify-between h-16 px-6 border-b border-border-subtle flex-shrink-0">
           <Link href="/farmer/dashboard" className="flex items-center gap-2">
-            <Sprout className="w-6 h-6 text-primary-600" />
-            <span className="text-lg font-bold text-earth-900 tracking-tight">Farm Connect</span>
+            <Sprout className="w-6 h-6 text-market" />
+            <span className="text-lg font-bold text-foreground tracking-tight">Farm Connect</span>
           </Link>
           <button
             onClick={() => setSidebarOpen(false)}
-            className="md:hidden p-1 rounded-lg text-earth-400 hover:text-earth-600 hover:bg-earth-50 transition-colors"
+            className="md:hidden flex h-11 w-11 items-center justify-center rounded-lg text-foreground-secondary hover:text-foreground hover:bg-surface-muted transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+            aria-label="Close navigation"
           >
             <X className="w-5 h-5" />
           </button>
@@ -69,13 +70,13 @@ export default function FarmerLayout({ children }: { children: React.ReactNode }
                 key={item.href}
                 href={item.href}
                 onClick={() => setSidebarOpen(false)}
-                className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-200 ${
+                className={`flex min-h-11 items-center gap-3 px-3 py-3 rounded-lg text-sm font-medium transition-colors ${
                   isActive
-                    ? 'bg-primary-50 text-primary-900'
-                    : 'text-earth-600 hover:bg-earth-100 hover:text-earth-900'
+                    ? 'bg-surface-muted text-foreground'
+                    : 'text-foreground-secondary hover:bg-surface-muted hover:text-foreground'
                 }`}
               >
-                <Icon className={`w-4 h-4 ${isActive ? 'text-primary-600' : 'text-earth-400'}`} />
+                <Icon className={`w-4 h-4 ${isActive ? 'text-market' : 'text-foreground-muted'}`} />
                 {item.label}
               </Link>
             );
@@ -83,23 +84,23 @@ export default function FarmerLayout({ children }: { children: React.ReactNode }
         </nav>
 
         {/* User Profile / Logout */}
-        <div className="p-4 border-t border-earth-100 flex-shrink-0">
+        <div className="p-4 border-t border-border-subtle flex-shrink-0">
           <div className="flex items-center gap-3 px-3 py-2 mb-2">
-            <div className="w-8 h-8 bg-primary-100 rounded-full flex items-center justify-center border border-primary-200">
-              <span className="text-sm font-bold text-primary-700">
+            <div className="w-8 h-8 bg-surface-muted rounded-full flex items-center justify-center border border-control-boundary">
+              <span className="text-sm font-bold text-foreground">
                 {user?.name?.charAt(0)?.toUpperCase() || 'F'}
               </span>
             </div>
             <div className="flex-1 min-w-0">
-              <p className="text-sm font-semibold text-earth-900 truncate">{user?.name || 'Farmer'}</p>
-              <p className="text-xs text-earth-500 truncate">Dashboard</p>
+              <p className="text-sm font-semibold text-foreground truncate">{user?.name || 'Farmer'}</p>
+              <p className="text-xs text-foreground-muted truncate">Dashboard</p>
             </div>
           </div>
           <button
             onClick={handleLogout}
-            className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-earth-600 hover:bg-red-50 hover:text-red-700 transition-colors"
+            className="w-full min-h-11 flex items-center gap-3 px-3 py-3 rounded-lg text-sm font-medium text-foreground-secondary hover:bg-red-50 hover:text-red-700 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
           >
-            <LogOut className="w-4 h-4 text-earth-400 group-hover:text-red-500" />
+            <LogOut className="w-4 h-4 text-foreground-muted" />
             Sign out
           </button>
         </div>
@@ -108,22 +109,23 @@ export default function FarmerLayout({ children }: { children: React.ReactNode }
       {/* ── Main Content Area ── */}
       <div className="flex-1 flex flex-col overflow-hidden relative">
         {/* Mobile Topbar */}
-        <header className="md:hidden h-16 bg-white border-b border-earth-200 flex items-center justify-between px-4 flex-shrink-0 shadow-sm z-10">
+        <header className="md:hidden h-16 bg-surface border-b border-border-default flex items-center justify-between px-4 flex-shrink-0 z-10">
           <div className="flex items-center gap-2">
-            <Sprout className="w-6 h-6 text-primary-600" />
-            <span className="font-bold text-earth-900 tracking-tight">Portal</span>
+            <Sprout className="w-6 h-6 text-market" />
+            <span className="font-bold text-foreground tracking-tight">Portal</span>
           </div>
           <button
             onClick={() => setSidebarOpen(true)}
-            className="text-earth-600 p-2 rounded-lg hover:bg-earth-100 transition-colors"
+            className="flex h-11 w-11 items-center justify-center text-foreground-secondary rounded-lg hover:bg-surface-muted transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+            aria-label="Open navigation"
           >
             <Menu className="w-6 h-6" />
           </button>
         </header>
 
         {/* Page Content */}
-        <main className="flex-1 overflow-y-auto bg-earth-50">
-          <div className="container-app py-8 animate-enter">
+        <main className="flex-1 overflow-y-auto bg-background">
+          <div className="container-app py-6 md:py-8">
             {children}
           </div>
         </main>

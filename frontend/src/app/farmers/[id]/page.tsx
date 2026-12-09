@@ -49,7 +49,7 @@ export default function PublicFarmerProfilePage() {
     <div className="min-h-screen bg-background pb-24 font-sans transition-colors duration-200">
       
       {/* ── Top Nav ── */}
-      <div className="bg-surface/80 backdrop-blur-md border-b border-border-default sticky top-0 z-50">
+      <div className="bg-surface backdrop-blur-md border-b border-border-default sticky top-0 z-50">
         <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
           <Link href="/marketplace" className="inline-flex items-center gap-2 text-foreground-secondary hover:text-foreground font-medium transition-colors">
             <ArrowLeft className="w-4 h-4" />

@@ -173,7 +173,7 @@ export default function HomePage() {
               
               <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
                 <div className="lg:col-span-7 space-y-6">
-                  <div className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-primary-400 bg-earth-800/80 px-3 py-1.5 rounded-full border border-earth-700">
+                  <div className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-white bg-primary-950/80 px-3 py-1.5 rounded-full border border-earth-700">
                     <Sprout className="w-3.5 h-3.5" /> For Cultivators in Karnataka
                   </div>
 
@@ -182,14 +182,14 @@ export default function HomePage() {
                     <span className="text-primary-400">Keep 100% of What You Earn.</span>
                   </h2>
 
-                  <p className="text-earth-300 dark:text-foreground-secondary text-base sm:text-lg leading-relaxed max-w-xl">
+                  <p className="text-white/80 dark:text-foreground-secondary text-base sm:text-lg leading-relaxed max-w-xl">
                     Eliminate middlemen deductions, mandi commission fees, and forced distress sales. List your harvests directly on Farm Connect and connect directly with neighboring consumer households.
                   </p>
 
                   <div className="pt-2">
                     <Link 
                       href="/farmer/register" 
-                      className="inline-flex items-center gap-2 bg-primary-600 hover:bg-primary-500 text-white font-bold px-8 py-3.5 rounded-xl shadow-md transition-all text-sm"
+                      className="inline-flex items-center gap-2 bg-primary-600 hover:bg-primary-500 text-white dark:bg-primary-400 dark:text-earth-950 dark:hover:bg-primary-300 font-bold px-8 py-3.5 rounded-xl shadow-md transition-all text-sm"
                     >
                       Register Your Farm Store <ArrowRight className="w-4 h-4" />
                     </Link>
@@ -202,7 +202,7 @@ export default function HomePage() {
                       <Coins className="w-5 h-5 text-primary-400" />
                       <h3 className="font-bold text-white text-base">Zero Commission Deductions</h3>
                     </div>
-                    <p className="text-earth-300 dark:text-foreground-secondary text-xs leading-relaxed">
+                    <p className="text-white/80 dark:text-foreground-secondary text-xs leading-relaxed">
                       You list at ₹40/kg, you receive ₹40/kg. Settle directly with the consumer on delivery.
                     </p>
                   </div>
@@ -212,7 +212,7 @@ export default function HomePage() {
                       <Users className="w-5 h-5 text-primary-400" />
                       <h3 className="font-bold text-white text-base">Direct Taluk Customer Base</h3>
                     </div>
-                    <p className="text-earth-300 dark:text-foreground-secondary text-xs leading-relaxed">
+                    <p className="text-white/80 dark:text-foreground-secondary text-xs leading-relaxed">
                       Serve families within your geographic radius who value fresh, traceable agriculture.
                     </p>
                   </div>
@@ -222,7 +222,7 @@ export default function HomePage() {
                       <ShieldCheck className="w-5 h-5 text-primary-400" />
                       <h3 className="font-bold text-white text-base">Autonomous Schedule</h3>
                     </div>
-                    <p className="text-earth-300 dark:text-foreground-secondary text-xs leading-relaxed">
+                    <p className="text-white/80 dark:text-foreground-secondary text-xs leading-relaxed">
                       Harvest only when orders are placed. Eliminate wasteful post-harvest spoilage.
                     </p>
                   </div>
