@@ -186,7 +186,7 @@ function FarmerLoginContent() {
       <div className="flex-1 flex flex-col relative bg-surface backdrop-blur-xl transition-colors duration-200">
         <div className="lg:hidden sticky top-0 z-50 w-full bg-surface px-4 py-3 border-b border-border-subtle flex items-center">
           <Link href="/" className="inline-flex min-h-11 items-center gap-2 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500">
-            <Sprout className="w-6 h-6 text-primary-600 dark:text-primary-500" />
+            <Sprout className="w-6 h-6 text-primary-600 dark:text-primary-500" aria-hidden="true" />
             <span className="text-lg font-bold text-foreground font-display">Farm Connect</span>
           </Link>
         </div>
@@ -231,7 +231,7 @@ function FarmerLoginContent() {
                 <div role="alert" className="p-3 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-900/50 rounded-lg text-sm text-red-800 dark:text-red-200 animate-enter">
                   {error}
                   {error.includes('account') && (
-                    <Link href="/farmer/register" className="block mt-1 font-semibold underline underline-offset-2 hover:text-red-700 dark:hover:text-red-300 transition-colors">
+                    <Link href="/farmer/register" className="mt-1 inline-flex min-h-11 items-center rounded font-semibold underline underline-offset-2 transition-colors hover:text-red-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:hover:text-red-300">
                       Register as a farmer
                     </Link>
                   )}
@@ -255,8 +255,8 @@ function FarmerLoginContent() {
           {step === 'otp' && (
             <div className="space-y-6 animate-enter">
               <div className="space-y-2">
-                <label className="text-sm font-medium text-foreground-secondary">Verification code</label>
-                <div className="flex gap-2 justify-between" onPaste={handleOtpPaste}>
+                <p id="farmer-login-otp-label" className="text-sm font-medium text-foreground-secondary">Verification code</p>
+                <div role="group" aria-labelledby="farmer-login-otp-label" className="flex gap-2 justify-between" onPaste={handleOtpPaste}>
                   {otp.map((digit, i) => (
                     <input
                       key={i}
@@ -338,7 +338,7 @@ function FarmerLoginContent() {
 
 export default function FarmerLoginPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen flex items-center justify-center"><Loader2 className="w-8 h-8 animate-spin text-primary-600" /></div>}>
+    <Suspense fallback={<div role="status" aria-label="Loading farmer sign-in" className="flex min-h-screen items-center justify-center"><Loader2 className="h-8 w-8 animate-spin text-primary-600" aria-hidden="true" /></div>}>
       <FarmerLoginContent />
     </Suspense>
   );

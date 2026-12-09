@@ -53,7 +53,7 @@ export default function FarmerLayout({ children }: { children: React.ReactNode }
         {/* Brand */}
         <div className="flex items-center justify-between h-16 px-6 border-b border-border-subtle flex-shrink-0">
           <Link href="/farmer/dashboard" className="inline-flex min-h-11 items-center gap-2 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500">
-            <Sprout className="w-6 h-6 text-market" />
+            <Sprout className="w-6 h-6 text-market" aria-hidden="true" />
             <span className="text-lg font-bold text-foreground tracking-tight">Farm Connect</span>
           </Link>
           <button
@@ -61,7 +61,7 @@ export default function FarmerLayout({ children }: { children: React.ReactNode }
             className="md:hidden flex h-11 w-11 items-center justify-center rounded-lg text-foreground-secondary hover:text-foreground hover:bg-surface-muted transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
             aria-label="Close navigation"
           >
-            <X className="w-5 h-5" />
+            <X className="w-5 h-5" aria-hidden="true" />
           </button>
         </div>
 
@@ -79,9 +79,9 @@ export default function FarmerLayout({ children }: { children: React.ReactNode }
                   isActive
                     ? 'bg-surface-muted text-foreground'
                     : 'text-foreground-secondary hover:bg-surface-muted hover:text-foreground'
-                }`}
+                } focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500`}
               >
-                <Icon className={`w-4 h-4 ${isActive ? 'text-market' : 'text-foreground-muted'}`} />
+                <Icon className={`w-4 h-4 ${isActive ? 'text-market' : 'text-foreground-muted'}`} aria-hidden="true" />
                 {item.label}
               </Link>
             );
@@ -103,9 +103,9 @@ export default function FarmerLayout({ children }: { children: React.ReactNode }
           </div>
           <button
             onClick={handleLogout}
-            className="w-full min-h-11 flex items-center gap-3 px-3 py-3 rounded-lg text-sm font-medium text-foreground-secondary hover:bg-red-50 hover:text-red-700 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+            className="w-full min-h-11 flex items-center gap-3 px-3 py-3 rounded-lg text-sm font-medium text-foreground-secondary hover:bg-red-50 hover:text-red-700 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:hover:bg-red-950 dark:hover:text-red-300"
           >
-            <LogOut className="w-4 h-4 text-foreground-muted" />
+            <LogOut className="w-4 h-4 text-foreground-muted" aria-hidden="true" />
             Sign out
           </button>
         </div>
@@ -116,7 +116,7 @@ export default function FarmerLayout({ children }: { children: React.ReactNode }
         {/* Mobile Topbar */}
         <header className="md:hidden h-16 bg-surface border-b border-border-default flex items-center justify-between px-4 flex-shrink-0 z-10">
           <div className="flex items-center gap-2">
-            <Sprout className="w-6 h-6 text-market" />
+            <Sprout className="w-6 h-6 text-market" aria-hidden="true" />
             <span className="font-bold text-foreground tracking-tight">Portal</span>
           </div>
           <button
@@ -126,7 +126,7 @@ export default function FarmerLayout({ children }: { children: React.ReactNode }
             aria-expanded={sidebarOpen}
             aria-controls="farmer-sidebar"
           >
-            <Menu className="w-6 h-6" />
+            <Menu className="w-6 h-6" aria-hidden="true" />
           </button>
         </header>
 

@@ -161,14 +161,14 @@ function MarketplaceContent() {
               <button 
                 onClick={() => setViewMode('grid')}
                 aria-pressed={viewMode === 'grid'}
-                className={`min-h-11 px-3 rounded-lg border text-sm font-bold flex items-center gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 ${viewMode === 'grid' ? 'bg-primary-50 dark:bg-primary-900/30 text-primary-700 dark:text-primary-400 border-control-boundary shadow-sm' : 'border-transparent text-foreground-muted hover:text-foreground'}`}
+                className={`min-h-11 px-3 rounded-lg border text-sm font-bold flex items-center gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 ${viewMode === 'grid' ? 'bg-surface text-primary-700 dark:text-primary-400 border-control-boundary shadow-sm' : 'border-transparent text-foreground-muted hover:text-foreground'}`}
               >
                 <List className="w-4 h-4" aria-hidden="true" /> List
               </button>
               <button 
                 onClick={() => setViewMode('map')}
                 aria-pressed={viewMode === 'map'}
-                className={`min-h-11 px-3 rounded-lg border text-sm font-bold flex items-center gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 ${viewMode === 'map' ? 'bg-primary-50 dark:bg-primary-900/30 text-primary-700 dark:text-primary-400 border-control-boundary shadow-sm' : 'border-transparent text-foreground-muted hover:text-foreground'}`}
+                className={`min-h-11 px-3 rounded-lg border text-sm font-bold flex items-center gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 ${viewMode === 'map' ? 'bg-surface text-primary-700 dark:text-primary-400 border-control-boundary shadow-sm' : 'border-transparent text-foreground-muted hover:text-foreground'}`}
               >
                 <Map className="w-4 h-4" aria-hidden="true" /> Map
               </button>
@@ -177,6 +177,7 @@ function MarketplaceContent() {
             <div className="relative flex-1 md:w-64">
               <Input
                 type="text"
+                aria-label="Search produce or farms"
                 placeholder="Search produce or farms..."
                 value={inputValue}
                 onFocus={() => setIsSearchFocused(true)}
@@ -221,7 +222,7 @@ function MarketplaceContent() {
                       className="w-full min-h-11 text-left px-4 py-2.5 hover:bg-surface-muted flex items-center gap-3 transition-colors text-foreground-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
                     >
                       <History className="w-4 h-4 text-foreground-muted" />
-                      <span className="font-medium">{term}</span>
+                      <span className="min-w-0 break-all font-medium">{term}</span>
                     </button>
                   ))}
                 </div>
@@ -248,14 +249,14 @@ function MarketplaceContent() {
           <button
             onClick={() => setQuickFilter('all')}
             aria-pressed={quickFilter === 'all'}
-            className={`min-h-11 whitespace-nowrap px-4 rounded-full text-sm font-semibold transition-colors border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 ${quickFilter === 'all' ? 'bg-foreground text-background border-control-boundary' : 'bg-surface text-foreground-secondary border-control-boundary hover:bg-surface-muted'}`}
+            className={`min-h-11 whitespace-nowrap px-4 rounded-full text-sm font-semibold transition-colors border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 ${quickFilter === 'all' ? 'bg-surface text-primary-700 dark:text-primary-400 border-control-boundary shadow-sm' : 'bg-surface text-foreground-secondary border-control-boundary hover:bg-surface-muted'}`}
           >
             All produce
           </button>
           <button
             onClick={() => setQuickFilter('nearby')}
             aria-pressed={quickFilter === 'nearby'}
-            className={`min-h-11 whitespace-nowrap px-4 rounded-full text-sm font-semibold transition-colors border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 ${quickFilter === 'nearby' ? 'bg-primary-700 text-white dark:bg-primary-400 dark:text-background border-control-boundary' : 'bg-surface text-foreground-secondary border-control-boundary hover:bg-surface-muted'}`}
+            className={`min-h-11 whitespace-nowrap px-4 rounded-full text-sm font-semibold transition-colors border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 ${quickFilter === 'nearby' ? 'bg-surface text-primary-700 dark:text-primary-400 border-control-boundary shadow-sm' : 'bg-surface text-foreground-secondary border-control-boundary hover:bg-surface-muted'}`}
           >
             Nearby (5 km)
           </button>
@@ -279,26 +280,26 @@ function MarketplaceContent() {
         {(appliedFilters.category || appliedFilters.isOrganic || appliedFilters.minPrice || appliedFilters.maxPrice) && (
           <div className="flex flex-wrap gap-2 mb-6 animate-fade-in">
             {appliedFilters.category && (
-              <Badge variant="primary" className="pl-3 pr-1 py-1 text-sm rounded-lg gap-1.5">
+              <Badge variant="primary" className="pl-3 pr-1 py-1 text-sm rounded-lg gap-1.5 bg-surface text-foreground-secondary border-control-boundary">
                 {appliedFilters.category}
-                <button onClick={() => { setFilters(prev => ({ ...prev, category: '' })); setAppliedFilters(prev => ({ ...prev, category: '' })); }} className="flex h-11 w-11 items-center justify-center rounded-md p-1 transition-colors hover:bg-primary-200 hover:text-primary-800 dark:hover:bg-primary-900/50 dark:hover:text-primary-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"><X className="w-3.5 h-3.5" /></button>
+                <button aria-label={`Remove ${appliedFilters.category} filter`} onClick={() => { setFilters(prev => ({ ...prev, category: '' })); setAppliedFilters(prev => ({ ...prev, category: '' })); }} className="flex h-11 w-11 items-center justify-center rounded-md p-1 transition-colors hover:bg-primary-200 hover:text-primary-800 dark:hover:bg-primary-900/50 dark:hover:text-primary-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"><X className="w-3.5 h-3.5" aria-hidden="true" /></button>
               </Badge>
             )}
             {appliedFilters.isOrganic && (
-              <Badge variant="success" className="pl-3 pr-1 py-1 text-sm rounded-lg gap-1.5">
+              <Badge variant="success" className="pl-3 pr-1 py-1 text-sm rounded-lg gap-1.5 bg-surface text-foreground-secondary border-control-boundary">
                 Organic only
-                <button onClick={() => { setFilters(prev => ({ ...prev, isOrganic: false })); setAppliedFilters(prev => ({ ...prev, isOrganic: false })); }} className="flex h-11 w-11 items-center justify-center rounded-md p-1 transition-colors hover:bg-success-200 hover:text-success-800 dark:hover:bg-success-900/50 dark:hover:text-success-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"><X className="w-3.5 h-3.5" /></button>
+                <button aria-label="Remove organic only filter" onClick={() => { setFilters(prev => ({ ...prev, isOrganic: false })); setAppliedFilters(prev => ({ ...prev, isOrganic: false })); }} className="flex h-11 w-11 items-center justify-center rounded-md p-1 transition-colors hover:bg-surface hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"><X className="w-3.5 h-3.5" aria-hidden="true" /></button>
               </Badge>
             )}
             {(appliedFilters.minPrice || appliedFilters.maxPrice) && (
-              <Badge variant="info" className="pl-3 pr-1 py-1 text-sm rounded-lg gap-1.5">
+              <Badge variant="info" className="pl-3 pr-1 py-1 text-sm rounded-lg gap-1.5 bg-surface text-foreground-secondary border-control-boundary">
                 ₹{appliedFilters.minPrice || '0'} - ₹{appliedFilters.maxPrice || 'Any'}
-                <button onClick={() => { setFilters(prev => ({ ...prev, minPrice: '', maxPrice: '' })); setAppliedFilters(prev => ({ ...prev, minPrice: '', maxPrice: '' })); }} className="flex h-11 w-11 items-center justify-center rounded-md p-1 transition-colors hover:bg-surface-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"><X className="w-3.5 h-3.5" /></button>
+                <button aria-label="Remove price filter" onClick={() => { setFilters(prev => ({ ...prev, minPrice: '', maxPrice: '' })); setAppliedFilters(prev => ({ ...prev, minPrice: '', maxPrice: '' })); }} className="flex h-11 w-11 items-center justify-center rounded-md p-1 transition-colors hover:bg-surface-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"><X className="w-3.5 h-3.5" aria-hidden="true" /></button>
               </Badge>
             )}
             <button 
               onClick={() => { setFilters(initialFilters); setAppliedFilters(initialFilters); }}
-              className="min-h-11 text-sm font-medium text-foreground-muted hover:text-foreground hover:underline px-2"
+              className="min-h-11 rounded px-2 text-sm font-medium text-foreground-muted hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
             >
               Clear all
             </button>

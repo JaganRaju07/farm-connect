@@ -66,7 +66,7 @@ function OrderTrackingContent() {
           <Package className="w-12 h-12 text-foreground-muted mx-auto mb-4" aria-hidden="true" />
           <p className="text-xl font-bold text-foreground mb-2">We couldn’t find this order.</p>
           <p className="text-foreground-secondary mb-8">Check the order link, or return to your order history.</p>
-          <Link href="/consumer/orders" className="btn-secondary min-h-11 w-full justify-center">Back to orders</Link>
+          <Link href="/consumer/orders" className="btn-secondary min-h-11 w-full justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500">Back to orders</Link>
         </div>
       </div>
     );
@@ -81,7 +81,7 @@ function OrderTrackingContent() {
           <p className="text-foreground-secondary mb-8">Try again, or return to your order history.</p>
           <div className="flex flex-col gap-3">
             <Button onClick={fetchOrder} variant="primary" className="min-h-11 w-full justify-center">Try again</Button>
-            <Link href="/consumer/orders" className="btn-secondary min-h-11 w-full justify-center">Back to orders</Link>
+            <Link href="/consumer/orders" className="btn-secondary min-h-11 w-full justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500">Back to orders</Link>
           </div>
         </div>
       </div>
@@ -116,7 +116,7 @@ function OrderTrackingContent() {
       {/* ── Top Nav ── */}
       <div className="bg-surface border-b border-border-default sticky top-0 z-40">
         <div className="max-w-4xl mx-auto px-4 h-16 flex items-center">
-          <Link href="/consumer/orders" className="inline-flex min-h-11 items-center gap-2 font-medium text-foreground-secondary transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500">
+          <Link href="/consumer/orders" className="inline-flex min-h-11 items-center gap-2 rounded font-medium text-foreground-secondary transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500">
             <ArrowLeft className="w-4 h-4" />
             Back to orders
           </Link>
@@ -146,14 +146,14 @@ function OrderTrackingContent() {
         <div className="card p-6 md:p-8 mb-8">
           <div className="flex flex-col md:flex-row md:justify-between md:items-start gap-6 mb-6">
             <div>
-              <div className="flex items-center gap-3">
-                <h1 className="text-3xl font-extrabold tracking-tight text-foreground">Order {order.order_number}</h1>
+              <div className="flex flex-wrap items-center gap-3">
+                <h1 className="min-w-0 break-words text-3xl font-extrabold tracking-tight text-foreground">Order {order.order_number}</h1>
                 <button 
                   onClick={handleCopy}
                   className="flex h-11 w-11 items-center justify-center rounded-lg border border-control-boundary bg-surface text-foreground-muted transition-colors hover:bg-surface-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
                   aria-label="Copy order number"
                 >
-                  <Copy className="w-5 h-5" />
+                  <Copy className="w-5 h-5" aria-hidden="true" />
                 </button>
               </div>
               <p className="text-foreground-secondary font-medium mt-1">
@@ -179,7 +179,7 @@ function OrderTrackingContent() {
                 <p className="text-lg font-bold text-foreground">{order.farmer_name}</p>
                 <a
                   href={`tel:${order.farmer_phone}`}
-                  className="inline-flex min-h-11 items-center gap-1.5 text-sm text-primary-600 dark:text-primary-400 hover:text-primary-800 dark:hover:text-primary-300 mt-1 font-medium transition-colors"
+                  className="inline-flex min-h-11 items-center gap-1.5 rounded font-medium text-primary-600 transition-colors hover:text-primary-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:text-primary-400 dark:hover:text-primary-300"
                 >
                   <Phone className="w-4 h-4" />
                   {order.farmer_phone}
@@ -188,7 +188,7 @@ function OrderTrackingContent() {
             </div>
             <button
               onClick={fetchOrder}
-              className="btn-secondary min-h-11 self-start px-4 sm:self-center"
+              className="btn-secondary min-h-11 self-start px-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 sm:self-center"
             >
               <RefreshCw className="w-4 h-4" />
               Refresh status
@@ -235,14 +235,14 @@ function OrderTrackingContent() {
               <h2 className="mb-6 text-lg font-bold tracking-tight text-foreground">Order items</h2>
               <div className="divide-y divide-border-subtle">
                 {items.map((item, idx) => (
-                  <div key={idx} className="py-3 flex justify-between text-sm">
-                    <div>
-                      <p className="font-bold text-foreground">{item.name}</p>
+                  <div key={idx} className="flex min-w-0 justify-between gap-3 py-3 text-sm">
+                    <div className="min-w-0">
+                      <p className="break-words font-bold text-foreground">{item.name}</p>
                       <p className="mt-0.5 text-xs font-medium text-foreground-muted">
                         {item.quantity} {item.unit} × {formatPrice(item.price)}
                       </p>
                     </div>
-                    <p className="font-bold text-foreground">{formatPrice(item.quantity * item.price)}</p>
+                    <p className="shrink-0 font-bold text-foreground">{formatPrice(item.quantity * item.price)}</p>
                   </div>
                 ))}
                 {items.length === 0 && (
@@ -297,7 +297,7 @@ function OrderTrackingContent() {
 
 export default function OrderTrackingPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen flex items-center justify-center p-8"><Loader2 className="w-8 h-8 animate-spin text-primary-600" /></div>}>
+    <Suspense fallback={<div role="status" aria-label="Loading order details" className="flex min-h-screen items-center justify-center p-8"><Loader2 className="h-8 w-8 animate-spin text-primary-600" aria-hidden="true" /></div>}>
       <OrderTrackingContent />
     </Suspense>
   );

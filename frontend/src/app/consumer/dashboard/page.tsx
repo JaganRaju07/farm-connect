@@ -234,8 +234,8 @@ function ConsumerDashboardContent() {
                         <Link key={order.id} href={`/orders/${order.id}`}
                           className="flex min-h-11 flex-col sm:flex-row sm:items-center justify-between p-4 bg-surface border border-border-default rounded-xl hover:border-primary-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 transition-colors group sm:p-5">
                           <div>
-                            <div className="flex items-center gap-3 mb-1">
-                              <p className="font-bold text-foreground text-lg group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
+                            <div className="mb-1 flex flex-wrap items-center gap-3">
+                              <p className="break-all font-bold text-foreground text-lg group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
                                 {order.order_number}
                               </p>
                               <Badge variant={statusConf.variant} className="capitalize gap-1">
@@ -276,7 +276,7 @@ function ConsumerDashboardContent() {
                   <div className="text-center py-10">
                     <Star className="w-10 h-10 text-foreground-muted mx-auto mb-3" aria-hidden="true" />
                     <p className="text-sm text-foreground-secondary">Favourite farmer details are unavailable.</p>
-                    <Link href="/marketplace" className="mt-4 inline-flex min-h-11 items-center font-semibold text-primary-700 dark:text-primary-400 hover:underline">
+                    <Link href="/marketplace" className="mt-4 inline-flex min-h-11 items-center rounded px-1 font-semibold text-primary-700 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:text-primary-400">
                       Browse nearby produce
                     </Link>
                   </div>
@@ -284,7 +284,7 @@ function ConsumerDashboardContent() {
                   <div className="text-center py-10">
                     <Star className="w-10 h-10 text-foreground-muted mx-auto mb-3" />
                     <p className="text-sm text-foreground-secondary">No favourite farmers to show yet.</p>
-                    <Link href="/marketplace" className="mt-4 inline-flex min-h-11 items-center font-semibold text-primary-700 dark:text-primary-400 hover:underline">
+                    <Link href="/marketplace" className="mt-4 inline-flex min-h-11 items-center rounded px-1 font-semibold text-primary-700 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:text-primary-400">
                       Browse nearby produce
                     </Link>
                   </div>

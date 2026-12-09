@@ -150,29 +150,32 @@ export default function CompleteProfilePage() {
                   <User className="h-10 w-10 text-foreground-muted" aria-hidden="true" />
                 </div>
               )}
-              <label
-                htmlFor="photo"
-                className="absolute -bottom-1 -right-1 inline-flex h-11 w-11 items-center justify-center rounded-full border border-control-boundary bg-surface text-foreground-secondary transition-colors hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
-              >
-                <Camera className="h-4 w-4" aria-hidden="true" />
-              </label>
               <input
                 id="photo"
                 type="file"
                 accept="image/jpeg,image/png,image/webp"
-                className="hidden"
+                className="peer sr-only"
+                aria-label="Upload profile photo"
                 onChange={handlePhotoChange}
               />
+              <label
+                htmlFor="photo"
+                className="absolute -bottom-1 -right-1 inline-flex h-11 w-11 items-center justify-center rounded-full border border-control-boundary bg-surface text-foreground-secondary transition-colors hover:bg-surface-muted peer-focus-visible:outline-none peer-focus-visible:ring-2 peer-focus-visible:ring-primary-500"
+              >
+                <Camera className="h-4 w-4" aria-hidden="true" />
+                <span className="sr-only">Upload profile photo</span>
+              </label>
             </div>
             <p className="text-sm text-foreground-secondary">Upload profile photo (optional)</p>
           </div>
 
           {/* Name */}
           <div>
-            <label className="mb-1 block text-sm font-medium text-foreground-secondary">
+            <label htmlFor="profile-name" className="mb-1 block text-sm font-medium text-foreground-secondary">
               Full Name *
             </label>
             <input
+              id="profile-name"
               type="text"
               required
               value={formData.name}
@@ -184,10 +187,11 @@ export default function CompleteProfilePage() {
 
           {/* Email */}
           <div>
-            <label className="mb-1 block text-sm font-medium text-foreground-secondary">
+            <label htmlFor="profile-email" className="mb-1 block text-sm font-medium text-foreground-secondary">
               Email (optional)
             </label>
             <input
+              id="profile-email"
               type="email"
               value={formData.email}
               onChange={e => setFormData(prev => ({ ...prev, email: e.target.value }))}
@@ -198,10 +202,11 @@ export default function CompleteProfilePage() {
 
           {/* Address */}
           <div>
-            <label className="mb-1 block text-sm font-medium text-foreground-secondary">
+            <label htmlFor="profile-address" className="mb-1 block text-sm font-medium text-foreground-secondary">
               {userRole === 'farmer' ? 'Farm Address *' : 'Delivery Address *'}
             </label>
             <textarea
+              id="profile-address"
               required
               rows={2}
               value={formData.address}
@@ -214,8 +219,9 @@ export default function CompleteProfilePage() {
           {/* City + Pincode */}
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="mb-1 block text-sm font-medium text-foreground-secondary">City *</label>
+              <label htmlFor="profile-city" className="mb-1 block text-sm font-medium text-foreground-secondary">City *</label>
               <input
+                id="profile-city"
                 type="text"
                 required
                 value={formData.city}
@@ -225,8 +231,9 @@ export default function CompleteProfilePage() {
               />
             </div>
             <div>
-              <label className="mb-1 block text-sm font-medium text-foreground-secondary">Pincode *</label>
+              <label htmlFor="profile-pincode" className="mb-1 block text-sm font-medium text-foreground-secondary">Pincode *</label>
               <input
+                id="profile-pincode"
                 type="text"
                 required
                 value={formData.pincode}
@@ -244,15 +251,16 @@ export default function CompleteProfilePage() {
           {userRole === 'farmer' && (
             <>
               <div>
-                <label className="mb-2 block text-sm font-medium text-foreground-secondary">
+                <p id="profile-farming-type-label" className="mb-2 block text-sm font-medium text-foreground-secondary">
                   Farming Type *
-                </label>
-                <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-3">
+                </p>
+                <div role="group" aria-labelledby="profile-farming-type-label" className="grid grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-3">
                   {['organic', 'conventional', 'mixed'].map(type => (
                     <button
                       key={type}
                       type="button"
                       onClick={() => setFormData(prev => ({ ...prev, farming_type: type }))}
+                      aria-pressed={formData.farming_type === type}
                       className={`flex min-h-11 items-center justify-center rounded-lg border border-control-boundary px-4 py-2 text-sm font-medium capitalize transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 ${
                         formData.farming_type === type
                           ? 'bg-primary-700 text-white dark:bg-primary-950 dark:hover:bg-primary-900'
@@ -265,10 +273,11 @@ export default function CompleteProfilePage() {
                 </div>
               </div>
               <div>
-                <label className="mb-1 block text-sm font-medium text-foreground-secondary">
+                <label htmlFor="profile-bio" className="mb-1 block text-sm font-medium text-foreground-secondary">
                   About Your Farm (optional)
                 </label>
                 <textarea
+                  id="profile-bio"
                   rows={3}
                   value={formData.bio}
                   onChange={e => setFormData(prev => ({ ...prev, bio: e.target.value }))}
@@ -277,10 +286,11 @@ export default function CompleteProfilePage() {
                 />
               </div>
               <div>
-                <label className="mb-1 block text-sm font-medium text-foreground-secondary">
+                <label htmlFor="profile-years-farming" className="mb-1 block text-sm font-medium text-foreground-secondary">
                   Years of Farming Experience
                 </label>
                 <input
+                  id="profile-years-farming"
                   type="number"
                   min="0"
                   max="70"

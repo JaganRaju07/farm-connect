@@ -28,22 +28,22 @@ export default function Header() {
 
   return (
     <header className="bg-surface border-b border-border-default sticky top-0 z-40 transition-colors duration-200">
-      <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+      <div className="mx-auto flex min-h-16 max-w-6xl flex-wrap items-center justify-between gap-y-1 px-3 py-2 sm:px-4">
         
         {/* Logo */}
         <Link 
           href={isAuthenticated ? dashboardLink : '/'} 
-          className="flex items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+          className="flex min-h-11 items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
           aria-label="Farm Connect Home"
         >
           <div className="bg-surface-muted p-1.5 rounded-lg border border-border-default">
             <Sprout className="w-5 h-5 text-market" aria-hidden="true" />
           </div>
-          <span className="font-bold text-lg text-foreground font-display tracking-tight">Farm Connect</span>
+          <span className="font-display text-base font-bold tracking-tight text-foreground sm:text-lg">Farm Connect</span>
         </Link>
 
         {/* Right side */}
-        <div className="flex items-center gap-2 sm:gap-3">
+        <div className="ml-auto flex max-w-full flex-wrap items-center justify-end gap-1 sm:ml-0 sm:gap-3">
           {isAuthenticated ? (
             <>
               {/* Cart — consumers only */}
@@ -56,7 +56,7 @@ export default function Header() {
                   <ShoppingCart className="w-5 h-5" aria-hidden="true" />
                   {cartCount > 0 && (
                     <span 
-                      className="absolute -top-1 -right-1 bg-primary-700 text-white dark:bg-primary-400 dark:text-earth-950 text-[11px] w-5 h-5 rounded-full flex items-center justify-center font-bold"
+                      className="absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-primary-700 text-[11px] font-bold text-white dark:bg-primary-400 dark:text-background"
                       aria-hidden="true"
                     >
                       {cartCount}
@@ -115,7 +115,7 @@ export default function Header() {
               </Link>
               <Link 
                 href="/register" 
-                className="flex min-h-11 items-center bg-primary-700 hover:bg-primary-800 text-white dark:bg-primary-400 dark:text-earth-950 dark:hover:bg-primary-300 text-xs sm:text-sm px-4 rounded-xl font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+                className="flex min-h-11 items-center rounded-xl bg-primary-700 px-3 text-xs font-semibold text-white transition-colors hover:bg-primary-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:bg-primary-400 dark:text-background dark:hover:bg-primary-300 sm:px-4 sm:text-sm"
               >
                 Get Started
               </Link>

@@ -213,7 +213,7 @@ function FarmerProfileContent() {
                     <option value="hydroponic">Hydroponic</option>
                   </select>
                   {form.farming_type === 'organic' && (
-                    <ShieldCheck className="absolute right-10 top-1/2 -translate-y-1/2 w-4 h-4 text-primary-600" />
+                    <ShieldCheck className="absolute right-10 top-1/2 -translate-y-1/2 w-4 h-4 text-primary-600" aria-hidden="true" />
                   )}
                 </div>
               </div>

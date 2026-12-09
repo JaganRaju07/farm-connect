@@ -5,7 +5,7 @@ import { useState, useEffect } from 'react';
 import axios from 'axios';
 import { ShoppingBag, MapPin, Calendar, CheckCircle, Package, Truck, Award, XCircle, ChevronDown, Clock, AlertCircle } from 'lucide-react';
 import Button from '@/components/ui/button';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { EmptyState } from '@/components/common/EmptyState';
 import Link from 'next/link';
 
@@ -47,6 +47,7 @@ export default function FarmerOrdersPage() {
   const [expandedOrderId, setExpandedOrderId] = useState<number | null>(null);
   const [actionLoadingId, setActionLoadingId] = useState<number | null>(null);
   const [apiError, setApiError] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
 
   const token = typeof window !== 'undefined' ? localStorage.getItem('auth_token') : '';
 
@@ -230,7 +231,7 @@ export default function FarmerOrdersPage() {
                     >
                       <div className="min-w-0 space-y-2">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="font-display text-lg font-bold text-foreground">{order.order_number}</span>
+                          <span className="break-all font-display text-lg font-bold text-foreground">{order.order_number}</span>
                           <span className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-semibold ${statusConf.bg} ${statusConf.color} ${statusConf.border}`}>
                             <StatusIcon className="h-3.5 w-3.5" aria-hidden="true" />
                             <span className="capitalize">{status.replace('_', ' ')}</span>
@@ -259,7 +260,7 @@ export default function FarmerOrdersPage() {
                       </div>
                       <div className="flex shrink-0 items-center gap-2 pt-1">
                         <span className="font-bold tabular-nums text-foreground">{formatPrice(order.total_amount)}</span>
-                        <motion.span animate={{ rotate: isExpanded ? 180 : 0 }} className="text-foreground-muted">
+                        <motion.span animate={{ rotate: isExpanded ? 180 : 0 }} transition={{ duration: prefersReducedMotion ? 0 : 0.2 }} className="text-foreground-muted">
                           <ChevronDown className="h-5 w-5" aria-hidden="true" />
                         </motion.span>
                       </div>
@@ -281,12 +282,13 @@ export default function FarmerOrdersPage() {
                   </div>
 
                   {/* Details (Collapsible) */}
-                  <AnimatePresence>
+                  <AnimatePresence initial={!prefersReducedMotion}>
                     {isExpanded && (
                       <motion.div 
-                        initial={{ height: 0, opacity: 0 }}
+                        initial={prefersReducedMotion ? false : { height: 0, opacity: 0 }}
                         animate={{ height: 'auto', opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
+                        exit={prefersReducedMotion ? { height: 'auto', opacity: 1 } : { height: 0, opacity: 0 }}
+                        transition={{ duration: prefersReducedMotion ? 0 : 0.2 }}
                         id={`order-details-${order.id}`}
                         className="overflow-hidden"
                       >
@@ -311,12 +313,12 @@ export default function FarmerOrdersPage() {
                               <h4 className="mb-3 text-sm font-semibold text-foreground">Order items</h4>
                               <div className="max-h-40 divide-y divide-border-subtle overflow-y-auto pr-2 scrollbar-hide">
                                 {Array.isArray(itemsList) && itemsList.map((item: any, idx: number) => (
-                                  <div key={idx} className="py-2 flex justify-between items-start text-sm group">
-                                    <div>
-                                      <p className="font-semibold text-foreground">{item.name}</p>
+                                  <div key={idx} className="flex min-w-0 justify-between gap-3 py-2 text-sm group">
+                                    <div className="min-w-0">
+                                      <p className="break-words font-semibold text-foreground">{item.name}</p>
                                       <p className="text-xs text-foreground-secondary">{item.quantity} {item.unit} × {formatPrice(item.price)}</p>
                                     </div>
-                                    <p className="font-semibold text-foreground">{formatPrice(item.quantity * item.price)}</p>
+                                    <p className="shrink-0 font-semibold text-foreground">{formatPrice(item.quantity * item.price)}</p>
                                   </div>
                                 ))}
                                 {(!Array.isArray(itemsList) || itemsList.length === 0) && (
@@ -355,7 +357,7 @@ export default function FarmerOrdersPage() {
                                 <button
                                   onClick={() => handleCancelOrder(order.id)}
                                   disabled={isActionLoading}
-                                  className="btn-secondary min-h-11 border-control-boundary text-red-700 hover:text-red-800 hover:bg-red-50"
+                                  className="btn-secondary min-h-11 border-control-boundary text-red-700 hover:text-red-800 hover:bg-red-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:text-red-300 dark:hover:bg-red-950 dark:hover:text-red-200"
                                 >
                                   <XCircle className="w-4 h-4" aria-hidden="true" /> Cancel order
                                 </button>

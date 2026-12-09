@@ -26,7 +26,7 @@ export function EmptyState({
 }: EmptyStateProps) {
   return (
     <div className={cn("card flex flex-col items-center justify-center bg-surface p-6 text-center sm:p-12 md:p-16", className)}>
-      <div className="mb-6 flex h-24 w-24 items-center justify-center rounded-2xl border border-border-subtle bg-surface-muted">
+      <div aria-hidden="true" className="mb-6 flex h-24 w-24 items-center justify-center rounded-2xl border border-border-subtle bg-surface-muted">
         {icon ? icon : <Leaf className="w-10 h-10 text-foreground-muted" />}
       </div>
       

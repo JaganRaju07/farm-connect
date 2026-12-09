@@ -71,7 +71,7 @@ export default function CartPage() {
       {/* ── Top Nav ── */}
       <div className="bg-surface border-b border-border-default sticky top-0 z-40 transition-colors">
         <div className="max-w-6xl mx-auto px-4 h-16 flex items-center">
-          <Link href="/marketplace" className="inline-flex min-h-11 items-center gap-2 px-2 text-foreground-secondary hover:text-foreground font-medium transition-colors">
+          <Link href="/marketplace" className="inline-flex min-h-11 items-center gap-2 rounded px-2 font-medium text-foreground-secondary transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500">
             <ArrowLeft className="w-4 h-4" />
             Continue shopping
           </Link>

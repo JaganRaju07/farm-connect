@@ -65,7 +65,7 @@ export function ProductFilter({ isOpen, onClose, filters, setFilters, onApply, o
             {/* Header */}
             <div className="flex items-center justify-between p-4 md:p-6 border-b border-border-default bg-surface-muted/50 transition-colors">
               <div className="flex items-center gap-2">
-                <SlidersHorizontal className="w-5 h-5 text-primary-600 dark:text-primary-500" />
+                <SlidersHorizontal className="w-5 h-5 text-primary-600 dark:text-primary-500" aria-hidden="true" />
                 <h2 className="text-lg font-bold font-display text-foreground">Filters</h2>
               </div>
               <button 
@@ -73,7 +73,7 @@ export function ProductFilter({ isOpen, onClose, filters, setFilters, onApply, o
                 aria-label="Close filters"
                 className="h-11 w-11 rounded-full border border-control-boundary bg-surface flex items-center justify-center text-foreground-muted hover:text-foreground hover:bg-surface-muted transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
               >
-                <X className="w-4 h-4" />
+                <X className="w-4 h-4" aria-hidden="true" />
               </button>
             </div>
 
@@ -109,7 +109,7 @@ export function ProductFilter({ isOpen, onClose, filters, setFilters, onApply, o
               {/* Radius */}
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
-                  <h3 className="text-sm font-bold text-foreground-secondary">Distance radius</h3>
+                  <h3 id="marketplace-radius-label" className="text-sm font-bold text-foreground-secondary">Distance radius</h3>
                   <span className="text-sm font-bold text-primary-600 dark:text-primary-400 bg-primary-50 dark:bg-primary-900/30 px-2 py-0.5 rounded-md">
                     {filters.radius} km
                   </span>
@@ -120,6 +120,7 @@ export function ProductFilter({ isOpen, onClose, filters, setFilters, onApply, o
                   max="100"
                   step="5"
                   value={filters.radius}
+                  aria-labelledby="marketplace-radius-label"
                   onChange={(e) => setFilters(prev => ({ ...prev, radius: Number(e.target.value) }))}
                   className="h-11 w-full rounded-lg border border-control-boundary bg-surface px-2 accent-primary-600 dark:accent-primary-500 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
                 />
@@ -136,8 +137,9 @@ export function ProductFilter({ isOpen, onClose, filters, setFilters, onApply, o
                 <h3 className="text-sm font-bold text-foreground-secondary">Price range (₹)</h3>
                 <div className="flex items-center gap-4">
                   <div className="flex-1">
-                    <label className="text-xs text-foreground-secondary mb-1 block">Min</label>
                     <Input
+                      id="marketplace-min-price"
+                      label="Min"
                       type="number"
                       placeholder="0"
                       value={filters.minPrice}
@@ -147,8 +149,9 @@ export function ProductFilter({ isOpen, onClose, filters, setFilters, onApply, o
                   </div>
                   <div className="text-foreground-muted mt-5">-</div>
                   <div className="flex-1">
-                    <label className="text-xs text-foreground-secondary mb-1 block">Max</label>
                     <Input
+                      id="marketplace-max-price"
+                      label="Max"
                       type="number"
                       placeholder="Max"
                       value={filters.maxPrice}
@@ -171,8 +174,8 @@ export function ProductFilter({ isOpen, onClose, filters, setFilters, onApply, o
                     checked={filters.isOrganic}
                     onChange={(e) => setFilters(prev => ({ ...prev, isOrganic: e.target.checked }))}
                   />
-                  <div className={`w-12 h-6 rounded-full border border-control-boundary transition-colors ${filters.isOrganic ? 'bg-primary-600 dark:bg-primary-500' : 'bg-surface'}`}>
-                    <div className={`absolute top-1 left-1 bg-white w-4 h-4 rounded-full transition-transform ${filters.isOrganic ? 'translate-x-6' : 'translate-x-0'}`} />
+                  <div className="w-12 h-6 rounded-full border border-control-boundary bg-surface transition-colors">
+                    <div className={`absolute top-1 left-1 w-4 h-4 rounded-full transition-transform ${filters.isOrganic ? 'translate-x-6 bg-primary-600 dark:bg-primary-400' : 'translate-x-0 bg-foreground-muted'}`} />
                   </div>
                 </div>
               </label>

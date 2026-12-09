@@ -57,7 +57,7 @@ export default function ConsumerOrdersPage() {
         <h1 className="text-3xl font-bold font-display text-foreground">My orders</h1>
         <Link 
           href="/marketplace" 
-          className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-primary-700 dark:text-primary-400 hover:underline transition-colors"
+          className="inline-flex min-h-11 items-center gap-1 rounded px-1 text-sm font-semibold text-primary-700 transition-colors hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:text-primary-400"
         >
           Browse produce <ArrowRight className="w-4 h-4" />
         </Link>
@@ -72,7 +72,7 @@ export default function ConsumerOrdersPage() {
               <p className="mt-1 text-sm text-foreground-secondary">{error}</p>
             </div>
           </div>
-          <button type="button" onClick={() => setRetryCount(count => count + 1)} className="btn-secondary min-h-11 px-4">
+          <button type="button" onClick={() => setRetryCount(count => count + 1)} className="btn-secondary min-h-11 px-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500">
             Try again
           </button>
         </div>
@@ -94,7 +94,7 @@ export default function ConsumerOrdersPage() {
             >
               <div className="space-y-1">
                 <div className="flex flex-wrap items-center gap-3">
-                  <span className="font-bold text-foreground text-base">#{order.order_number}</span>
+                  <span className="break-all font-bold text-foreground text-base">#{order.order_number}</span>
                   <span className={`inline-flex text-xs px-2.5 py-1 rounded-full font-semibold ${
                     order.order_status === 'pending'
                       ? 'bg-accent-100 text-accent-800'

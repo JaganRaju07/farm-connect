@@ -172,7 +172,7 @@ export default function ProductDetailPage() {
       {/* ── Top Nav Area ── */}
       <div className="bg-surface border-b border-border-default sticky top-0 z-40 transition-colors">
         <div className="max-w-6xl mx-auto px-4 h-16 flex items-center">
-          <Link href="/marketplace" className="inline-flex min-h-11 items-center gap-2 px-2 text-foreground-secondary hover:text-foreground font-medium transition-colors">
+          <Link href="/marketplace" className="inline-flex min-h-11 items-center gap-2 rounded px-2 font-medium text-foreground-secondary transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500">
             <ArrowLeft className="w-4 h-4" />
             Back to marketplace
           </Link>
@@ -407,7 +407,7 @@ export default function ProductDetailPage() {
             <h2 className="text-2xl font-extrabold text-foreground mb-8 font-display">Recently viewed</h2>
             <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4">
               {recentlyViewed.map((p: any) => (
-                <Link key={p.id} href={`/product/${p.id}`} className="group block">
+                <Link key={p.id} href={`/product/${p.id}`} className="group block rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500">
                   <div className="bg-surface rounded-2xl p-3 border border-border-default shadow-sm hover:shadow-md transition-all hover:border-primary-500">
                     <div className="aspect-square relative rounded-xl overflow-hidden bg-surface-muted mb-3">
                       <Image 

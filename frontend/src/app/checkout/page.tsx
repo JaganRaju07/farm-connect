@@ -122,7 +122,7 @@ function CheckoutContent() {
       {/* ── Top Nav ── */}
       <div className="bg-surface border-b border-border-default sticky top-0 z-40 transition-colors">
         <div className="max-w-6xl mx-auto px-4 h-16 flex items-center">
-          <Link href="/cart" className="inline-flex min-h-11 items-center gap-2 px-2 text-foreground-secondary hover:text-foreground font-medium transition-colors">
+          <Link href="/cart" className="inline-flex min-h-11 items-center gap-2 rounded px-2 font-medium text-foreground-secondary transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500">
             <ArrowLeft className="w-4 h-4" />
             Back to cart
           </Link>
@@ -170,8 +170,9 @@ function CheckoutContent() {
 
                 <div className="space-y-6">
                   <div>
-                    <label className="block text-sm font-medium text-foreground-secondary mb-1">Delivery Address *</label>
+                    <label htmlFor="delivery-address" className="block text-sm font-medium text-foreground-secondary mb-1">Delivery Address *</label>
                     <textarea
+                      id="delivery-address"
                       required
                       value={address}
                       onChange={e => setAddress(e.target.value)}
@@ -206,10 +207,11 @@ function CheckoutContent() {
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-foreground-secondary mb-1">
+                    <label htmlFor="delivery-notes" className="block text-sm font-medium text-foreground-secondary mb-1">
                       Special instructions (optional)
                     </label>
                     <textarea
+                      id="delivery-notes"
                       value={notes}
                       onChange={e => setNotes(e.target.value)}
                       rows={2}
@@ -252,12 +254,12 @@ function CheckoutContent() {
 
               <div className="space-y-4 mb-6 max-h-64 overflow-y-auto pr-2 scrollbar-hide">
                 {items.map(({ product, quantity }) => (
-                  <div key={product.id} className="flex justify-between items-start text-sm group">
-                    <div className="pr-4">
-                      <p className="font-semibold text-foreground">{product.name}</p>
+                  <div key={product.id} className="group flex min-w-0 justify-between gap-3 text-sm">
+                    <div className="min-w-0 pr-2">
+                      <p className="break-words font-semibold text-foreground">{product.name}</p>
                       <p className="text-foreground-muted text-xs mt-0.5">Qty: {quantity}</p>
                     </div>
-                    <span className="font-bold text-foreground">
+                    <span className="shrink-0 font-bold text-foreground">
                       {formatPrice(product.price * quantity)}
                     </span>
                   </div>

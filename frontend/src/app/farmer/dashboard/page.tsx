@@ -205,7 +205,7 @@ function FarmerDashboardContent() {
                       </Badge>
                     </div>
                     <div className="flex items-center justify-between gap-4 sm:justify-end">
-                      <span className="font-semibold tabular-nums text-foreground">{formatCurrency(order.total_amount)}</span>
+                      <span className="break-words font-semibold tabular-nums text-foreground">{formatCurrency(order.total_amount)}</span>
                       <Link href="/farmer/orders" aria-label={`Manage order ${order.order_number}`} className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-control-boundary bg-surface text-foreground-secondary hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500">
                         <ArrowRight className="h-4 w-4" aria-hidden="true" />
                       </Link>

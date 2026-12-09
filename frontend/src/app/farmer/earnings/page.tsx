@@ -188,8 +188,8 @@ function EarningsContent() {
                     {data?.orders?.slice(0, 10).map((order: any) => (
                       <div key={order.id} className="space-y-2 p-4">
                         <div className="flex items-start justify-between gap-3">
-                          <p className="font-semibold text-foreground">{order.order_number}</p>
-                          <p className="font-semibold tabular-nums text-foreground">{formatPrice(order.total_amount)}</p>
+                          <p className="min-w-0 break-all font-semibold text-foreground">{order.order_number}</p>
+                          <p className="min-w-0 break-words text-right font-semibold tabular-nums text-foreground">{formatPrice(order.total_amount)}</p>
                         </div>
                         <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
                           <span className="text-foreground-secondary">{new Date(order.created_at).toLocaleDateString('en-IN', { month: 'short', day: 'numeric' })}</span>

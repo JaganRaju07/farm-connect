@@ -123,7 +123,7 @@ function ConsumerOrdersContent() {
 
         {/* ── Orders List ── */}
         {loading ? (
-          <div className="space-y-4">
+          <div role="status" aria-label="Loading your orders" className="space-y-4">
             {[1, 2, 3].map(i => (
               <div key={i} className="card h-32 animate-pulse" />
             ))}
@@ -145,7 +145,7 @@ function ConsumerOrdersContent() {
                 </p>
               </div>
             </div>
-            <button type="button" onClick={() => setRetryCount(count => count + 1)} className="btn-secondary min-h-11 px-4">
+            <button type="button" onClick={() => setRetryCount(count => count + 1)} className="btn-secondary min-h-11 px-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500">
               Try again
             </button>
           </div>
@@ -167,8 +167,8 @@ function ConsumerOrdersContent() {
                 <div key={order.id} className="card p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between group transition-colors sm:p-6">
                   
                   <div className="mb-4 sm:mb-0">
-                    <div className="flex items-center gap-3 mb-2">
-                      <p className="font-bold text-foreground text-lg group-hover:text-primary-700 dark:group-hover:text-primary-400 transition-colors">
+                    <div className="mb-2 flex flex-wrap items-center gap-3">
+                      <p className="break-all font-bold text-foreground text-lg group-hover:text-primary-700 dark:group-hover:text-primary-400 transition-colors">
                         {order.order_number}
                       </p>
                       <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-bold border ${statusConf.bg} ${statusConf.color} ${statusConf.border}`}>

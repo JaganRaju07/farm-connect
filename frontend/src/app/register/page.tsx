@@ -213,12 +213,13 @@ export default function ConsumerRegisterPage() {
                 </div>
 
                 <div className="space-y-2">
-                  <label className="text-sm font-semibold text-foreground-secondary">Mobile number</label>
+                  <label htmlFor="register-phone" className="text-sm font-semibold text-foreground-secondary">Mobile number</label>
                   <div className="relative flex flex-row items-center bg-surface border border-border-default rounded-xl overflow-hidden focus-within:border-primary-500 focus-within:ring-2 focus-within:ring-primary-500/20 transition-all shadow-sm">
                     <div className="flex min-h-11 shrink-0 items-center justify-center bg-surface-muted px-4 border-r border-border-subtle">
                       <span className="text-foreground-secondary font-semibold">+91</span>
                     </div>
                     <input
+                      id="register-phone"
                       type="tel"
                       value={formData.phone}
                       onChange={e => setFormData({ ...formData, phone: e.target.value.replace(/\D/g, '').slice(0, 10) })}
@@ -233,7 +234,7 @@ export default function ConsumerRegisterPage() {
                   <div role="alert" className="rounded-xl border border-red-200 bg-red-50 p-3.5 text-sm font-medium text-red-800 dark:border-red-900/50 dark:bg-red-950 dark:text-red-200">
                     {error}
                     {error.includes('already registered') && (
-                      <Link href="/login" className="block mt-1 font-bold underline underline-offset-2 hover:text-red-700 dark:hover:text-red-300 transition-colors">
+                      <Link href="/login" className="mt-1 inline-flex min-h-11 items-center rounded font-bold underline underline-offset-2 transition-colors hover:text-red-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:hover:text-red-300">
                         Log in instead
                       </Link>
                     )}
@@ -257,8 +258,8 @@ export default function ConsumerRegisterPage() {
             {step === 'otp' && (
               <div className="space-y-6">
                 <div className="space-y-3">
-                  <label className="text-sm font-semibold text-foreground-secondary">Verification code</label>
-                  <div className="flex justify-between gap-2" onPaste={handleOtpPaste}>
+                  <p id="register-otp-label" className="text-sm font-semibold text-foreground-secondary">Verification code</p>
+                  <div role="group" aria-labelledby="register-otp-label" className="flex justify-between gap-2" onPaste={handleOtpPaste}>
                     {otp.map((digit, i) => (
                       <input
                         key={i}
@@ -266,6 +267,7 @@ export default function ConsumerRegisterPage() {
                         type="text"
                         inputMode="numeric"
                         maxLength={1}
+                        aria-label={`Digit ${i + 1} of 6`}
                         value={digit}
                         onChange={e => handleOtpChange(i, e.target.value)}
                         onKeyDown={e => handleOtpKeyDown(i, e)}

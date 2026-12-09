@@ -163,10 +163,11 @@ export default function ProductFormModal({ product, onClose, onSuccess, token }:
         <form onSubmit={handleSubmit} className="space-y-5 p-4 sm:p-6">
           {/* Image upload */}
           <div>
-            <label className="mb-2 block text-sm font-medium text-foreground-secondary">Product image</label>
+            <p className="mb-2 block text-sm font-medium text-foreground-secondary">Product image</p>
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
+              aria-label="Choose a product image"
               className="min-h-11 w-full rounded-xl border-2 border-dashed border-control-boundary bg-surface p-4 text-center transition-colors hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
             >
               {imagePreview ? (
@@ -304,7 +305,7 @@ export default function ProductFormModal({ product, onClose, onSuccess, token }:
             <button 
               type="submit" 
               disabled={saving || uploading}
-              className="min-h-11 flex-1 rounded-lg bg-primary-700 px-4 font-semibold text-white hover:bg-primary-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-primary-400 dark:text-earth-950 dark:hover:bg-primary-300"
+              className="min-h-11 flex-1 rounded-lg bg-primary-700 px-4 font-semibold text-white hover:bg-primary-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-primary-400 dark:text-background dark:hover:bg-primary-300"
             >
               {saving ? 'Saving…' : isEdit ? 'Save changes' : 'Add product'}
             </button>

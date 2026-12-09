@@ -39,7 +39,7 @@ export default function ThemeToggle() {
         aria-expanded={isOpen}
         aria-haspopup="true"
       >
-        {resolvedTheme === 'dark' ? <Moon className="w-5 h-5" /> : <Sun className="w-5 h-5" />}
+        {resolvedTheme === 'dark' ? <Moon className="w-5 h-5" aria-hidden="true" /> : <Sun className="w-5 h-5" aria-hidden="true" />}
       </button>
 
       {isOpen && (
@@ -63,7 +63,7 @@ export default function ThemeToggle() {
                     : 'text-foreground-secondary hover:bg-surface-muted hover:text-foreground'
                 }`}
               >
-                <t.icon className="w-4 h-4" />
+                <t.icon className="w-4 h-4" aria-hidden="true" />
                 {t.label}
               </button>
             ))}

@@ -51,9 +51,9 @@ export default function OrderTimeline({ status, timestamps }: OrderTimelineProps
           >
             <div
               className={`relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-sm font-bold transition-colors
-                ${done ? 'bg-primary-700 text-white dark:bg-primary-400 dark:text-earth-950' : 'border border-control-boundary bg-surface text-foreground-muted'}
+                ${done ? 'bg-primary-700 text-white dark:bg-primary-400 dark:text-background' : 'border border-control-boundary bg-surface text-foreground-muted'}
                 ${current ? 'ring-4 ring-primary-100 dark:ring-primary-900' : ''}
-                ${isCancelled && idx === 0 ? 'border-red-700 bg-red-700 text-white dark:border-red-400 dark:bg-red-400 dark:text-earth-950' : ''}
+                ${isCancelled && idx === 0 ? 'border-red-700 bg-red-700 text-white dark:border-red-400 dark:bg-red-400 dark:text-background' : ''}
               `}
             >
               {idx + 1}

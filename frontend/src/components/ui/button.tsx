@@ -14,9 +14,9 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 const baseStyles = 'inline-flex min-h-11 items-center justify-center gap-2 font-semibold transition-colors rounded-xl focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none';
 
 export const buttonVariants = {
-  primary: 'bg-primary-700 text-white hover:bg-primary-800 focus:ring-primary-500 dark:bg-primary-400 dark:text-earth-950 dark:hover:bg-primary-300',
+  primary: 'bg-primary-700 text-white hover:bg-primary-800 focus:ring-primary-500 dark:bg-primary-400 dark:text-background dark:hover:bg-primary-300',
   secondary: 'bg-surface text-foreground border border-control-boundary hover:bg-surface-muted focus:ring-primary-500',
-  accent: 'bg-accent-400 text-primary-900 hover:bg-accent-500 focus:ring-primary-500 dark:bg-accent-500 dark:text-earth-950 dark:hover:bg-accent-400',
+  accent: 'bg-accent-400 text-primary-900 hover:bg-accent-500 focus:ring-primary-500 dark:bg-accent-500 dark:text-background dark:hover:bg-accent-400',
   danger: 'bg-red-600 text-white hover:bg-red-700 focus:ring-red-500 shadow-sm hover:-translate-y-[1px]',
   ghost: 'bg-transparent text-foreground-secondary hover:text-foreground hover:bg-surface-muted',
 };
@@ -64,7 +64,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       >
         {isLoading ? (
           <>
-            <Loader2 className="w-4 h-4 animate-spin" />
+            <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
             {loadingText ? loadingText : children}
           </>
         ) : (
