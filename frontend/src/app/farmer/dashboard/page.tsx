@@ -1,13 +1,13 @@
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
-import { Package, ShoppingBag, TrendingUp, AlertCircle, ArrowRight, Clock, CheckCircle, PackageCheck, Plus, ListOrdered } from 'lucide-react';
+import { Package, ShoppingBag, ArrowRight, Clock, CheckCircle, PackageCheck, AlertCircle } from 'lucide-react';
 import axios from 'axios';
 import Link from 'next/link';
 import ProtectedRoute from '@/components/common/ProtectedRoute';
 import { ErrorBoundary } from '@/components/common/ErrorBoundary';
-import { AnimatedBeam } from '@/components/magicui/AnimatedBeam';
 import Skeleton from '@/components/ui/Skeleton';
+import Button from '@/components/ui/button';
 import Badge from '@/components/ui/Badge';
 import { EmptyState } from '@/components/common/EmptyState';
 
@@ -32,14 +32,16 @@ interface DashboardStats {
 function FarmerDashboardContent() {
   const [stats, setStats] = useState<DashboardStats | null>(null);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
+  const [activeProductsAvailable, setActiveProductsAvailable] = useState(false);
+  const retryFetchRef = useRef<(() => void) | null>(null);
   const token = typeof window !== 'undefined' ? localStorage.getItem('auth_token') : '';
 
-  const containerRef = useRef<HTMLDivElement>(null);
-  const farmRef = useRef<HTMLDivElement>(null);
-  const consumerRef = useRef<HTMLDivElement>(null);
-
   useEffect(() => {
+    let active = true;
     const fetchDashboard = async () => {
+      setLoading(true);
+      setLoadError(false);
       try {
         // Fallback-friendly fetch for routes that might not exist yet
         const fetchSafe = async (url: string) => {
@@ -57,44 +59,90 @@ function FarmerDashboardContent() {
           fetchSafe(`${API_BASE}/farmers/products/low-stock`)
         ]);
 
-        const overview = dashboardData?.overview || {};
-        const recentOrders = dashboardData?.recentOrders || [];
+        if (!dashboardData || !Array.isArray(dashboardData.recentOrders)) {
+          if (active) {
+            setStats(null);
+            setActiveProductsAvailable(false);
+            setLoadError(true);
+          }
+          return;
+        }
 
-        setStats({
-          activeProducts: Number(overview.active_products) || 0,
-          pendingOrders: Number(overview.pending_count) || 0,
-          totalEarnings: Number(overview.total_earnings) || 0,
-          lowStockCount: lowStockData?.count || 0,
-          recentOrders: recentOrders,
-        });
+        const overview = dashboardData?.overview || {};
+        const recentOrders = dashboardData.recentOrders;
+
+        if (active) {
+          setStats({
+            activeProducts: Number(overview.active_products) || 0,
+            pendingOrders: Number(overview.pending_count) || 0,
+            totalEarnings: Number(overview.total_earnings) || 0,
+            lowStockCount: lowStockData?.count || 0,
+            recentOrders: recentOrders,
+          });
+          setActiveProductsAvailable(
+            overview.active_products !== undefined &&
+            overview.active_products !== null &&
+            overview.active_products !== '' &&
+            Number.isFinite(Number(overview.active_products))
+          );
+        }
       } catch (error) {
         console.error('Dashboard load error:', error);
+        if (active) {
+          setStats(null);
+          setActiveProductsAvailable(false);
+          setLoadError(true);
+        }
       } finally {
-        setLoading(false);
+        if (active) setLoading(false);
       }
+    };
+
+    retryFetchRef.current = () => {
+      if (token) void fetchDashboard();
     };
 
     if (token) {
       fetchDashboard();
     } else {
       setLoading(false);
+      setLoadError(true);
     }
+    return () => {
+      active = false;
+    };
   }, [token]);
 
   if (loading) {
     return (
-      <div className="space-y-6">
+      <div className="mx-auto max-w-6xl space-y-6" role="status" aria-label="Loading farmer dashboard">
         <Skeleton className="h-8 w-48" />
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {[1, 2, 3].map(i => (
-            <div key={i} className="card h-32 flex flex-col justify-between p-6">
-              <div className="flex justify-between items-start">
-                <Skeleton className="w-10 h-10 rounded-lg" />
-                <Skeleton className="h-6 w-16" />
-              </div>
-              <Skeleton className="h-4 w-24 mt-4" />
-            </div>
-          ))}
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+          <div className="card h-40 p-6 lg:col-span-2"><Skeleton className="h-5 w-36" /><Skeleton className="mt-6 h-16 w-full" /></div>
+          <div className="card h-40 p-6"><Skeleton className="h-5 w-32" /><Skeleton className="mt-6 h-11 w-full" /></div>
+        </div>
+      </div>
+    );
+  }
+
+  if (loadError || !stats) {
+    return (
+      <div className="mx-auto max-w-xl py-12">
+        <div role="alert" className="card p-6 text-center sm:p-8">
+          <AlertCircle className="mx-auto mb-4 h-10 w-10 text-red-700 dark:text-red-400" aria-hidden="true" />
+          <h1 className="font-display text-xl font-bold text-foreground">We couldn’t load your dashboard.</h1>
+          <p className="mt-2 text-sm text-foreground-secondary">
+            {token ? 'Check your connection, then try loading the farmer overview again.' : 'Sign in to view the farmer dashboard.'}
+          </p>
+          {token ? (
+            <Button type="button" onClick={() => retryFetchRef.current?.()} className="mt-6 min-h-11 border border-control-boundary px-5 dark:bg-primary-950 dark:text-white dark:hover:bg-primary-900">
+              Try again
+            </Button>
+          ) : (
+            <Link href="/farmer/login" className="mt-6 inline-flex min-h-11 items-center justify-center rounded-xl border border-control-boundary bg-primary-700 px-5 font-semibold text-white hover:bg-primary-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:bg-primary-950 dark:text-white dark:hover:bg-primary-900">
+              Sign in
+            </Link>
+          )}
         </div>
       </div>
     );
@@ -119,180 +167,72 @@ function FarmerDashboardContent() {
   };
 
   return (
-    <div className="max-w-6xl mx-auto space-y-8">
-      
-      {/* ── Animated Connection Visual ── */}
-      <div ref={containerRef} className="relative w-full h-32 lg:h-40 bg-primary-900 dark:bg-primary-950 rounded-[2rem] p-6 lg:px-12 flex justify-between items-center overflow-hidden shadow-xl border border-primary-800 dark:border-primary-900 transition-colors">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-primary-900/40 via-primary-900 to-primary-900 dark:via-primary-950 dark:to-primary-950" />
-        
-        <div ref={farmRef} className="relative z-10 w-16 h-16 lg:w-20 lg:h-20 bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl flex items-center justify-center shadow-lg">
-          <Package className="w-8 h-8 lg:w-10 lg:h-10 text-primary-400" />
-        </div>
-        
-        <div className="relative z-10 text-center px-4">
-          <h3 className="text-white font-display font-bold text-xl lg:text-2xl tracking-tight">Farm to Table</h3>
-          <p className="text-primary-200 text-sm mt-1">Direct connection active</p>
-        </div>
-        
-        <div ref={consumerRef} className="relative z-10 w-16 h-16 lg:w-20 lg:h-20 bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl flex items-center justify-center shadow-lg">
-          <ShoppingBag className="w-8 h-8 lg:w-10 lg:h-10 text-accent-400" />
-        </div>
-
-        <AnimatedBeam 
-          containerRef={containerRef}
-          fromRef={farmRef}
-          toRef={consumerRef}
-          curvature={-30}
-          pathColor="rgba(255,255,255,0.05)"
-          gradientStartColor="#60b682"
-          gradientStopColor="#e76f51"
-        />
-      </div>
-
-      {/* Header */}
+    <div className="mx-auto max-w-6xl space-y-6 pb-12">
       <div>
-        <h1 className="text-2xl font-bold font-display text-foreground tracking-tight">Overview</h1>
-        <p className="text-foreground-secondary text-sm mt-1">Here&apos;s what&apos;s happening with your farm today.</p>
+        <h1 className="font-display text-2xl font-bold tracking-tight text-foreground">Incoming orders</h1>
+        <p className="mt-1 text-sm text-foreground-secondary">Review recent orders and keep your listings up to date.</p>
       </div>
-      
-      {/* Low Stock Warning */}
-      {stats && stats.lowStockCount > 0 && (
-        <div className="bg-red-50 dark:bg-red-900/30 border border-red-200 dark:border-red-800 rounded-xl p-4 flex items-start gap-4 transition-colors">
-          <AlertCircle className="w-5 h-5 text-red-600 dark:text-red-400 mt-0.5 flex-shrink-0" />
-          <div>
-            <h3 className="text-sm font-semibold text-red-900 dark:text-red-300">Inventory Alert</h3>
-            <p className="text-sm text-red-700 dark:text-red-400 mt-1 leading-relaxed">
-              You have {stats.lowStockCount} products running dangerously low on stock.
-            </p>
-            <Link href="/farmer/products" className="inline-flex items-center gap-1 text-sm font-semibold text-red-700 dark:text-red-400 mt-2 hover:text-red-900 dark:hover:text-red-300 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 rounded px-1 -ml-1">
-              Update inventory <ArrowRight className="w-4 h-4" />
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+        <section className="card overflow-hidden lg:col-span-2" aria-labelledby="recent-orders-title">
+          <div className="flex items-center justify-between gap-3 border-b border-border-default bg-surface p-4 sm:p-6">
+            <h2 id="recent-orders-title" className="font-display text-lg font-semibold text-foreground">Recent orders</h2>
+            <Link href="/farmer/orders" className="inline-flex min-h-11 items-center gap-1 rounded px-2 text-sm font-semibold text-primary-700 hover:text-primary-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:text-primary-400">
+              All orders <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
-        </div>
-      )}
-
-      {/* Metrics Row */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div className="card p-6 flex flex-col justify-between">
-          <div className="flex items-start justify-between">
-            <div className="p-3 bg-primary-50 dark:bg-primary-900/30 rounded-xl border border-primary-100 dark:border-primary-800 transition-colors">
-              <Package className="w-6 h-6 text-primary-700 dark:text-primary-400" />
-            </div>
-            <Badge variant="secondary" className="uppercase tracking-wider text-[10px]">Live</Badge>
-          </div>
-          <div className="mt-6">
-            <p className="text-sm font-medium text-foreground-secondary mb-1">Active Products</p>
-            <p className="text-3xl font-bold text-foreground tracking-tight tabular-nums">{stats?.activeProducts || 0}</p>
-          </div>
-        </div>
-
-        <div className="card p-6 flex flex-col justify-between ring-1 ring-amber-500/50 bg-amber-50/30 dark:bg-amber-900/10 dark:ring-amber-500/30">
-          <div className="flex items-start justify-between">
-            <div className="p-3 bg-amber-100 dark:bg-amber-900/50 rounded-xl border border-amber-200 dark:border-amber-800 transition-colors">
-              <ShoppingBag className="w-6 h-6 text-amber-700 dark:text-amber-400" />
-            </div>
-            <Badge variant="warning" className="uppercase tracking-wider text-[10px]">Action Required</Badge>
-          </div>
-          <div className="mt-6">
-            <p className="text-sm font-medium text-amber-900/80 dark:text-amber-200/80 mb-1">Pending Orders</p>
-            <p className="text-3xl font-bold text-amber-900 dark:text-amber-100 tracking-tight tabular-nums">{stats?.pendingOrders || 0}</p>
-          </div>
-        </div>
-
-        <div className="card p-6 flex flex-col justify-between bg-primary-900 dark:bg-primary-950 text-white border-primary-800 dark:border-primary-900">
-          <div className="flex items-start justify-between">
-            <div className="p-3 bg-white/10 backdrop-blur-sm rounded-xl border border-white/20 transition-colors">
-              <TrendingUp className="w-6 h-6 text-primary-400" />
-            </div>
-            <Link href="/farmer/earnings" className="text-xs font-semibold text-primary-200 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-md px-2 py-1">
-              View Analytics →
-            </Link>
-          </div>
-          <div className="mt-6">
-            <p className="text-sm font-medium text-primary-200 mb-1">Total Earnings</p>
-            <p className="text-3xl font-bold text-white tracking-tight tabular-nums">{formatCurrency(stats?.totalEarnings || 0)}</p>
-          </div>
-        </div>
-      </div>
-
-      {/* Quick Actions */}
-      <div>
-        <h2 className="text-xl font-bold font-display text-foreground tracking-tight mb-4">Quick Actions</h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
-          <Link href="/farmer/products/new" className="flex items-center gap-3 p-4 bg-surface rounded-xl border border-border-default hover:border-primary-500 hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 transition-all group">
-            <div className="p-2.5 bg-primary-50 dark:bg-primary-900/30 rounded-lg text-primary-600 dark:text-primary-400 group-hover:scale-110 transition-all"><Plus className="w-5 h-5" /></div>
-            <span className="font-semibold text-foreground">Add Product</span>
-          </Link>
-          <Link href="/farmer/products" className="flex items-center gap-3 p-4 bg-surface rounded-xl border border-border-default hover:border-primary-500 hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 transition-all group">
-            <div className="p-2.5 bg-surface-elevated border border-border-default rounded-lg text-foreground-secondary group-hover:scale-110 transition-all"><Package className="w-5 h-5" /></div>
-            <span className="font-semibold text-foreground">Inventory</span>
-          </Link>
-          <Link href="/farmer/orders" className="flex items-center gap-3 p-4 bg-surface rounded-xl border border-border-default hover:border-primary-500 hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 transition-all group">
-            <div className="p-2.5 bg-surface-elevated border border-border-default rounded-lg text-foreground-secondary group-hover:scale-110 transition-all"><ListOrdered className="w-5 h-5" /></div>
-            <span className="font-semibold text-foreground">Manage Orders</span>
-          </Link>
-          <Link href="/farmer/earnings" className="flex items-center gap-3 p-4 bg-surface rounded-xl border border-border-default hover:border-primary-500 hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 transition-all group">
-            <div className="p-2.5 bg-surface-elevated border border-border-default rounded-lg text-foreground-secondary group-hover:scale-110 transition-all"><TrendingUp className="w-5 h-5" /></div>
-            <span className="font-semibold text-foreground">Analytics</span>
-          </Link>
-        </div>
-      </div>
-
-      {/* Recent Orders Table */}
-      <div className="card overflow-hidden">
-        <div className="p-6 border-b border-border-default flex items-center justify-between bg-surface transition-colors">
-          <h2 className="text-lg font-semibold font-display text-foreground">Recent Orders</h2>
-          <Link href="/farmer/orders" className="text-sm font-semibold text-primary-600 dark:text-primary-400 hover:text-primary-800 dark:hover:text-primary-300 flex items-center gap-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 rounded px-1">
-            View all <ArrowRight className="w-4 h-4" />
-          </Link>
-        </div>
-
-        <div className="overflow-x-auto">
-          {!stats?.recentOrders || stats.recentOrders.length === 0 ? (
-            <EmptyState 
+          {stats.recentOrders.length === 0 ? (
+            <EmptyState
               className="border-0 shadow-none rounded-none py-12"
-              icon={<ShoppingBag className="w-12 h-12 text-foreground-muted" />}
-              title="No orders yet"
-              description="When customers buy your produce, they will appear here."
+              icon={<ShoppingBag className="h-10 w-10 text-foreground-muted" />}
+              title="No incoming orders yet"
+              description="Orders placed for your listings will appear here."
+              actionText="Review your listings"
+              actionHref="/farmer/products"
             />
           ) : (
-            <table className="w-full text-left border-collapse">
-              <thead>
-                <tr className="bg-surface-muted/50 border-b border-border-default transition-colors">
-                  <th className="px-6 py-4 text-xs font-semibold text-foreground-secondary uppercase tracking-wider">Order ID</th>
-                  <th className="px-6 py-4 text-xs font-semibold text-foreground-secondary uppercase tracking-wider">Customer</th>
-                  <th className="px-6 py-4 text-xs font-semibold text-foreground-secondary uppercase tracking-wider text-right">Amount</th>
-                  <th className="px-6 py-4 text-xs font-semibold text-foreground-secondary uppercase tracking-wider text-right">Status</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-border-default bg-surface transition-colors">
-                {stats.recentOrders.map(order => {
-                  const statusConf = getStatusConfig(order.order_status);
-                  const StatusIcon = statusConf.icon;
-                  return (
-                    <tr key={order.id} className="hover:bg-surface-muted/50 transition-colors">
-                      <td className="px-6 py-4 whitespace-nowrap">
-                        <span className="text-sm font-medium text-foreground">{order.order_number}</span>
-                      </td>
-                      <td className="px-6 py-4 whitespace-nowrap">
-                        <span className="text-sm text-foreground-secondary">{order.consumer_name}</span>
-                      </td>
-                      <td className="px-6 py-4 whitespace-nowrap text-right tabular-nums">
-                        <span className="text-sm font-bold text-foreground">{formatCurrency(order.total_amount)}</span>
-                      </td>
-                      <td className="px-6 py-4 whitespace-nowrap text-right">
-                        <Badge variant={statusConf.variant} className="capitalize gap-1.5 ml-auto">
-                          <StatusIcon className="w-3.5 h-3.5" />
-                          {order.order_status}
-                        </Badge>
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
+            <ul className="divide-y divide-border-default">
+              {stats.recentOrders.map(order => {
+                const statusConf = getStatusConfig(order.order_status);
+                const StatusIcon = statusConf.icon;
+                return (
+                  <li key={order.id} className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
+                    <div className="min-w-0">
+                      <p className="truncate font-semibold text-foreground">{order.order_number}</p>
+                      <p className="mt-1 truncate text-sm text-foreground-secondary">{order.consumer_name}</p>
+                      <Badge variant={statusConf.variant} className="mt-2 inline-flex items-center gap-1.5 capitalize">
+                        <StatusIcon className="h-3.5 w-3.5" aria-hidden="true" />
+                        {order.order_status.replace('_', ' ')}
+                      </Badge>
+                    </div>
+                    <div className="flex items-center justify-between gap-4 sm:justify-end">
+                      <span className="font-semibold tabular-nums text-foreground">{formatCurrency(order.total_amount)}</span>
+                      <Link href="/farmer/orders" aria-label={`Manage order ${order.order_number}`} className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-control-boundary bg-surface text-foreground-secondary hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500">
+                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                      </Link>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
           )}
-        </div>
+        </section>
+
+        <section className="card flex flex-col p-5 sm:p-6" aria-labelledby="inventory-title">
+          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-surface-muted text-foreground">
+            <Package className="h-5 w-5" aria-hidden="true" />
+          </div>
+          <h2 id="inventory-title" className="mt-4 font-display text-lg font-semibold text-foreground">Your listings</h2>
+          <div className="mt-3">
+            <p className="text-sm text-foreground-secondary">Active listings</p>
+            <p className="mt-1 text-2xl font-bold tabular-nums text-foreground">
+              {activeProductsAvailable ? stats.activeProducts : '—'}
+            </p>
+          </div>
+          <p className="mt-2 flex-1 text-sm leading-relaxed text-foreground-secondary">Update product details, prices, stock and availability.</p>
+          <Link href="/farmer/products" className="mt-5 inline-flex min-h-11 items-center justify-center rounded-lg border border-control-boundary bg-surface px-4 font-semibold text-foreground hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500">
+            Manage listings
+          </Link>
+        </section>
       </div>
     </div>
   );

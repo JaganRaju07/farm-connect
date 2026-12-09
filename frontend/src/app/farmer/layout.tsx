@@ -21,11 +21,16 @@ export default function FarmerLayout({ children }: { children: React.ReactNode }
   const router = useRouter();
   const { user, logout } = useAuth();
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const isAuthPage = pathname === '/farmer/login' || pathname === '/farmer/register';
 
   const handleLogout = () => {
     logout();
     router.push('/farmer/login');
   };
+
+  if (isAuthPage) {
+    return <>{children}</>;
+  }
 
   return (
     <div className="flex h-screen bg-background overflow-hidden font-sans">
@@ -39,7 +44,7 @@ export default function FarmerLayout({ children }: { children: React.ReactNode }
       )}
 
       {/* ── Sidebar ── */}
-      <aside className={`
+      <aside id="farmer-sidebar" aria-label="Farmer navigation" className={`
         fixed inset-y-0 left-0 z-50 w-64 bg-surface border-r border-border-default
         transform transition-transform duration-300 ease-in-out flex flex-col
         ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'}
@@ -47,7 +52,7 @@ export default function FarmerLayout({ children }: { children: React.ReactNode }
       `}>
         {/* Brand */}
         <div className="flex items-center justify-between h-16 px-6 border-b border-border-subtle flex-shrink-0">
-          <Link href="/farmer/dashboard" className="flex items-center gap-2">
+          <Link href="/farmer/dashboard" className="inline-flex min-h-11 items-center gap-2 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500">
             <Sprout className="w-6 h-6 text-market" />
             <span className="text-lg font-bold text-foreground tracking-tight">Farm Connect</span>
           </Link>
@@ -86,7 +91,7 @@ export default function FarmerLayout({ children }: { children: React.ReactNode }
         {/* User Profile / Logout */}
         <div className="p-4 border-t border-border-subtle flex-shrink-0">
           <div className="flex items-center gap-3 px-3 py-2 mb-2">
-            <div className="w-8 h-8 bg-surface-muted rounded-full flex items-center justify-center border border-control-boundary">
+            <div className="w-8 h-8 bg-surface-muted rounded-full flex items-center justify-center border border-border-subtle">
               <span className="text-sm font-bold text-foreground">
                 {user?.name?.charAt(0)?.toUpperCase() || 'F'}
               </span>
@@ -118,6 +123,8 @@ export default function FarmerLayout({ children }: { children: React.ReactNode }
             onClick={() => setSidebarOpen(true)}
             className="flex h-11 w-11 items-center justify-center text-foreground-secondary rounded-lg hover:bg-surface-muted transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
             aria-label="Open navigation"
+            aria-expanded={sidebarOpen}
+            aria-controls="farmer-sidebar"
           >
             <Menu className="w-6 h-6" />
           </button>

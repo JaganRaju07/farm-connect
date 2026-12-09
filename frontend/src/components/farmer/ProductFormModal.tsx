@@ -3,7 +3,8 @@
 
 import { useState, useRef } from 'react';
 import axios from 'axios';
-import { X, Upload, ImageIcon } from 'lucide-react';
+import Image from 'next/image';
+import { X, ImageIcon } from 'lucide-react';
 
 interface ProductFormModalProps {
   product?: any; // null for new, object for edit
@@ -96,7 +97,7 @@ export default function ProductFormModal({ product, onClose, onSuccess, token }:
       }
     } catch (err: any) {
       console.error(err);
-      setError('Image upload failed. Please try again.');
+      setError('Could not upload the image. Check your connection and try again.');
       setImagePreview(imageUrl); // Revert preview to previous URL
     } finally {
       setUploading(false);
@@ -134,9 +135,9 @@ export default function ProductFormModal({ product, onClose, onSuccess, token }:
       onSuccess();
     } catch (err: any) {
       if (err.response?.status === 404) {
-        setError('Backend integration pending: Feature not available yet in the API.');
+        setError('This product action is not available on the server yet. Try again later.');
       } else {
-        setError(err.response?.data?.error?.message || 'Failed to save product');
+        setError(err.response?.data?.error?.message || 'Could not save this product. Check your connection and try again.');
       }
     } finally {
       setSaving(false);
@@ -144,38 +145,43 @@ export default function ProductFormModal({ product, onClose, onSuccess, token }:
   };
 
   return (
-    <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4 backdrop-blur-xs">
-      <div className="bg-white rounded-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto shadow-2xl animate-slide-up">
+    <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/50 p-2 backdrop-blur-xs sm:items-center sm:p-4">
+      <div className="my-2 max-h-[calc(100dvh-1rem)] w-full max-w-lg overflow-y-auto rounded-2xl border border-border-subtle bg-surface text-foreground shadow-xl sm:my-0 sm:max-h-[90vh]">
         {/* Header */}
-        <div className="flex items-center justify-between p-6 border-b border-gray-100">
-          <h2 className="text-xl font-bold text-gray-900">{isEdit ? 'Edit Product' : 'Add New Product'}</h2>
+        <div className="flex items-center justify-between gap-3 border-b border-border-subtle p-4 sm:p-6">
+          <h2 className="font-display text-xl font-bold text-foreground">{isEdit ? 'Edit product' : 'Add product'}</h2>
           <button 
             onClick={onClose}
-            className="p-1 rounded-md text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-colors"
+            type="button"
+            aria-label="Close product form"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-control-boundary bg-surface text-foreground-secondary hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
           >
-            <X className="w-6 h-6" />
+            <X className="h-5 w-5" aria-hidden="true" />
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="p-6 space-y-4">
+        <form onSubmit={handleSubmit} className="space-y-5 p-4 sm:p-6">
           {/* Image upload */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">Product Image</label>
-            <div
+            <label className="mb-2 block text-sm font-medium text-foreground-secondary">Product image</label>
+            <button
+              type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="border-2 border-dashed border-gray-300 rounded-xl p-4 text-center cursor-pointer hover:border-primary-500 hover:bg-primary-50/10 transition-all"
+              className="min-h-11 w-full rounded-xl border-2 border-dashed border-control-boundary bg-surface p-4 text-center transition-colors hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
             >
               {imagePreview ? (
-                <img src={imagePreview} alt="Preview" className="w-full h-40 object-contain rounded-lg" />
+                <span className="relative block h-40 w-full">
+                  <Image src={imagePreview} alt="Product image preview" fill sizes="(max-width: 640px) 100vw, 512px" className="rounded-lg object-contain" unoptimized />
+                </span>
               ) : (
                 <div className="py-4">
-                  <ImageIcon className="w-10 h-10 text-gray-400 mx-auto mb-2" />
-                  <p className="text-sm text-gray-500 font-medium">Click to upload image</p>
-                  <p className="text-xs text-gray-400 mt-1">Supports JPEG, PNG, or WebP</p>
+                  <ImageIcon className="mx-auto mb-2 h-10 w-10 text-foreground-muted" aria-hidden="true" />
+                  <p className="text-sm font-medium text-foreground">Choose a product image</p>
+                  <p className="mt-1 text-xs text-foreground-secondary">JPEG, PNG or WebP</p>
                 </div>
               )}
-              {uploading && <p className="text-sm text-primary-600 mt-2 font-medium">Uploading to cloud...</p>}
-            </div>
+              {uploading && <span className="mt-2 block text-sm font-medium text-foreground-secondary">Uploading image…</span>}
+            </button>
             <input 
               ref={fileInputRef} 
               type="file" 
@@ -187,8 +193,9 @@ export default function ProductFormModal({ product, onClose, onSuccess, token }:
 
           {/* Name */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Product Name *</label>
+            <label htmlFor="farmer-product-name" className="mb-1 block text-sm font-medium text-foreground-secondary">Product name *</label>
             <input 
+              id="farmer-product-name"
               type="text" 
               required 
               value={form.name} 
@@ -196,19 +203,20 @@ export default function ProductFormModal({ product, onClose, onSuccess, token }:
                 setForm(p => ({ ...p, name: e.target.value }));
                 if (validationErrors.name) setValidationErrors(p => ({ ...p, name: '' }));
               }}
-              className={`w-full px-4 py-2.5 border rounded-lg focus:ring-2 focus:ring-primary-500 outline-none transition-all ${validationErrors.name ? 'border-red-300 bg-red-50' : 'border-gray-300'}`} 
-              placeholder="Fresh Tomatoes" 
+              className="min-h-11 w-full rounded-lg border border-control-boundary bg-surface px-4 py-2.5 text-foreground placeholder:text-foreground-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+              placeholder="Tomatoes"
             />
-            {validationErrors.name && <p className="text-red-500 text-xs mt-1">{validationErrors.name}</p>}
+            {validationErrors.name && <p className="mt-1 text-xs text-red-700 dark:text-red-400">{validationErrors.name}</p>}
           </div>
 
           {/* Category */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Category *</label>
+            <label htmlFor="farmer-product-category" className="mb-1 block text-sm font-medium text-foreground-secondary">Category *</label>
             <select 
+              id="farmer-product-category"
               value={form.category} 
               onChange={e => setForm(p => ({ ...p, category: e.target.value }))}
-              className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all"
+              className="min-h-11 w-full rounded-lg border border-control-boundary bg-surface px-4 py-2.5 text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
             >
               {['vegetables', 'fruits', 'grains', 'dairy', 'herbs', 'other'].map(c => (
                 <option key={c} value={c} className="capitalize">{c}</option>
@@ -217,10 +225,11 @@ export default function ProductFormModal({ product, onClose, onSuccess, token }:
           </div>
 
           {/* Price + Unit */}
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Price (₹) *</label>
+              <label htmlFor="farmer-product-price" className="mb-1 block text-sm font-medium text-foreground-secondary">Price (₹) *</label>
               <input 
+                id="farmer-product-price"
                 type="number" 
                 required 
                 min="1" 
@@ -229,17 +238,18 @@ export default function ProductFormModal({ product, onClose, onSuccess, token }:
                   setForm(p => ({ ...p, price: e.target.value }));
                   if (validationErrors.price) setValidationErrors(p => ({ ...p, price: '' }));
                 }}
-                className={`w-full px-4 py-2.5 border rounded-lg focus:ring-2 focus:ring-primary-500 outline-none transition-all ${validationErrors.price ? 'border-red-300 bg-red-50' : 'border-gray-300'}`} 
+                className="min-h-11 w-full rounded-lg border border-control-boundary bg-surface px-4 py-2.5 text-foreground placeholder:text-foreground-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
                 placeholder="40" 
               />
-              {validationErrors.price && <p className="text-red-500 text-xs mt-1">{validationErrors.price}</p>}
+              {validationErrors.price && <p className="mt-1 text-xs text-red-700 dark:text-red-400">{validationErrors.price}</p>}
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Unit *</label>
+              <label htmlFor="farmer-product-unit" className="mb-1 block text-sm font-medium text-foreground-secondary">Unit *</label>
               <select 
+                id="farmer-product-unit"
                 value={form.unit} 
                 onChange={e => setForm(p => ({ ...p, unit: e.target.value }))}
-                className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all"
+                className="min-h-11 w-full rounded-lg border border-control-boundary bg-surface px-4 py-2.5 text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
               >
                 {['kg', 'g', 'litre', 'ml', 'dozen', 'bunch', 'piece'].map(u => (
                   <option key={u} value={u}>{u}</option>
@@ -250,8 +260,9 @@ export default function ProductFormModal({ product, onClose, onSuccess, token }:
 
           {/* Stock */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Available Stock *</label>
+            <label htmlFor="farmer-product-stock" className="mb-1 block text-sm font-medium text-foreground-secondary">Available stock *</label>
             <input 
+              id="farmer-product-stock"
               type="number" 
               required 
               min="0" 
@@ -260,44 +271,42 @@ export default function ProductFormModal({ product, onClose, onSuccess, token }:
                 setForm(p => ({ ...p, stock_available: e.target.value }));
                 if (validationErrors.stock_available) setValidationErrors(p => ({ ...p, stock_available: '' }));
               }}
-              className={`w-full px-4 py-2.5 border rounded-lg focus:ring-2 focus:ring-primary-500 outline-none transition-all ${validationErrors.stock_available ? 'border-red-300 bg-red-50' : 'border-gray-300'}`} 
+              className="min-h-11 w-full rounded-lg border border-control-boundary bg-surface px-4 py-2.5 text-foreground placeholder:text-foreground-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
               placeholder="50" 
             />
-            {validationErrors.stock_available && <p className="text-red-500 text-xs mt-1">{validationErrors.stock_available}</p>}
+            {validationErrors.stock_available && <p className="mt-1 text-xs text-red-700 dark:text-red-400">{validationErrors.stock_available}</p>}
           </div>
 
           {/* Organic toggle */}
-          <div className="flex items-center gap-3">
+          <label htmlFor="organic" className="flex min-h-11 items-center gap-3 rounded-lg text-sm font-medium text-foreground-secondary">
             <input 
               type="checkbox" 
               id="organic" 
               checked={form.is_organic}
               onChange={e => setForm(p => ({ ...p, is_organic: e.target.checked }))}
-              className="w-5 h-5 text-primary-600 rounded focus:ring-primary-500 border-gray-300 cursor-pointer" 
+              className="h-5 w-5 rounded border border-control-boundary accent-primary-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
             />
-            <label htmlFor="organic" className="text-sm font-medium text-gray-700 cursor-pointer flex items-center gap-1.5">
-              🌿 Organic product
-            </label>
-          </div>
+            Organic product
+          </label>
 
           {/* Error */}
-          {error && <p className="text-sm text-red-600 bg-red-50 p-3 rounded-lg border border-red-100">{error}</p>}
+          {error && <p role="alert" className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-800 dark:border-red-900/50 dark:bg-red-950 dark:text-red-200">{error}</p>}
 
           {/* Action buttons */}
-          <div className="flex gap-3 pt-2">
+          <div className="flex flex-col-reverse gap-3 border-t border-border-subtle pt-4 sm:flex-row">
             <button 
               type="button" 
               onClick={onClose}
-              className="flex-1 border border-gray-300 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors cursor-pointer"
+              className="min-h-11 flex-1 rounded-lg border border-control-boundary bg-surface px-4 font-semibold text-foreground hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
             >
               Cancel
             </button>
             <button 
               type="submit" 
               disabled={saving || uploading}
-              className="flex-1 bg-primary-600 text-white dark:bg-primary-400 dark:text-earth-950 py-2.5 rounded-lg font-medium hover:bg-primary-700 dark:hover:bg-primary-300 disabled:opacity-50 disabled:cursor-not-allowed transition-all cursor-pointer"
+              className="min-h-11 flex-1 rounded-lg bg-primary-700 px-4 font-semibold text-white hover:bg-primary-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-primary-400 dark:text-earth-950 dark:hover:bg-primary-300"
             >
-              {saving ? 'Saving...' : isEdit ? 'Save Changes' : 'Add Product'}
+              {saving ? 'Saving…' : isEdit ? 'Save changes' : 'Add product'}
             </button>
           </div>
         </form>

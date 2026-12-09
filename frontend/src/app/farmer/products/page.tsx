@@ -2,13 +2,14 @@
 'use client';
 
 import Image from 'next/image';
+import Link from 'next/link';
 import { useState, useEffect } from 'react';
 import axios from 'axios';
 import { Plus, Edit2, Trash2, Eye, EyeOff, Package, AlertCircle, Loader2 } from 'lucide-react';
 import ProductFormModal from '@/components/farmer/ProductFormModal';
 import { EmptyState } from '@/components/common/EmptyState';
-import { motion } from 'framer-motion';
 import Button from '@/components/ui/button';
+import FreshnessSnapshot from '@/components/product/FreshnessSnapshot';
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api/v1';
 
@@ -19,10 +20,13 @@ export default function FarmerProductsPage() {
   const [editProduct, setEditProduct] = useState<any>(null);
   const [apiError, setApiError] = useState(false);
   const [togglingId, setTogglingId] = useState<number | null>(null);
+  const [actionError, setActionError] = useState('');
   
   const token = typeof window !== 'undefined' ? localStorage.getItem('auth_token') : '';
 
   const fetchProducts = async () => {
+    setLoading(true);
+    setApiError(false);
     try {
       const res = await axios.get(`${API_BASE}/farmers/products`, {
         headers: { Authorization: `Bearer ${token}` }
@@ -31,9 +35,7 @@ export default function FarmerProductsPage() {
       setApiError(false);
     } catch (error: any) {
       console.error('Failed to fetch products:', error.message);
-      if (error.response?.status === 404) {
-        setApiError(true);
-      }
+      setApiError(true);
     } finally {
       setLoading(false);
     }
@@ -44,11 +46,13 @@ export default function FarmerProductsPage() {
       fetchProducts();
     } else {
       setLoading(false);
+      setApiError(true);
     }
   }, [token]);
 
   const handleToggleActive = async (productId: number, currentStatus: boolean) => {
     setTogglingId(productId);
+    setActionError('');
     try {
       await axios.put(`${API_BASE}/farmers/products/${productId}`,
         { is_active: !currentStatus },
@@ -60,6 +64,7 @@ export default function FarmerProductsPage() {
       ));
     } catch (error) {
       console.error('Toggle status failed:', error);
+      setActionError('Could not update listing availability. Try that action again.');
     } finally {
       setTogglingId(null);
     }
@@ -67,6 +72,7 @@ export default function FarmerProductsPage() {
 
   const handleDelete = async (productId: number, name: string) => {
     if (!confirm(`Remove "${name}" from your listing?`)) return;
+    setActionError('');
     try {
       await axios.delete(`${API_BASE}/farmers/products/${productId}`, {
         headers: { Authorization: `Bearer ${token}` }
@@ -74,6 +80,7 @@ export default function FarmerProductsPage() {
       setProducts(prev => prev.filter(p => p.id !== productId));
     } catch (error) {
       console.error('Delete product failed:', error);
+      setActionError('Could not remove this listing. Check your connection and try again.');
     }
   };
 
@@ -83,12 +90,12 @@ export default function FarmerProductsPage() {
     <div className="space-y-8 pb-12 animate-enter">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold font-display text-earth-900 tracking-tight">Inventory</h1>
-          <p className="text-sm text-earth-500 mt-1">Manage your farm's products and stock levels.</p>
+          <h1 className="text-2xl font-bold font-display text-foreground tracking-tight">Your listings</h1>
+          <p className="text-sm text-foreground-secondary mt-1">Manage produce, prices, stock and availability.</p>
         </div>
         <Button
           onClick={() => { setEditProduct(null); setShowModal(true); }}
-          className="shrink-0"
+          className="min-h-11 shrink-0 border border-control-boundary dark:bg-primary-950 dark:text-white dark:hover:bg-primary-900"
           icon={<Plus className="w-5 h-5" />}
         >
           Add Product
@@ -96,137 +103,133 @@ export default function FarmerProductsPage() {
       </div>
 
       {loading ? (
-        <div className="space-y-3">
+        <div className="space-y-3" role="status" aria-label="Loading listings">
           {[1, 2, 3].map(i => (
             <div key={i} className="h-20 bg-surface-muted rounded-xl animate-pulse" />
           ))}
         </div>
       ) : apiError ? (
-        <div className="card text-center p-16 border-blue-100 bg-blue-50/50">
-          <div className="w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4 border border-blue-200">
-            <Package className="w-10 h-10 text-blue-500" />
-          </div>
-          <p className="text-earth-900 font-bold font-display text-lg mb-1">Backend Integration Pending</p>
-          <p className="text-earth-500 mb-6 max-w-md mx-auto">The products endpoint is not yet available on the backend server. The UI is ready once the integration is complete.</p>
-          <button onClick={() => { setEditProduct(null); setShowModal(true); }} className="btn-secondary mx-auto">
-            Test Form Validation
-          </button>
+        <div role="alert" className="card mx-auto max-w-xl p-6 text-center sm:p-8">
+          <AlertCircle className="mx-auto mb-4 h-10 w-10 text-red-700 dark:text-red-400" aria-hidden="true" />
+          <p className="font-display text-lg font-bold text-foreground">We couldn’t load your listings.</p>
+          <p className="mx-auto mt-2 max-w-md text-sm text-foreground-secondary">
+            {token ? 'Check your connection, then try loading the product list again.' : 'Sign in to manage products listed by your farm.'}
+          </p>
+          {token ? (
+            <Button type="button" onClick={fetchProducts} className="mt-6 min-h-11 border border-control-boundary px-5 dark:bg-primary-950 dark:text-white dark:hover:bg-primary-900">Try again</Button>
+          ) : (
+            <Link href="/farmer/login" className="mt-6 inline-flex min-h-11 items-center justify-center rounded-xl border border-control-boundary bg-primary-700 px-5 font-semibold text-white hover:bg-primary-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:bg-primary-950 dark:text-white dark:hover:bg-primary-900">Sign in</Link>
+          )}
         </div>
       ) : products.length === 0 ? (
         <EmptyState
-          icon={<Package className="w-10 h-10 text-earth-400" />}
-          title="No products yet"
-          description="Start by adding your first harvest to the marketplace."
+          icon={<Package className="w-10 h-10 text-foreground-muted" />}
+          title="No listings yet"
+          description="Add a product to make it available to nearby buyers."
           actionText="Add your first product"
           onAction={() => { setEditProduct(null); setShowModal(true); }}
         />
       ) : (
-        <div className="card overflow-hidden">
-          <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse">
-              <thead className="bg-earth-50/50 border-b border-earth-200">
-                <tr>
-                  <th className="px-6 py-4 text-xs font-bold text-earth-600 uppercase tracking-wider">Product</th>
-                  <th className="px-6 py-4 text-xs font-bold text-earth-600 uppercase tracking-wider">Price</th>
-                  <th className="px-6 py-4 text-xs font-bold text-earth-600 uppercase tracking-wider">Stock</th>
-                  <th className="px-6 py-4 text-xs font-bold text-earth-600 uppercase tracking-wider">Status</th>
-                  <th className="px-6 py-4 text-xs font-bold text-earth-600 uppercase tracking-wider text-right">Actions</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-earth-100 bg-white">
-                {products.map((product, i) => (
-                  <motion.tr 
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: i * 0.05 }}
-                    key={product.id} 
-                    className="hover:bg-earth-50/50 transition-colors group"
-                  >
-                    <td className="px-6 py-4 whitespace-nowrap">
-                      <div className="flex items-center gap-4">
-                        {product.image_url ? (
-                          <div className="w-12 h-12 relative rounded-xl overflow-hidden border border-earth-200 shadow-sm group-hover:scale-105 transition-transform shrink-0">
-                            <Image src={product.image_url} alt={product.name} fill sizes="48px" className="object-cover" />
-                          </div>
-                        ) : (
-                          <div className="w-12 h-12 bg-earth-50 rounded-xl flex items-center justify-center border border-earth-200">
-                            <Package className="w-5 h-5 text-earth-400" />
-                          </div>
-                        )}
-                        <div>
-                          <p className="font-bold text-sm text-earth-900 group-hover:text-primary-700 transition-colors">{product.name}</p>
-                          <p className="text-xs font-medium text-earth-500 capitalize">{product.category}</p>
-                        </div>
-                      </div>
-                    </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-earth-900 font-bold">
-                      {formatPrice(product.price)} <span className="text-earth-500 text-xs font-medium">/ {product.unit}</span>
-                    </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm">
-                      <div className="flex flex-col gap-1">
-                        <span className="font-bold text-earth-900">
-                          {product.stock_available} {product.unit}
-                        </span>
-                        {product.stock_available === 0 ? (
-                          <span className="inline-flex items-center gap-1 text-xs font-bold text-red-600">
-                            <span className="w-2 h-2 rounded-full border-2 border-red-600 shrink-0"></span> Out of Stock
-                          </span>
-                        ) : product.stock_available <= 10 ? (
-                          <span className="inline-flex items-center gap-1 text-xs font-bold text-amber-600">
-                            <AlertCircle className="w-3 h-3" /> Low Stock
-                          </span>
-                        ) : (
-                          <span className="inline-flex items-center gap-1 text-xs font-bold text-primary-600">
-                            <span className="w-2 h-2 rounded-full bg-primary-600 shrink-0"></span> In Stock
-                          </span>
-                        )}
-                      </div>
-                    </td>
-                    <td className="px-6 py-4 whitespace-nowrap">
-                      <span className={`inline-flex items-center text-xs px-2.5 py-1 rounded-md font-bold border ${
-                        product.is_active 
-                          ? 'bg-primary-50 text-primary-700 border-primary-100' 
-                          : 'bg-earth-100 text-earth-600 border-earth-200'
-                      }`}>
-                        {product.is_active ? 'Active' : 'Hidden'}
-                      </span>
-                    </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-right text-sm">
-                      <div className="flex items-center justify-end gap-1">
-                        <button
-                          onClick={() => handleToggleActive(product.id, product.is_active)}
-                          disabled={togglingId === product.id}
-                          className="p-2 text-earth-400 hover:text-primary-600 hover:bg-primary-50 rounded-lg transition-colors cursor-pointer disabled:opacity-50"
-                          title={product.is_active ? 'Hide Product' : 'Show Product'}
-                        >
-                          {togglingId === product.id ? (
-                            <Loader2 className="w-4 h-4 animate-spin" />
-                          ) : product.is_active ? (
-                            <Eye className="w-4 h-4" />
+        <div className="space-y-3">
+          {actionError && (
+            <p role="alert" className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800 dark:border-red-900/50 dark:bg-red-950 dark:text-red-200">
+              {actionError}
+            </p>
+          )}
+          <div className="space-y-3 md:hidden">
+            {products.map(product => (
+              <article key={product.id} className="card space-y-4 p-4">
+                <div className="flex min-w-0 items-start gap-3">
+                  {product.image_url ? (
+                    <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-lg border border-border-subtle">
+                      <Image src={product.image_url} alt={product.name} fill sizes="56px" className="object-cover" />
+                    </div>
+                  ) : (
+                    <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-lg border border-border-subtle bg-surface-muted text-foreground-muted">
+                      <Package className="h-5 w-5" aria-hidden="true" />
+                    </div>
+                  )}
+                  <div className="min-w-0 flex-1">
+                    <h2 className="truncate font-semibold text-foreground">{product.name}</h2>
+                    <p className="mt-1 text-sm text-foreground-secondary">{formatPrice(product.price)} / {product.unit}</p>
+                    <p className="mt-1 text-sm text-foreground-secondary">{product.stock_available} {product.unit} in stock</p>
+                    <p className="mt-1 text-sm font-medium text-foreground">
+                      {product.is_active ? (product.stock_available > 0 ? 'Available' : 'Out of stock') : 'Hidden'}
+                    </p>
+                  </div>
+                </div>
+                <FreshnessSnapshot harvestDate={product.harvestDate ?? product.harvest_date} />
+                <div className="flex flex-wrap gap-2 border-t border-border-subtle pt-3">
+                  <button type="button" onClick={() => handleToggleActive(product.id, product.is_active)} disabled={togglingId === product.id} aria-label={product.is_active ? `Hide ${product.name}` : `Show ${product.name}`} className="inline-flex h-11 min-w-11 items-center justify-center rounded-lg border border-control-boundary bg-surface px-3 text-foreground-secondary hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 disabled:opacity-50">
+                    {togglingId === product.id ? <Loader2 className="h-4 w-4 animate-spin" /> : product.is_active ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}
+                  </button>
+                  <button type="button" onClick={() => { setEditProduct(product); setShowModal(true); }} aria-label={`Edit ${product.name}`} className="inline-flex h-11 min-w-11 items-center justify-center rounded-lg border border-control-boundary bg-surface px-3 text-foreground-secondary hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500">
+                    <Edit2 className="h-4 w-4" aria-hidden="true" />
+                  </button>
+                  <button type="button" onClick={() => handleDelete(product.id, product.name)} aria-label={`Delete ${product.name}`} className="inline-flex h-11 min-w-11 items-center justify-center rounded-lg border border-control-boundary bg-surface px-3 text-red-700 hover:bg-red-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:text-red-400 dark:hover:bg-red-950">
+                    <Trash2 className="h-4 w-4" aria-hidden="true" />
+                  </button>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <div className="hidden overflow-hidden rounded-2xl border border-border-subtle bg-surface md:block">
+            <div className="overflow-x-auto">
+              <table className="w-full text-left">
+                <thead className="border-b border-border-default bg-surface-muted">
+                  <tr>
+                    <th className="px-5 py-4 text-sm font-semibold text-foreground-secondary">Product</th>
+                    <th className="px-5 py-4 text-sm font-semibold text-foreground-secondary">Price</th>
+                    <th className="px-5 py-4 text-sm font-semibold text-foreground-secondary">Stock</th>
+                    <th className="px-5 py-4 text-sm font-semibold text-foreground-secondary">Availability</th>
+                    <th className="px-5 py-4 text-right text-sm font-semibold text-foreground-secondary">Actions</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-border-default">
+                  {products.map(product => (
+                    <tr key={product.id} className="hover:bg-surface-muted/50">
+                      <td className="px-5 py-4">
+                        <div className="flex items-center gap-3">
+                          {product.image_url ? (
+                            <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-lg border border-border-subtle">
+                              <Image src={product.image_url} alt={product.name} fill sizes="48px" className="object-cover" />
+                            </div>
                           ) : (
-                            <EyeOff className="w-4 h-4" />
+                            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg border border-border-subtle bg-surface-muted text-foreground-muted">
+                              <Package className="h-5 w-5" aria-hidden="true" />
+                            </div>
                           )}
-                        </button>
-                        <button
-                          onClick={() => { setEditProduct(product); setShowModal(true); }}
-                          className="p-2 text-earth-400 hover:text-primary-600 hover:bg-primary-50 rounded-lg transition-colors cursor-pointer"
-                          title="Edit"
-                        >
-                          <Edit2 className="w-4 h-4" />
-                        </button>
-                        <button
-                          onClick={() => handleDelete(product.id, product.name)}
-                          className="p-2 text-earth-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors cursor-pointer"
-                          title="Delete"
-                        >
-                          <Trash2 className="w-4 h-4" />
-                        </button>
-                      </div>
-                    </td>
-                  </motion.tr>
-                ))}
-              </tbody>
-            </table>
+                          <div className="min-w-0">
+                            <p className="truncate font-semibold text-foreground">{product.name}</p>
+                            <p className="text-sm capitalize text-foreground-secondary">{product.category}</p>
+                            <FreshnessSnapshot harvestDate={product.harvestDate ?? product.harvest_date} />
+                          </div>
+                        </div>
+                      </td>
+                      <td className="whitespace-nowrap px-5 py-4 font-semibold text-foreground">{formatPrice(product.price)} / {product.unit}</td>
+                      <td className="whitespace-nowrap px-5 py-4 text-foreground">{product.stock_available} {product.unit}</td>
+                      <td className="px-5 py-4 text-sm font-medium text-foreground">
+                        {product.is_active ? (product.stock_available > 0 ? 'Available' : 'Out of stock') : 'Hidden'}
+                      </td>
+                      <td className="whitespace-nowrap px-5 py-4">
+                        <div className="flex items-center justify-end gap-2">
+                          <button type="button" onClick={() => handleToggleActive(product.id, product.is_active)} disabled={togglingId === product.id} aria-label={product.is_active ? `Hide ${product.name}` : `Show ${product.name}`} className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-control-boundary bg-surface text-foreground-secondary hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 disabled:opacity-50">
+                            {togglingId === product.id ? <Loader2 className="h-4 w-4 animate-spin" /> : product.is_active ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}
+                          </button>
+                          <button type="button" onClick={() => { setEditProduct(product); setShowModal(true); }} aria-label={`Edit ${product.name}`} className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-control-boundary bg-surface text-foreground-secondary hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500">
+                            <Edit2 className="h-4 w-4" aria-hidden="true" />
+                          </button>
+                          <button type="button" onClick={() => handleDelete(product.id, product.name)} aria-label={`Delete ${product.name}`} className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-control-boundary bg-surface text-red-700 hover:bg-red-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:text-red-400 dark:hover:bg-red-950">
+                            <Trash2 className="h-4 w-4" aria-hidden="true" />
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
       )}

@@ -6,7 +6,7 @@ import Link from 'next/link';
 import axios from 'axios';
 import { useAuth } from '@/context/AuthContext';
 import Button from '@/components/ui/button';
-import { Sprout, ArrowRight, Loader2, Tractor, TrendingUp, ShieldCheck, Store, Users, Package } from 'lucide-react';
+import { Sprout, ArrowRight, Loader2 } from 'lucide-react';
 
 type Step = 'phone' | 'otp';
 
@@ -162,78 +162,40 @@ function FarmerLoginContent() {
       startResendTimer();
       fetchDemoOtp(phone);
     } catch {
-      setError('Failed to resend OTP');
+      setError('Could not resend the code. Check your connection and try again.');
     }
   };
 
   return (
     <div className="min-h-screen w-full flex flex-col lg:flex-row items-stretch bg-background p-0 font-sans transition-colors duration-200">
       
-      {/* ── Left Side: Beautiful Visual ── */}
-      <div className="hidden lg:flex w-1/2 bg-primary-950 relative overflow-hidden flex-col justify-between p-12">
-        <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1625246333195-78d9c38ad449?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80')] opacity-30 mix-blend-overlay object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-t from-earth-900 via-transparent to-earth-900/50" />
-
-        <div className="relative z-10">
-          <Link href="/" className="inline-flex items-center gap-2 text-white">
-            <Sprout className="w-8 h-8" />
-            <span className="text-2xl font-bold tracking-tight">Farm Connect Portal</span>
-          </Link>
+      <aside className="hidden w-2/5 flex-col justify-between bg-primary-950 p-10 text-white lg:flex">
+        <Link href="/" className="inline-flex min-h-11 items-center gap-2 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-300">
+          <Sprout className="h-7 w-7 text-accent-300" aria-hidden="true" />
+          <span className="font-display text-xl font-bold">Farm Connect</span>
+        </Link>
+        <div className="max-w-sm">
+          <p className="mb-3 text-sm font-medium text-primary-200">Farmer account</p>
+          <h1 className="font-display text-3xl font-bold leading-tight">Manage your listings and incoming orders.</h1>
+          <p className="mt-4 leading-relaxed text-primary-200">Keep product details current and move orders through fulfillment.</p>
         </div>
-
-        <div className="relative z-10 max-w-md">
-          <h1 className="text-4xl font-semibold text-white mb-6 leading-tight">
-            Grow your business, directly.
-          </h1>
-          
-          <div className="space-y-6">
-            <div className="flex items-start gap-4">
-              <div className="p-2 bg-white/10 rounded-lg backdrop-blur-sm">
-                <TrendingUp className="w-5 h-5 text-primary-400" />
-              </div>
-              <div>
-                <div className="text-white font-medium tracking-normal text-lg">Keep 100% of the profits</div>
-                <p className="text-earth-300 text-sm mt-1 leading-relaxed">No middlemen. You set your prices and sell directly to consumers.</p>
-              </div>
-            </div>
-            
-            <div className="flex items-start gap-4">
-              <div className="p-2 bg-white/10 rounded-lg backdrop-blur-sm">
-                <Tractor className="w-5 h-5 text-primary-400" />
-              </div>
-              <div>
-                <div className="text-white font-medium tracking-normal text-lg">Easy Inventory Management</div>
-                <p className="text-earth-300 text-sm mt-1 leading-relaxed">Update your available stock from your phone, right from the field.</p>
-              </div>
-            </div>
-
-            <div className="flex items-start gap-4">
-              <div className="p-2 bg-white/10 rounded-lg backdrop-blur-sm">
-                <ShieldCheck className="w-5 h-5 text-primary-400" />
-              </div>
-              <div>
-                <div className="text-white font-medium tracking-normal text-lg">Guaranteed Payments</div>
-                <p className="text-earth-300 text-sm mt-1 leading-relaxed">Secure, fast payouts directly to your linked bank account.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+        <span className="text-sm text-primary-200">Sign in with your phone number.</span>
+      </aside>
 
       {/* ── Right Side: Auth Form ── */}
       <div className="flex-1 flex flex-col relative bg-surface backdrop-blur-xl transition-colors duration-200">
-        <div className="lg:hidden sticky top-0 z-50 w-full bg-surface px-6 py-4 border-b border-border-default flex items-center">
-          <Link href="/" className="inline-flex items-center gap-2">
+        <div className="lg:hidden sticky top-0 z-50 w-full bg-surface px-4 py-3 border-b border-border-subtle flex items-center">
+          <Link href="/" className="inline-flex min-h-11 items-center gap-2 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500">
             <Sprout className="w-6 h-6 text-primary-600 dark:text-primary-500" />
             <span className="text-lg font-bold text-foreground font-display">Farm Connect</span>
           </Link>
         </div>
         
-        <div className="flex-1 flex flex-col justify-center px-4 sm:px-12 lg:px-24 xl:px-32 py-8 lg:py-0">
+        <div className="flex-1 flex flex-col justify-center px-4 py-8 sm:px-8 lg:px-12">
           <div className="w-full max-w-sm mx-auto">
           <div className="mb-8">
             <h2 className="text-2xl font-bold text-foreground mb-2">
-              {step === 'phone' ? 'Farmer Login' : 'Check your phone'}
+              {step === 'phone' ? 'Farmer sign in' : 'Check your phone'}
             </h2>
             <p className="text-foreground-secondary text-sm">
               {step === 'phone'
@@ -246,25 +208,27 @@ function FarmerLoginContent() {
           {step === 'phone' && (
             <form onSubmit={handleSendOTP} className="space-y-5 animate-enter">
               <div className="space-y-2">
-                <label className="text-sm font-medium text-foreground-secondary">Mobile Number</label>
-                <div className="relative flex flex-row items-center bg-surface border border-border-default rounded-xl overflow-hidden focus-within:border-primary-500 focus-within:ring-2 focus-within:ring-primary-500/20 transition-all shadow-sm">
-                  <div className="flex shrink-0 items-center justify-center bg-surface-muted px-4 py-3 border-r border-border-default">
+                <label htmlFor="farmer-login-phone" className="text-sm font-medium text-foreground-secondary">Mobile number</label>
+                <div className="relative flex flex-row items-center overflow-hidden rounded-xl border border-control-boundary bg-surface focus-within:ring-2 focus-within:ring-primary-500/20">
+                  <div className="flex min-h-11 shrink-0 items-center justify-center border-r border-border-subtle bg-surface-muted px-4">
                     <span className="text-foreground-secondary font-semibold">+91</span>
                   </div>
                   <input
+                    id="farmer-login-phone"
                     type="tel"
                     value={phone}
                     onChange={e => setPhone(e.target.value.replace(/\D/g, '').slice(0, 10))}
                     placeholder="9876543210"
-                    className="w-full bg-transparent px-4 py-3 outline-none text-foreground font-medium tracking-wide"
+                    className="min-h-11 w-full bg-transparent px-4 text-foreground outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
                     disabled={loading}
                     autoFocus
+                    aria-label="10-digit mobile number"
                   />
                 </div>
               </div>
 
               {error && (
-                <div className="p-3 bg-red-50 dark:bg-red-900/20 border border-red-100 dark:border-red-900/30 rounded-lg text-sm text-red-600 dark:text-red-400 animate-enter">
+                <div role="alert" className="p-3 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-900/50 rounded-lg text-sm text-red-800 dark:text-red-200 animate-enter">
                   {error}
                   {error.includes('account') && (
                     <Link href="/farmer/register" className="block mt-1 font-semibold underline underline-offset-2 hover:text-red-700 dark:hover:text-red-300 transition-colors">
@@ -280,7 +244,7 @@ function FarmerLoginContent() {
                 isLoading={loading}
                 loadingText="Sending code..."
                 variant="primary"
-                className="w-full h-11"
+                className="min-h-11 w-full border border-control-boundary dark:bg-primary-950 dark:text-white dark:hover:bg-primary-900"
               >
                 Continue
               </Button>
@@ -291,7 +255,7 @@ function FarmerLoginContent() {
           {step === 'otp' && (
             <div className="space-y-6 animate-enter">
               <div className="space-y-2">
-                <label className="text-sm font-medium text-foreground-secondary">Verification Code</label>
+                <label className="text-sm font-medium text-foreground-secondary">Verification code</label>
                 <div className="flex gap-2 justify-between" onPaste={handleOtpPaste}>
                   {otp.map((digit, i) => (
                     <input
@@ -304,15 +268,16 @@ function FarmerLoginContent() {
                       onChange={e => handleOtpChange(i, e.target.value)}
                       onKeyDown={e => handleOtpKeyDown(i, e)}
                       disabled={loading}
-                      className="w-12 h-14 text-center text-xl font-semibold border border-border-default rounded-lg focus:border-primary-500 focus:ring-1 focus:ring-primary-500 outline-none transition-all disabled:bg-surface-muted bg-surface text-foreground"
+                      className="h-14 min-w-0 w-12 flex-1 rounded-lg border border-control-boundary bg-surface text-center text-xl font-semibold text-foreground outline-none focus-visible:ring-2 focus-visible:ring-primary-500 disabled:bg-surface"
                       autoFocus={i === 0}
+                      aria-label={`OTP digit ${i + 1}`}
                     />
                   ))}
                 </div>
               </div>
 
               {error && (
-                <div className="p-3 bg-red-50 dark:bg-red-900/20 border border-red-100 dark:border-red-900/30 rounded-lg text-sm text-red-600 dark:text-red-400 text-center animate-enter">
+                <div role="alert" className="p-3 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-900/50 rounded-lg text-sm text-red-800 dark:text-red-200 text-center animate-enter">
                   {error}
                 </div>
               )}
@@ -332,9 +297,9 @@ function FarmerLoginContent() {
               <div className="flex items-center justify-between mt-6">
                 <button
                   onClick={() => { setStep('phone'); setOtp(['', '', '', '', '', '']); setError(''); }}
-                  className="text-sm text-foreground-muted hover:text-foreground font-medium transition-colors"
+                  className="min-h-11 rounded-lg px-2 text-sm font-medium text-foreground-muted transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
                 >
-                  ← Edit number
+                  Edit number
                 </button>
 
                 {resendTimer > 0 ? (
@@ -342,7 +307,7 @@ function FarmerLoginContent() {
                     Resend in {resendTimer}s
                   </span>
                 ) : (
-                  <button onClick={handleResend} className="text-sm text-primary-600 hover:text-primary-500 dark:text-primary-400 dark:hover:text-primary-300 font-medium transition-colors">
+                  <button onClick={handleResend} className="min-h-11 rounded-lg px-2 text-sm font-medium text-primary-700 transition-colors hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:text-primary-400">
                     Resend code
                   </button>
                 )}
@@ -353,44 +318,17 @@ function FarmerLoginContent() {
           <div className="mt-8 pt-8 border-t border-border-default">
             <p className="text-sm text-foreground-muted text-center">
               Want to sell your produce?{' '}
-              <Link href="/farmer/register" className="text-foreground font-bold hover:underline">
+              <Link href="/farmer/register" className="inline-flex min-h-11 items-center rounded px-1 text-foreground font-bold hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500">
                 Register here
               </Link>
             </p>
             <p className="text-sm text-foreground-muted text-center mt-4">
-              <Link href="/login" className="text-primary-600 dark:text-primary-400 font-semibold hover:underline flex items-center justify-center gap-1">
-                Go to Consumer Login <ArrowRight className="w-3 h-3" />
+              <Link href="/login" className="inline-flex min-h-11 items-center justify-center gap-1 rounded px-2 font-semibold text-primary-700 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:text-primary-400">
+                Consumer sign in <ArrowRight className="h-3 w-3" aria-hidden="true" />
               </Link>
             </p>
           </div>
 
-          {/* ── Farmer Value Proposition ── */}
-          <div className="mt-12 pt-8 border-t border-border-default hidden sm:block">
-            <h3 className="text-sm font-bold text-foreground-secondary uppercase tracking-widest text-center mb-6">Grow with Farm Connect</h3>
-            <div className="grid gap-5">
-              <div className="flex items-start gap-4">
-                <div className="p-2 bg-primary-50 dark:bg-primary-900/30 rounded-lg text-primary-700 dark:text-primary-400 shrink-0"><Store className="w-5 h-5" /></div>
-                <div>
-                  <div className="text-sm font-bold text-foreground tracking-normal">Digital Storefront</div>
-                  <p className="text-sm text-foreground-muted leading-relaxed mt-0.5">Showcase your harvest to thousands of local buyers instantly.</p>
-                </div>
-              </div>
-              <div className="flex items-start gap-4">
-                <div className="p-2 bg-primary-50 dark:bg-primary-900/30 rounded-lg text-primary-700 dark:text-primary-400 shrink-0"><Users className="w-5 h-5" /></div>
-                <div>
-                  <div className="text-sm font-bold text-foreground tracking-normal">Direct to Consumer</div>
-                  <p className="text-sm text-foreground-muted leading-relaxed mt-0.5">Skip the middlemen and build lasting relationships with buyers.</p>
-                </div>
-              </div>
-              <div className="flex items-start gap-4">
-                <div className="p-2 bg-primary-50 dark:bg-primary-900/30 rounded-lg text-primary-700 dark:text-primary-400 shrink-0"><Package className="w-5 h-5" /></div>
-                <div>
-                  <div className="text-sm font-bold text-foreground tracking-normal">Manage Inventory</div>
-                  <p className="text-sm text-foreground-muted leading-relaxed mt-0.5">Track your stock, update prices, and manage orders all in one place.</p>
-                </div>
-              </div>
-            </div>
-          </div>
         </div>
       </div>
       </div>
