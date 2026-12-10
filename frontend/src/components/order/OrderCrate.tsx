@@ -30,7 +30,7 @@ const stateByStatus: Record<string, CrateState> = {
 };
 
 export default function OrderCrate({ status, orderNumber, itemCount }: OrderCrateProps) {
-  if (!status) return null;
+  if (!status || status === 'cancelled' || status === 'refunded') return null;
 
   const state = stateByStatus[status];
   if (!state) return null;
