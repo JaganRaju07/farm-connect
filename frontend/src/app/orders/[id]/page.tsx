@@ -5,6 +5,7 @@ import { useState, useEffect, Suspense, useCallback } from 'react';
 import { useParams, useSearchParams } from 'next/navigation';
 import { getOrderById, Order } from '@/lib/api/orders';
 import OrderTimeline from '@/components/order/OrderTimeline';
+import OrderCrate from '@/components/order/OrderCrate';
 import { CheckCircle, Loader2, Phone, RefreshCw, Package, MapPin, Store, ArrowLeft, Copy } from 'lucide-react';
 import Button from '@/components/ui/button';
 import Link from 'next/link';
@@ -168,6 +169,8 @@ function OrderTrackingContent() {
               <p className="mt-2 inline-block rounded bg-accent-100 px-2 py-1 text-xs font-bold text-accent-800 dark:bg-accent-300 dark:text-accent-950">Cash on delivery</p>
             </div>
           </div>
+
+          <OrderCrate status={order.order_status} orderNumber={order.order_number} itemCount={items.length > 0 ? items.length : undefined} />
 
           <div className="border-t border-border-subtle pt-6 flex flex-col sm:flex-row sm:justify-between gap-6">
             <div className="flex gap-4 items-start">
