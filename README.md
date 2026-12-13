@@ -196,6 +196,7 @@ farm-connect/
 │   │   ├── middleware/                 # Auth, RBAC, sanitization
 │   │   ├── routes/                     # API route definitions
 │   │   └── services/                   # Business logic & queries
+│   ├── scripts/manual/                 # Manual API/CORS probe scripts
 │   ├── package.json
 │   ├── Procfile                        # Render deployment config
 │   └── .env.example
@@ -207,6 +208,7 @@ farm-connect/
 │
 ├── package.json                        # Root monorepo config
 ├── README.md                           # This file
+├── LICENSE.md                          # MIT License
 └── .env.example                        # Environment template
 ```
 
@@ -273,7 +275,7 @@ Valid roles:
 - **JWT in localStorage:** Vulnerable to XSS. Production deployments should migrate to HTTP-only secure cookies.
 - **In-Memory OTP Attempt Tracking:** Failed OTP attempts and 15-minute lockouts are tracked using a process-local in-memory `Map()`. While effective for single-instance setups, multi-instance or auto-scaled environments require an external persistent store (e.g., Redis or a dedicated PostgreSQL table) to synchronize lockout state across instances.
 - **Admin Password Provisioning:** `database/seed.sql` contains a placeholder hash. A real bcrypt hash must be generated and inserted into the `admins` table before administrative access is functional.
-- **Demo OTP Routes:** Development-only OTP retrieval endpoints should not exist in production.
+- **Demo OTP Route:** A demo-only OTP retrieval endpoint exists, gated by `OTP_DEMO_MODE` and `OTP_DEMO_SECRET`. Keep `OTP_DEMO_MODE` disabled in production.
 - **Schema Cleanliness:** Git merge conflict markers in `database/schema.sql` and `database/seed.sql` have been audited and resolved.
 
 ---
@@ -542,7 +544,7 @@ The current main branch includes end-to-end functionality across the full user j
 
 | Member | Role | Responsibility |
 |--------|------|---|
-| **Jagan Raju B** | Full Stack + Database Lead | Architecture, database design, backend services, deployment |
+| **Jagan Raju B** | Team Lead, Full Stack + Database | Architecture, database design, backend services, deployment |
 | **Deekshitha P** | Backend Developer | API routes, controllers, integrations |
 | **Ishani Srinivas** | Frontend Developer | UI/UX, Next.js pages, components, state management |
 
@@ -573,9 +575,9 @@ Farm Connect is an academic/internship capstone project. Contributions welcome f
 
 ## 📄 License
 
-**Status:** [TO BE CONFIRMED]
+This project is licensed under the [MIT License](LICENSE.md).
 
-This project was developed as an academic capstone. See LICENSE file (if present) for details.
+Copyright (c) 2026 Jagan Raju B.
 
 ---
 
