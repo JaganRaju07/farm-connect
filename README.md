@@ -117,7 +117,7 @@ flowchart TB
     
     subgraph Data
         PG["PostgreSQL"]
-        Cache["Haversine Function"]
+        Haversine["Haversine Function"]
     end
     
     subgraph Services
@@ -136,7 +136,7 @@ flowchart TB
     API <--> Validation
     Auth --> API
     API <--> PG
-    PG <--> Cache
+    PG <--> Haversine
     API <--> Cloudinary
     NextJS --> Vercel
     API --> Render
@@ -363,7 +363,6 @@ erDiagram
     FARMERS ||--o{ PRODUCTS : owns
     FARMERS ||--o{ ORDERS : fulfills
     CONSUMERS ||--o{ ORDERS : places
-    ORDERS ||--|| OTP_STORE : verified_via
     ADMINS ||--o{ FARMERS : verifies
 ```
 
@@ -483,33 +482,9 @@ Set environment variables in Render dashboard.
 
 ## 📊 Production Status
 
-The current main branch includes end-to-end functionality across the full user journey:
+All core flows are implemented and deployed on Vercel (frontend), Render (backend) and Supabase (database): OTP authentication, marketplace discovery with Haversine proximity search, interactive map, cart with atomic stock validation, COD order placement and tracking, farmer and admin dashboards, farmer verification, reviews, wishlist and notifications.
 
-| Component | Status |
-|---|---|
-| Consumer OTP Authentication | ✅ Verified |
-| Farmer OTP Authentication | ✅ Verified |
-| Marketplace with Filtering | ✅ Verified |
-| Product Search & Discovery | ✅ Verified |
-| Nearby Farmer/Product Discovery (Haversine) | ✅ Verified |
-| Interactive Map | ✅ Verified |
-| Product Details | ✅ Verified |
-| Image Uploads to Cloudinary | ✅ Verified |
-| Shopping Cart | ✅ Verified |
-| Stock Validation & Atomic Orders | ✅ Verified |
-| Order Placement (COD) | ✅ Verified |
-| Order Status Tracking | ✅ Verified |
-| Farmer Dashboard | ✅ Verified |
-| Order Management | ✅ Verified |
-| Admin Dashboard Shell | ✅ Verified |
-| Admin Authentication (Bcrypt + JWT) | ✅ Verified |
-| Farmer Verification Workflow | ✅ Verified |
-| Platform Analytics | ✅ Verified |
-| Reviews & Ratings | ✅ Verified |
-| Wishlist | ✅ Verified |
-| Notifications System | ✅ Verified |
-| Frontend Deployment (Vercel) | ✅ Verified |
-| Backend Deployment (Render) | ✅ Verified |
+User moderation is only partially implemented (see Key Features).
 
 ---
 
@@ -585,7 +560,7 @@ Copyright (c) 2026 Jagan Raju B.
 
 For issues, questions, or feedback:
 - Open an issue on GitHub
-- Check existing documentation in `/docs` (if present)
+- Check the `/docs` folder for architecture diagrams
 - Review API examples in repository
 
 ---
