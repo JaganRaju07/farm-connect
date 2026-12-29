@@ -203,7 +203,7 @@ export default function HomePage() {
           <div className="absolute -bottom-5 -right-3 h-24 w-24 rounded-full border border-[#c8d0b8] dark:border-[#57664a] sm:-bottom-7 sm:-right-5 sm:h-32 sm:w-32" />
           <div className="relative aspect-[1.02/1] overflow-hidden rounded-[2rem] bg-[#d6d4c7] shadow-[0_30px_70px_-38px_rgba(27,48,31,0.42)] sm:rounded-[2.4rem]">
             <Image
-              src="/images/hero-bg.jpg"
+              src="/images/products/organic_carrots_hq.jpg"
               alt="Freshly harvested carrots and greens on a farmhouse table"
               fill
               priority
