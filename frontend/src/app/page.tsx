@@ -15,6 +15,7 @@ import {
 import { useAuth } from '@/context/AuthContext';
 import { useLocation } from '@/context/LocationContext';
 import ThemeToggle from '@/components/layout/ThemeToggle';
+import SeasonalHarvestSection from '@/components/home/SeasonalHarvestSection';
 
 interface NearbyFarmer {
   id: string | number;
@@ -22,27 +23,6 @@ interface NearbyFarmer {
   city?: string;
   distance_km?: number;
 }
-
-const categories = [
-  {
-    name: 'Greens & vegetables',
-    detail: 'Everyday goodness, picked close by',
-    image: '/images/products/fresh_coriander_hq.jpg',
-    alt: 'A bunch of fresh coriander',
-  },
-  {
-    name: 'Seasonal fruit',
-    detail: 'Follow the season, taste the difference',
-    image: '/images/products/alphonso_mangoes_hq.jpg',
-    alt: 'Fresh seasonal mangoes',
-  },
-  {
-    name: 'Pantry favourites',
-    detail: 'Thoughtful staples from local makers',
-    image: '/images/products/wild_honey_hq.jpg',
-    alt: 'A jar of wild honey',
-  },
-];
 
 export default function HomePage() {
   const { isAuthenticated, role, isLoading } = useAuth();
@@ -264,54 +244,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-24">
-        <div className="mb-8 flex flex-col gap-4 sm:mb-10 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#718a51] dark:text-[#b5ce8b]">
-              A good place to start
-            </p>
-            <h2 className="mt-3 font-display text-3xl font-semibold tracking-[-0.04em] sm:text-4xl">
-              Follow what&apos;s in season.
-            </h2>
-          </div>
-          <Link
-            href="/marketplace"
-            className="inline-flex min-h-11 items-center gap-2 self-start text-sm font-semibold text-[#385a3c] hover:gap-3 dark:text-[#c8dda7] sm:self-auto"
-          >
-            Browse all produce <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
-        </div>
-
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {categories.map((category, index) => (
-            <Link
-              key={category.name}
-              href="/marketplace"
-              className={`group relative min-h-[310px] overflow-hidden rounded-[1.7rem] bg-[#dad8cd] sm:min-h-[350px] ${
-                index === 1 ? 'lg:translate-y-6' : ''
-              }`}
-            >
-              <Image
-                src={category.image}
-                alt={category.alt}
-                fill
-                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                className="object-cover transition-transform duration-500 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#142017]/85 via-[#142017]/10 to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6 text-white sm:p-7">
-                <div>
-                  <h3 className="font-display text-2xl font-semibold tracking-tight">{category.name}</h3>
-                  <p className="mt-2 text-sm text-white/80">{category.detail}</p>
-                </div>
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/50 transition-colors group-hover:bg-white group-hover:text-[#203c2a]">
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </span>
-              </div>
-            </Link>
-          ))}
-        </div>
-      </section>
+      <SeasonalHarvestSection />
 
       <section className="bg-[#1d3928] py-16 text-[#f4f1e7] dark:bg-[#19291e] sm:py-20">
         <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-end lg:px-12">

@@ -54,6 +54,7 @@ Traditional agricultural supply chains introduce intermediary costs and delays:
 ### For Consumers
 - ✅ **Passwordless Login** — OTP-based phone authentication
 - ✅ **Marketplace Discovery** — Browse nearby products and farms
+- ✅ **In-Season Discovery** — Browse in-stock local harvests, with recently harvested produce surfaced first
 - ✅ **Proximity Search** — Filter by distance using Haversine algorithm
 - ✅ **Product Details** — View farmer info, organic status, harvest date, and stock
 - ✅ **Interactive Map** — Visualize farm locations and product distance
