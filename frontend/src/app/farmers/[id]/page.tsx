@@ -9,6 +9,7 @@ import {
   ArrowLeft,
   ArrowRight,
   Check,
+  Heart,
   Leaf,
   MapPin,
   Package,
@@ -24,6 +25,12 @@ import Input from '@/components/ui/Input';
 import { useCart } from '@/context/cartcontext';
 import { useToast } from '@/context/ToastContext';
 import type { Product } from '@/lib/api/products';
+import {
+  getSavedFarms,
+  removeSavedFarm,
+  saveFarm,
+  SAVED_FARMS_CHANGE_EVENT,
+} from '@/lib/saved-farms';
 
 const API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api/v1';
 
@@ -129,8 +136,9 @@ export default function PublicFarmerProfilePage() {
   const [retryCount, setRetryCount] = useState(0);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('');
+  const [isSaved, setIsSaved] = useState(false);
   const { addToCart } = useCart();
-  const { success } = useToast();
+  const { success, error: showError } = useToast();
 
   const fetchStoreProducts = useCallback(async (signal: AbortSignal) => {
     setLoading(true);
@@ -168,6 +176,28 @@ export default function PublicFarmerProfilePage() {
     [products]
   );
   const recentlyHarvestedCount = products.filter(isRecentlyHarvested).length;
+
+  useEffect(() => {
+    if (!farmer) return;
+
+    const syncSavedState = () => {
+      try {
+        setIsSaved(getSavedFarms().some(savedFarm => savedFarm.id === id));
+      } catch (error) {
+        console.error('Failed to read saved farms:', error);
+        showError('Could not load your saved farms on this device.');
+      }
+    };
+
+    syncSavedState();
+    window.addEventListener(SAVED_FARMS_CHANGE_EVENT, syncSavedState);
+    window.addEventListener('storage', syncSavedState);
+    return () => {
+      window.removeEventListener(SAVED_FARMS_CHANGE_EVENT, syncSavedState);
+      window.removeEventListener('storage', syncSavedState);
+    };
+  }, [farmer, id, showError]);
+
   const filteredProducts = useMemo(() => {
     const normalizedQuery = searchQuery.trim().toLowerCase();
 
@@ -184,6 +214,27 @@ export default function PublicFarmerProfilePage() {
   const handleAddToCart = (product: Product) => {
     addToCart(product, 1);
     success(`${product.name} added to your cart.`);
+  };
+
+  const toggleSavedFarm = () => {
+    if (!farmer) return;
+
+    try {
+      if (isSaved) {
+        removeSavedFarm(id);
+        success(`${farmer.farmerName} removed from saved farms.`);
+      } else {
+        saveFarm({
+          id,
+          name: farmer.farmerName,
+          city: farmer.farmerCity || '',
+        });
+        success(`${farmer.farmerName} saved for later.`);
+      }
+    } catch (error) {
+      console.error('Failed to update saved farms:', error);
+      showError('Could not update your saved farms. Check your browser storage settings.');
+    }
   };
 
   if (loading) {
@@ -243,12 +294,21 @@ export default function PublicFarmerProfilePage() {
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             All farmers
           </Link>
-          <Link
-            href="/marketplace"
-            className="inline-flex min-h-11 items-center gap-2 rounded-lg px-2 font-semibold text-primary-700 transition-colors hover:text-primary-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:text-primary-400"
-          >
-            Shop all produce <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
+          <div className="flex flex-wrap items-center gap-2">
+            <Link
+              href="/farmers/saved"
+              className="inline-flex min-h-11 items-center gap-2 rounded-lg px-2 font-semibold text-foreground-secondary transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+            >
+              <Heart className="h-4 w-4" aria-hidden="true" />
+              Saved farms
+            </Link>
+            <Link
+              href="/marketplace"
+              className="inline-flex min-h-11 items-center gap-2 rounded-lg px-2 font-semibold text-primary-700 transition-colors hover:text-primary-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:text-primary-400"
+            >
+              Shop all produce <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
         </nav>
 
         <section className="relative isolate overflow-hidden rounded-[2rem] bg-[#1d3928] text-white">
@@ -287,6 +347,15 @@ export default function PublicFarmerProfilePage() {
               <p className="mt-6 max-w-2xl text-sm leading-7 text-white/80 sm:text-base">
                 A closer look at what this farm is growing and has ready to share. Browse the current harvest and find something fresh for your table.
               </p>
+              <button
+                type="button"
+                onClick={toggleSavedFarm}
+                aria-pressed={isSaved}
+                className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-full border border-white/30 bg-white/10 px-5 text-sm font-semibold text-white transition-colors hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              >
+                <Heart className={`h-4 w-4 ${isSaved ? 'fill-current' : ''}`} aria-hidden="true" />
+                {isSaved ? 'Saved farm' : 'Save this farm'}
+              </button>
             </div>
             <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:min-w-[300px]">
               <div className="rounded-2xl border border-white/15 bg-white/10 p-4 backdrop-blur">

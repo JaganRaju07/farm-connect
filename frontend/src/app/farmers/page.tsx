@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import axios from 'axios';
 import Link from 'next/link';
 import { useLocation } from '@/context/LocationContext';
-import { Sprout, MapPin, Search, ArrowLeft, Tractor, ShieldCheck } from 'lucide-react';
+import { Sprout, MapPin, Search, ArrowLeft, Tractor, ShieldCheck, Heart } from 'lucide-react';
 import FarmerStorefrontCard from '@/components/marketplace/FarmerStorefrontCard';
 import FarmerSpotlightCard from '@/components/marketplace/FarmerSpotlightCard';
 import Input from '@/components/ui/Input';
@@ -55,7 +55,7 @@ export default function FarmersDirectoryPage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         
         {/* ── Top Navigation Bar ── */}
-        <div className="flex items-center justify-between">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <Link 
             href="/marketplace" 
             className="inline-flex items-center gap-2 text-sm font-semibold text-foreground-secondary hover:text-foreground transition-colors"
@@ -64,13 +64,22 @@ export default function FarmersDirectoryPage() {
             Back to Marketplace
           </Link>
 
-          <Link
-            href="/farmer/register"
-            className="text-xs font-bold text-primary-700 dark:text-primary-400 hover:underline flex items-center gap-1.5"
-          >
-            <Tractor className="w-3.5 h-3.5" />
-            Are you a grower? Register here
-          </Link>
+          <div className="flex flex-wrap items-center gap-3">
+            <Link
+              href="/farmer/register"
+              className="text-xs font-bold text-primary-700 dark:text-primary-400 hover:underline flex items-center gap-1.5"
+            >
+              <Tractor className="w-3.5 h-3.5" />
+              Are you a grower? Register here
+            </Link>
+            <Link
+              href="/farmers/saved"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-lg px-2 text-xs font-bold text-primary-700 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:text-primary-400"
+            >
+              <Heart className="h-4 w-4" aria-hidden="true" />
+              Saved farms
+            </Link>
+          </div>
         </div>
 
         {/* ── Editorial Header ── */}
