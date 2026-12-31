@@ -1,0 +1,787 @@
+.page {
+  min-height: calc(100vh - 4rem);
+  overflow: hidden;
+  color: #233629;
+  background:
+    radial-gradient(ellipse at 75% 15%, rgb(226 232 206 / 60%), transparent 32rem),
+    #f6f5ee;
+}
+
+.hero {
+  position: relative;
+  max-width: 1440px;
+  min-height: calc(100vh - 4rem);
+  margin: 0 auto;
+  padding: 1.25rem clamp(1.25rem, 5vw, 5rem) 2rem;
+}
+
+.hero::before {
+  position: absolute;
+  top: 8rem;
+  right: -15rem;
+  width: 40rem;
+  height: 40rem;
+  border: 1px solid rgb(85 112 74 / 8%);
+  border-radius: 50%;
+  content: '';
+  pointer-events: none;
+}
+
+.hero::after {
+  position: absolute;
+  top: 11rem;
+  right: -12rem;
+  width: 34rem;
+  height: 34rem;
+  border: 1px solid rgb(85 112 74 / 7%);
+  border-radius: 50%;
+  content: '';
+  pointer-events: none;
+}
+
+.topline,
+.sceneLabel,
+.footerNote {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.topline {
+  position: relative;
+  z-index: 1;
+  min-height: 3rem;
+  border-bottom: 1px solid rgb(60 81 59 / 12%);
+}
+
+.backLink {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.55rem;
+  color: #536253;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+.backLink:hover {
+  color: #244a32;
+}
+
+.backLink:focus-visible,
+.actions a:focus-visible,
+.viewHarvest:focus-visible,
+.productState button:focus-visible,
+.productState a:focus-visible,
+.harvestPin:focus-visible {
+  outline: 2px solid #718a51;
+  outline-offset: 3px;
+}
+
+.edition,
+.sceneLabel,
+.panelEyebrow {
+  color: #7a856f;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+
+.edition span {
+  margin-left: 0.5rem;
+  color: #b9853e;
+}
+
+.heroGrid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  min-height: 36rem;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+  padding: clamp(2.5rem, 6vw, 5.5rem) 0 2.5rem;
+}
+
+.intro {
+  max-width: 34rem;
+  padding-bottom: 1rem;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: #647d4e;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+
+.liveDot {
+  width: 0.48rem;
+  height: 0.48rem;
+  border-radius: 50%;
+  background: #86a662;
+  box-shadow: 0 0 0 0.24rem rgb(134 166 98 / 14%);
+}
+
+.intro h1 {
+  margin: 1.35rem 0 0;
+  color: #243a2b;
+  font-family: var(--font-bricolage), Georgia, serif;
+  font-size: clamp(3rem, 6.1vw, 5.7rem);
+  font-weight: 600;
+  letter-spacing: -0.07em;
+  line-height: 0.99;
+}
+
+.intro h1 em {
+  color: #788f5a;
+  font-weight: 400;
+}
+
+.lede {
+  max-width: 30rem;
+  margin: 1.5rem 0 0;
+  color: #5b685b;
+  font-size: clamp(0.94rem, 1.3vw, 1.08rem);
+  line-height: 1.8;
+}
+
+.locationLine {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 1.35rem;
+  color: #657453;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: 2rem;
+}
+
+.primaryAction,
+.secondaryAction {
+  display: inline-flex;
+  min-height: 2.9rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.7rem 1.15rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease;
+}
+
+.primaryAction {
+  color: #f7f6ef;
+  background: #284b35;
+  box-shadow: 0 0.5rem 1.2rem rgb(40 75 53 / 14%);
+}
+
+.primaryAction:hover {
+  background: #1f3f2c;
+  transform: translateY(-2px);
+}
+
+.secondaryAction {
+  border: 1px solid #cbd2c1;
+  color: #3e5540;
+  background: rgb(255 255 255 / 28%);
+}
+
+.secondaryAction:hover {
+  border-color: #9baa8c;
+  background: rgb(255 255 255 / 72%);
+}
+
+.sceneWrap {
+  position: relative;
+  width: 100%;
+  max-width: 660px;
+  margin-left: auto;
+}
+
+.sceneLabel {
+  position: relative;
+  z-index: 2;
+  padding: 0 0.35rem 0.5rem;
+  font-size: 0.58rem;
+}
+
+.sceneIndex {
+  color: #a1a48f;
+  font-family: var(--font-geist-mono), monospace;
+  letter-spacing: 0.08em;
+}
+
+.scene {
+  position: relative;
+  aspect-ratio: 1.13;
+  isolation: isolate;
+  perspective: 1000px;
+}
+
+.sceneGlow {
+  position: absolute;
+  inset: 12% 8% 6%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgb(195 207 159 / 42%), rgb(195 207 159 / 0%) 68%);
+  filter: blur(1.2rem);
+}
+
+.fieldArt {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 1.4rem 1.2rem rgb(31 56 34 / 10%));
+  animation: atlas-float 8s ease-in-out infinite;
+}
+
+.harvestPin {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  max-width: 10.4rem;
+  min-height: 3.25rem;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.38rem 0.65rem 0.38rem 0.4rem;
+  border: 1px solid rgb(255 255 255 / 84%);
+  border-radius: 1rem;
+  color: #314636;
+  background: rgb(250 250 242 / 92%);
+  box-shadow: 0 0.7rem 1.5rem rgb(37 55 35 / 14%), inset 0 1px 0 white;
+  cursor: pointer;
+  text-align: left;
+  transform: translateZ(30px);
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+  backdrop-filter: blur(10px);
+}
+
+.harvestPin:hover,
+.pinSelected {
+  border-color: #9eaf83;
+  box-shadow: 0 0.9rem 1.8rem rgb(37 55 35 / 18%), inset 0 1px 0 white;
+  transform: translateY(-3px) translateZ(40px);
+}
+
+.pin1 {
+  top: 39%;
+  left: 3%;
+}
+
+.pin2 {
+  top: 13%;
+  left: 43%;
+}
+
+.pin3 {
+  top: 48%;
+  right: 0;
+}
+
+.pinIcon {
+  display: grid;
+  width: 2.15rem;
+  height: 2.15rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 0.75rem;
+  color: #e8f0d7;
+  background: linear-gradient(145deg, #668a57, #315c3e);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 38%), 0 0.25rem 0.5rem rgb(41 70 42 / 20%);
+}
+
+.pin2 .pinIcon {
+  color: #6b5228;
+  background: linear-gradient(145deg, #f3dc8e, #d7ad4d);
+}
+
+.pin3 .pinIcon {
+  color: #f7eee3;
+  background: linear-gradient(145deg, #dc9366, #a9553c);
+}
+
+.pinText {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.12rem;
+}
+
+.pinText strong,
+.pinText small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pinText strong {
+  max-width: 7rem;
+  font-size: 0.68rem;
+  font-weight: 750;
+}
+
+.pinText small {
+  color: #788273;
+  font-size: 0.58rem;
+}
+
+.sceneEmpty,
+.sceneLoading {
+  position: absolute;
+  z-index: 2;
+  top: 48%;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid rgb(255 255 255 / 84%);
+  border-radius: 1rem;
+  color: #496044;
+  background: rgb(250 250 242 / 92%);
+  box-shadow: 0 0.7rem 1.5rem rgb(37 55 35 / 12%);
+  font-size: 0.7rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+  backdrop-filter: blur(10px);
+}
+
+.sceneEmpty svg {
+  color: #718e53;
+}
+
+.sceneLoading {
+  top: auto;
+  bottom: 4%;
+  left: 50%;
+  color: #63725d;
+  font-size: 0.65rem;
+}
+
+.loadingDot {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: #8ca86b;
+  animation: atlas-pulse 1.2s ease-in-out infinite;
+}
+
+.sceneCaption {
+  margin: -0.4rem 0 0;
+  color: #7e8677;
+  font-size: 0.65rem;
+  text-align: right;
+}
+
+.harvestPanel {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(13rem, 0.7fr) minmax(0, 1.3fr);
+  align-items: center;
+  gap: 2rem;
+  padding: 1.65rem 1.8rem;
+  border: 1px solid rgb(63 83 61 / 12%);
+  border-radius: 1.5rem;
+  background: rgb(255 255 252 / 74%);
+  box-shadow: 0 1rem 2.5rem rgb(31 56 34 / 5%);
+  backdrop-filter: blur(10px);
+}
+
+.panelEyebrow {
+  font-size: 0.55rem;
+  letter-spacing: 0.13em;
+}
+
+.panelIntro h2 {
+  margin: 0.45rem 0 0;
+  color: #2b4030;
+  font-family: var(--font-bricolage), Georgia, serif;
+  font-size: 1.45rem;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+
+.panelIntro p {
+  margin: 0.4rem 0 0;
+  color: #727d6d;
+  font-size: 0.72rem;
+  line-height: 1.6;
+}
+
+.harvestCard {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 0.9rem;
+  min-width: 0;
+  padding: 0.8rem;
+  border: 1px solid #e6e8df;
+  border-radius: 1.1rem;
+  background: #fbfbf7;
+}
+
+.harvestMark {
+  display: grid;
+  width: 2.7rem;
+  height: 2.7rem;
+  place-items: center;
+  border-radius: 0.9rem;
+  color: #557749;
+  background: #eaf0e1;
+}
+
+.harvestInfo {
+  min-width: 0;
+}
+
+.harvestCategory {
+  color: #758b5c;
+  font-size: 0.55rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.harvestInfo h3 {
+  overflow: hidden;
+  margin: 0.08rem 0;
+  color: #2d4031;
+  font-size: 0.9rem;
+  font-weight: 750;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.harvestInfo p {
+  overflow: hidden;
+  margin: 0;
+  color: #7d8679;
+  font-size: 0.62rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.harvestPrice {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  white-space: nowrap;
+}
+
+.harvestPrice strong {
+  color: #36583c;
+  font-size: 0.9rem;
+}
+
+.harvestPrice span {
+  color: #859080;
+  font-size: 0.6rem;
+}
+
+.viewHarvest,
+.productState a,
+.productState button {
+  display: inline-flex;
+  min-height: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid #d5dccd;
+  border-radius: 999px;
+  color: #3c5a3f;
+  background: transparent;
+  font-size: 0.62rem;
+  font-weight: 750;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.viewHarvest:hover,
+.productState a:hover,
+.productState button:hover {
+  border-color: #9eaf83;
+  background: #f0f3e9;
+}
+
+.productState {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 4rem;
+  padding: 0.75rem 1rem;
+  border: 1px dashed #cfd7c5;
+  border-radius: 1rem;
+  color: #6c7966;
+  font-size: 0.72rem;
+}
+
+.productState p {
+  margin: 0;
+}
+
+.productState button {
+  cursor: pointer;
+}
+
+.footerNote {
+  gap: 1rem;
+  padding: 1.2rem 0 0.3rem;
+  color: #8b9385;
+  font-size: 0.62rem;
+}
+
+.footerNote span:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: #657c55;
+  font-weight: 700;
+}
+
+:global(.dark) .page {
+  color: #edf0e7;
+  background:
+    radial-gradient(ellipse at 75% 15%, rgb(79 104 67 / 20%), transparent 32rem),
+    #101b17;
+}
+
+:global(.dark) .backLink,
+:global(.dark) .lede,
+:global(.dark) .locationLine,
+:global(.dark) .sceneCaption,
+:global(.dark) .panelIntro p,
+:global(.dark) .footerNote {
+  color: #aeb9a8;
+}
+
+:global(.dark) .intro h1,
+:global(.dark) .panelIntro h2 {
+  color: #edf0e7;
+}
+
+:global(.dark) .hero::before,
+:global(.dark) .hero::after {
+  border-color: rgb(207 221 185 / 7%);
+}
+
+:global(.dark) .topline {
+  border-color: rgb(207 221 185 / 12%);
+}
+
+:global(.dark) .harvestPanel {
+  border-color: rgb(207 221 185 / 12%);
+  background: rgb(23 35 27 / 82%);
+}
+
+:global(.dark) .harvestCard {
+  border-color: rgb(207 221 185 / 12%);
+  background: #1b2a20;
+}
+
+:global(.dark) .harvestInfo h3 {
+  color: #edf0e7;
+}
+
+:global(.dark) .harvestInfo p,
+:global(.dark) .harvestPrice span {
+  color: #aeb9a8;
+}
+
+:global(.dark) .harvestPrice strong {
+  color: #c8dda7;
+}
+
+:global(.dark) .harvestMark {
+  color: #d3e2be;
+  background: #2b3c2c;
+}
+
+:global(.dark) .viewHarvest,
+:global(.dark) .productState a,
+:global(.dark) .productState button {
+  border-color: rgb(207 221 185 / 22%);
+  color: #d3e2be;
+}
+
+:global(.dark) .viewHarvest:hover,
+:global(.dark) .productState a:hover,
+:global(.dark) .productState button:hover {
+  background: rgb(207 221 185 / 8%);
+}
+
+@keyframes atlas-float {
+  0%,
+  100% {
+    transform: translateY(0) rotateX(0deg);
+  }
+  50% {
+    transform: translateY(-0.45rem) rotateX(1deg);
+  }
+}
+
+@keyframes atlas-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 900px) {
+  .heroGrid {
+    min-height: 0;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding: 3rem 0 2rem;
+  }
+
+  .intro {
+    max-width: 44rem;
+  }
+
+  .sceneWrap {
+    width: min(100%, 38rem);
+    margin: 0 auto;
+  }
+
+  .harvestPanel {
+    grid-template-columns: 1fr;
+    gap: 1.1rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .hero {
+    padding-right: 1rem;
+    padding-left: 1rem;
+  }
+
+  .edition {
+    font-size: 0.53rem;
+  }
+
+  .heroGrid {
+    gap: 1.6rem;
+    padding-top: 2.5rem;
+  }
+
+  .intro h1 {
+    font-size: clamp(3rem, 13vw, 4.5rem);
+  }
+
+  .scene {
+    aspect-ratio: 0.98;
+  }
+
+  .harvestPin {
+    max-width: 8.5rem;
+    min-height: 2.8rem;
+    gap: 0.35rem;
+    padding: 0.3rem 0.45rem 0.3rem 0.3rem;
+  }
+
+  .pin1 {
+    top: 43%;
+    left: -1%;
+  }
+
+  .pin2 {
+    top: 8%;
+    left: 40%;
+  }
+
+  .pin3 {
+    top: 52%;
+    right: -1%;
+  }
+
+  .pinIcon {
+    width: 1.8rem;
+    height: 1.8rem;
+  }
+
+  .pinText strong {
+    max-width: 5.8rem;
+    font-size: 0.6rem;
+  }
+
+  .pinText small {
+    font-size: 0.52rem;
+  }
+
+  .sceneCaption {
+    margin-top: 0.2rem;
+    font-size: 0.58rem;
+    text-align: left;
+  }
+
+  .harvestPanel {
+    gap: 1rem;
+    padding: 1.2rem;
+  }
+
+  .harvestCard {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 0.65rem;
+  }
+
+  .harvestMark {
+    width: 2.3rem;
+    height: 2.3rem;
+  }
+
+  .harvestPrice {
+    grid-column: 2;
+    align-items: flex-start;
+  }
+
+  .viewHarvest {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+
+  .footerNote {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.65rem;
+    padding-top: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fieldArt,
+  .loadingDot {
+    animation: none;
+  }
+
+  .primaryAction,
+  .secondaryAction,
+  .harvestPin {
+    transition: none;
+  }
+}
