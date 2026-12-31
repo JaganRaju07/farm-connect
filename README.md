@@ -58,6 +58,7 @@ Traditional agricultural supply chains introduce intermediary costs and delays:
 - ✅ **Saved Farms** — Bookmark local growers and revisit their current listings
 - ✅ **In-Season Discovery** — Browse in-stock local harvests, with recently harvested produce surfaced first
 - ✅ **Harvest-to-Table Recipes** — Find recipe ideas from available produce and add matching ingredients to the cart
+- ✅ **Build Your Farm Basket** — Choose available local produce, see a live basket total, and add selections to the cart together
 - ✅ **Proximity Search** — Filter by distance using Haversine algorithm
 - ✅ **Product Details** — View farmer info, organic status, harvest date, and stock
 - ✅ **Interactive Map** — Visualize farm locations and product distance

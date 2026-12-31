@@ -101,6 +101,9 @@ export default function HomePage() {
             <Link className="transition-colors hover:text-[#1f4933] dark:hover:text-white" href="/farmers">
               Meet the farmers
             </Link>
+            <Link className="transition-colors hover:text-[#1f4933] dark:hover:text-white" href="/basket">
+              Build a basket
+            </Link>
             <Link className="transition-colors hover:text-[#1f4933] dark:hover:text-white" href="/farmer/register">
               Grow with us
             </Link>
@@ -152,7 +155,7 @@ export default function HomePage() {
             care to what lands on your table.
           </p>
 
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Link
               href="/marketplace"
               className="inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-[#1f4933] px-6 py-3.5 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5 hover:bg-[#173a28] dark:bg-[#d5e6bd] dark:text-[#1c3425] dark:hover:bg-[#c5dba4]"
@@ -164,6 +167,12 @@ export default function HomePage() {
               className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[#cbd1c4] px-6 py-3.5 text-sm font-semibold text-[#35463a] transition-colors hover:bg-white dark:border-white/20 dark:text-[#e3e8df] dark:hover:bg-white/5"
             >
               Get to know your farmers
+            </Link>
+            <Link
+              href="/basket"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[#cbd1c4] px-6 py-3.5 text-sm font-semibold text-[#35463a] transition-colors hover:bg-white dark:border-white/20 dark:text-[#e3e8df] dark:hover:bg-white/5"
+            >
+              Build a farm basket
             </Link>
           </div>
 
