@@ -17,6 +17,7 @@ import { useLocation } from '@/context/LocationContext';
 import ThemeToggle from '@/components/layout/ThemeToggle';
 import SeasonalHarvestSection from '@/components/home/SeasonalHarvestSection';
 import HarvestRecipeSection from '@/components/home/HarvestRecipeSection';
+import FarmFresh3DAccent from '@/components/home/FarmFresh3DAccent';
 
 interface NearbyFarmer {
   id: string | number;
@@ -100,6 +101,9 @@ export default function HomePage() {
             </Link>
             <Link className="transition-colors hover:text-[#1f4933] dark:hover:text-white" href="/farmers">
               Meet the farmers
+            </Link>
+            <Link className="transition-colors hover:text-[#1f4933] dark:hover:text-white" href="/harvest-atlas">
+              Harvest Atlas
             </Link>
             <Link className="transition-colors hover:text-[#1f4933] dark:hover:text-white" href="/basket">
               Build a basket
@@ -201,6 +205,7 @@ export default function HomePage() {
               className="object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#10190f]/65 via-transparent to-transparent" />
+            <FarmFresh3DAccent />
             <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 text-white sm:p-8">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/75">From nearby fields</p>
