@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import axios from 'axios';
 import Link from 'next/link';
-import { ArrowLeft, ArrowRight, Leaf, MapPin, Sprout } from 'lucide-react';
+import { ArrowRight, Leaf, MapPin, Sprout } from 'lucide-react';
 import { useLocation } from '@/context/LocationContext';
 import type { Product } from '@/lib/api/products';
 import styles from './HarvestAtlasExperience.module.css';
@@ -162,13 +162,9 @@ export default function HarvestAtlasExperience() {
   const areaName = selectedProduct?.farmerCity || 'your local farms';
 
   return (
-    <main className={styles.page}>
+    <section className={styles.page} aria-labelledby="harvest-atlas-title">
       <section className={styles.hero}>
         <div className={styles.topline}>
-          <Link href="/" className={styles.backLink}>
-            <ArrowLeft size={16} aria-hidden="true" />
-            Back to Farm Connect
-          </Link>
           <span className={styles.edition}>FIELD NOTES <span>01</span></span>
         </div>
 
@@ -178,7 +174,7 @@ export default function HarvestAtlasExperience() {
               <span className={styles.liveDot} />
               A LIVING HARVEST ATLAS
             </div>
-            <h1>
+            <h1 id="harvest-atlas-title">
               Good things grow
               <br />
               <em>close to home.</em>
@@ -306,6 +302,6 @@ export default function HarvestAtlasExperience() {
           <span>Live product availability · Illustrated scene is not a geographic map</span>
         </div>
       </section>
-    </main>
+    </section>
   );
 }

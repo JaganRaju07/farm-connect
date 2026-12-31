@@ -18,6 +18,7 @@ import ThemeToggle from '@/components/layout/ThemeToggle';
 import SeasonalHarvestSection from '@/components/home/SeasonalHarvestSection';
 import HarvestRecipeSection from '@/components/home/HarvestRecipeSection';
 import FarmFresh3DAccent from '@/components/home/FarmFresh3DAccent';
+import HarvestAtlasExperience from '@/components/harvest-atlas/HarvestAtlasExperience';
 
 interface NearbyFarmer {
   id: string | number;
@@ -101,9 +102,6 @@ export default function HomePage() {
             </Link>
             <Link className="transition-colors hover:text-[#1f4933] dark:hover:text-white" href="/farmers">
               Meet the farmers
-            </Link>
-            <Link className="transition-colors hover:text-[#1f4933] dark:hover:text-white" href="/harvest-atlas">
-              Harvest Atlas
             </Link>
             <Link className="transition-colors hover:text-[#1f4933] dark:hover:text-white" href="/basket">
               Build a basket
@@ -261,6 +259,7 @@ export default function HomePage() {
 
       <SeasonalHarvestSection />
       <HarvestRecipeSection />
+      <HarvestAtlasExperience />
 
       <section className="bg-[#1d3928] py-16 text-[#f4f1e7] dark:bg-[#19291e] sm:py-20">
         <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-end lg:px-12">

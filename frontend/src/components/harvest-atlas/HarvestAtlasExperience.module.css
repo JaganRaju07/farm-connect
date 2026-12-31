@@ -1,6 +1,9 @@
 .page {
-  min-height: calc(100vh - 4rem);
+  width: 100%;
   overflow: hidden;
+  margin: 0 auto;
+  border-top: 1px solid rgb(60 81 59 / 12%);
+  border-bottom: 1px solid rgb(60 81 59 / 12%);
   color: #233629;
   background:
     radial-gradient(ellipse at 75% 15%, rgb(226 232 206 / 60%), transparent 32rem),
@@ -9,10 +12,10 @@
 
 .hero {
   position: relative;
-  max-width: 1440px;
-  min-height: calc(100vh - 4rem);
+  max-width: 1280px;
+  min-height: 0;
   margin: 0 auto;
-  padding: 1.25rem clamp(1.25rem, 5vw, 5rem) 2rem;
+  padding: 1.25rem clamp(1.25rem, 5vw, 5rem) 1.5rem;
 }
 
 .hero::before {
@@ -98,11 +101,11 @@
   position: relative;
   z-index: 1;
   display: grid;
-  min-height: 36rem;
+  min-height: 0;
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   align-items: center;
   gap: clamp(2rem, 5vw, 5rem);
-  padding: clamp(2.5rem, 6vw, 5.5rem) 0 2.5rem;
+  padding: clamp(1.75rem, 4vw, 3.25rem) 0 1.5rem;
 }
 
 .intro {
@@ -561,6 +564,7 @@
 
 :global(.dark) .page {
   color: #edf0e7;
+  border-color: rgb(207 221 185 / 12%);
   background:
     radial-gradient(ellipse at 75% 15%, rgb(79 104 67 / 20%), transparent 32rem),
     #101b17;
@@ -654,7 +658,6 @@
 
 @media (max-width: 900px) {
   .heroGrid {
-    min-height: 0;
     grid-template-columns: 1fr;
     gap: 2rem;
     padding: 3rem 0 2rem;
