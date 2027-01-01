@@ -162,7 +162,7 @@ export default function HarvestAtlasExperience() {
   const areaName = selectedProduct?.farmerCity || 'your local farms';
 
   return (
-    <section className={styles.page} aria-labelledby="harvest-atlas-title">
+    <section className={`${styles.page} home-atlas`} aria-labelledby="harvest-atlas-title">
       <section className={styles.hero}>
         <div className={styles.topline}>
           <span className={styles.edition}>FIELD NOTES <span>01</span></span>

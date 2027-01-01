@@ -103,23 +103,23 @@ function RecipeCard({
           onError={() => setImageSrc('/images/placeholder-product.jpg')}
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#142017]/75 to-transparent" />
-        <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-5 text-white">
+        <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6 text-white">
           <span className="font-display text-2xl font-semibold tracking-tight">{recipe.title}</span>
-          <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-white/15 px-3 py-1.5 text-xs font-semibold backdrop-blur">
+          <span className="inline-flex shrink-0 items-center gap-2 rounded-full bg-white/15 px-4 py-2 text-xs font-semibold backdrop-blur">
             <Clock3 className="h-3.5 w-3.5" aria-hidden="true" />
             {recipe.prepTime}
           </span>
         </div>
       </div>
-      <div className="p-5">
+      <div className="p-6">
         <p className="text-sm leading-6 text-[#687267] dark:text-[#bdc8bc]">{recipe.description}</p>
-        <div className="mt-5">
+        <div className="mt-6">
           <h3 className="text-xs font-bold uppercase tracking-[0.14em] text-[#718a51] dark:text-[#b5ce8b]">
             Ingredients from nearby farms
           </h3>
-          <ul className="mt-3 space-y-2">
+          <ul className="mt-4 space-y-2">
             {matches.map(({ ingredient, product }) => (
-              <li key={ingredient.label} className="flex items-center justify-between gap-3 text-sm">
+              <li key={ingredient.label} className="flex items-center justify-between gap-4 text-sm">
                 {product ? (
                   <Link
                     href={`/product/${product.id}`}
@@ -141,7 +141,7 @@ function RecipeCard({
           type="button"
           onClick={() => onAddIngredients(availableProducts)}
           disabled={availableProducts.length === 0}
-          className="mt-5 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-[#1f4933] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#173a28] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#718a51] disabled:cursor-not-allowed disabled:opacity-50 dark:bg-[#d5e6bd] dark:text-[#1c3425] dark:hover:bg-[#c5dba4]"
+          className="mt-6 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-[#1f4933] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#173a28] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#718a51] disabled:cursor-not-allowed disabled:opacity-50 dark:bg-[#d5e6bd] dark:text-[#1c3425] dark:hover:bg-[#c5dba4]"
         >
           <ShoppingBasket className="h-4 w-4" aria-hidden="true" />
           Add one of each available ingredient
@@ -216,14 +216,14 @@ export default function HarvestRecipeSection() {
 
   return (
     <section className="bg-[#efeee6] py-16 dark:bg-[#16221a] sm:py-20" aria-labelledby="harvest-recipes-title">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+      <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
         <div className="mb-8 flex flex-col gap-4 sm:mb-10 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-[#718a51] dark:text-[#b5ce8b]">
               <ChefHat className="h-4 w-4" aria-hidden="true" />
               From harvest to table
             </p>
-            <h2 id="harvest-recipes-title" className="mt-3 font-display text-3xl font-semibold tracking-[-0.04em] sm:text-4xl">
+            <h2 id="harvest-recipes-title" className="mt-4 font-display text-3xl font-semibold tracking-[-0.04em] sm:text-4xl">
               Cook something local.
             </h2>
             <p className="mt-2 max-w-xl text-sm leading-6 text-[#687267] dark:text-[#bdc8bc]">
@@ -232,14 +232,14 @@ export default function HarvestRecipeSection() {
           </div>
           <Link
             href="/marketplace"
-            className="inline-flex min-h-11 items-center gap-2 self-start text-sm font-semibold text-[#385a3c] hover:gap-3 dark:text-[#c8dda7] sm:self-auto"
+            className="inline-flex min-h-11 items-center gap-2 self-start text-sm font-semibold text-[#385a3c] hover:gap-4 dark:text-[#c8dda7] sm:self-auto"
           >
             Explore the marketplace <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>
 
         {loading || locationLoading ? (
-          <div className="grid gap-5 md:grid-cols-3" role="status" aria-label="Loading recipes with local ingredients">
+          <div className="grid gap-6 md:grid-cols-3" role="status" aria-label="Loading recipes with local ingredients">
             {[0, 1, 2].map(item => (
               <div key={item} className="h-[510px] animate-pulse rounded-3xl bg-white/60 dark:bg-white/10" />
             ))}
@@ -250,13 +250,13 @@ export default function HarvestRecipeSection() {
             <button
               type="button"
               onClick={() => setRetryCount(count => count + 1)}
-              className="mt-3 inline-flex min-h-11 items-center font-semibold text-[#385a3c] underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#718a51] dark:text-[#c8dda7]"
+              className="mt-4 inline-flex min-h-11 items-center font-semibold text-[#385a3c] underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#718a51] dark:text-[#c8dda7]"
             >
               Try again
             </button>
           </div>
         ) : (
-          <div className="grid gap-5 md:grid-cols-3">
+          <div className="grid gap-6 md:grid-cols-3">
             {recipeMatches.map(({ recipe, matches }) => (
               <RecipeCard
                 key={recipe.title}

@@ -81,13 +81,13 @@ export default function HomePage() {
     role === 'farmer' ? '/farmer/dashboard' : role === 'admin' ? '/admin/dashboard' : '/marketplace';
 
   return (
-    <main className="overflow-hidden bg-[#f7f6f1] text-[#1d2b22] dark:bg-[#101b17] dark:text-[#f3f2e9]">
+    <main className="home-page overflow-hidden bg-[#f7f6f1] text-[#1d2b22] dark:bg-[#101b17] dark:text-[#f3f2e9]">
       <header className="relative z-10 border-b border-[#e6e3d8] bg-[#f7f6f1]/95 dark:border-white/10 dark:bg-[#101b17]/95">
         <nav
-          className="mx-auto flex min-h-[76px] max-w-7xl items-center justify-between gap-5 px-5 sm:px-8 lg:px-12"
+          className="mx-auto flex min-h-[76px] max-w-7xl items-center justify-between gap-6 px-6 sm:px-8 lg:px-12"
           aria-label="Main navigation"
         >
-          <Link href="/" className="flex items-center gap-2.5" aria-label="Farm Connect home">
+          <Link href="/" className="flex items-center gap-2" aria-label="Farm Connect home">
             <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#1f4933] text-[#e8f0d7] dark:bg-[#d5e6bd] dark:text-[#1c3425]">
               <Sprout className="h-5 w-5" aria-hidden="true" />
             </span>
@@ -111,7 +111,7 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="flex items-center gap-2 sm:gap-3">
+          <div className="flex items-center gap-2 sm:gap-4">
             <ThemeToggle />
             {isAuthenticated ? (
               <Link
@@ -140,9 +140,9 @@ export default function HomePage() {
         </nav>
       </header>
 
-      <section className="mx-auto grid max-w-7xl items-center gap-10 px-5 pb-14 pt-12 sm:px-8 sm:pb-20 sm:pt-16 lg:grid-cols-[1.02fr_0.98fr] lg:gap-14 lg:px-12 lg:pb-24 lg:pt-20">
+      <section className="home-hero mx-auto grid max-w-7xl items-center gap-10 px-6 pb-16 pt-16 sm:px-8 sm:pb-20 sm:pt-16 lg:grid-cols-[1.02fr_0.98fr] lg:gap-14 lg:px-12 lg:pb-24 lg:pt-20">
         <div className="max-w-2xl">
-          <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-[#d6ddc9] bg-[#edf0e5] px-3.5 py-2 text-xs font-semibold tracking-wide text-[#36553b] dark:border-[#52664c] dark:bg-[#1d2a20] dark:text-[#d4e3bf]">
+          <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-[#d6ddc9] bg-[#edf0e5] px-4 py-2 text-xs font-semibold tracking-wide text-[#36553b] dark:border-[#52664c] dark:bg-[#1d2a20] dark:text-[#d4e3bf]">
             <span className="h-2 w-2 rounded-full bg-[#779d58]" aria-hidden="true" />
             GOOD FOOD, GROWN A LITTLE CLOSER
           </div>
@@ -152,33 +152,33 @@ export default function HomePage() {
             <br />
             of <span className="font-normal italic text-[#708b50] dark:text-[#b5ce8b]">groceries.</span>
           </h1>
-          <p className="mt-7 max-w-lg text-base leading-7 text-[#59645a] dark:text-[#c0c9bd] sm:text-lg sm:leading-8">
+          <p className="mt-8 max-w-lg text-base leading-7 text-[#59645a] dark:text-[#c0c9bd] sm:text-lg sm:leading-8">
             Meet the people who grow your food. Find fresh, local harvests and bring a little more
             care to what lands on your table.
           </p>
 
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap">
             <Link
               href="/marketplace"
-              className="inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-[#1f4933] px-6 py-3.5 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5 hover:bg-[#173a28] dark:bg-[#d5e6bd] dark:text-[#1c3425] dark:hover:bg-[#c5dba4]"
+              className="inline-flex min-h-12 items-center justify-center gap-4 rounded-full bg-[#1f4933] px-6 py-4 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5 hover:bg-[#173a28] dark:bg-[#d5e6bd] dark:text-[#1c3425] dark:hover:bg-[#c5dba4]"
             >
               Explore the marketplace <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
             <Link
               href="/farmers"
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[#cbd1c4] px-6 py-3.5 text-sm font-semibold text-[#35463a] transition-colors hover:bg-white dark:border-white/20 dark:text-[#e3e8df] dark:hover:bg-white/5"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[#cbd1c4] px-6 py-4 text-sm font-semibold text-[#35463a] transition-colors hover:bg-white dark:border-white/20 dark:text-[#e3e8df] dark:hover:bg-white/5"
             >
               Get to know your farmers
             </Link>
             <Link
               href="/basket"
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[#cbd1c4] px-6 py-3.5 text-sm font-semibold text-[#35463a] transition-colors hover:bg-white dark:border-white/20 dark:text-[#e3e8df] dark:hover:bg-white/5"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[#cbd1c4] px-6 py-4 text-sm font-semibold text-[#35463a] transition-colors hover:bg-white dark:border-white/20 dark:text-[#e3e8df] dark:hover:bg-white/5"
             >
               Build a farm basket
             </Link>
           </div>
 
-          <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-[#e3e0d5] pt-6 text-sm text-[#5b665b] dark:border-white/10 dark:text-[#c0c9bd]">
+          <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4 border-t border-[#e3e0d5] pt-6 text-sm text-[#5b665b] dark:border-white/10 dark:text-[#c0c9bd]">
             <span className="inline-flex items-center gap-2">
               <MapPin className="h-4 w-4 text-[#718a51]" aria-hidden="true" />
               {locationName ? `Around ${locationName}` : 'Rooted in your community'}
@@ -204,7 +204,7 @@ export default function HomePage() {
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#10190f]/65 via-transparent to-transparent" />
             <FarmFresh3DAccent />
-            <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 text-white sm:p-8">
+            <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6 text-white sm:p-8">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/75">From nearby fields</p>
                 <p className="mt-2 font-display text-2xl font-semibold tracking-tight sm:text-3xl">
@@ -220,14 +220,14 @@ export default function HomePage() {
               </Link>
             </div>
           </div>
-          <div className="absolute -left-2 top-7 rounded-2xl border border-white/70 bg-[#f7f6f1]/95 px-4 py-3 shadow-lg backdrop-blur dark:border-white/10 dark:bg-[#17231b]/95 sm:-left-8 sm:top-10">
-            <div className="flex items-center gap-3">
+          <div className="absolute -left-2 top-8 rounded-2xl border border-white/70 bg-[#f7f6f1]/95 px-4 py-4 shadow-lg backdrop-blur dark:border-white/10 dark:bg-[#17231b]/95 sm:-left-8 sm:top-10">
+            <div className="flex items-center gap-4">
               <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#e7eddb] text-[#547543] dark:bg-[#2a3a29] dark:text-[#c3d89f]">
                 <Leaf className="h-4 w-4" aria-hidden="true" />
               </span>
               <div>
                 <p className="text-xs font-bold text-[#273b2b] dark:text-[#f3f2e9]">Grown with care</p>
-                <p className="mt-0.5 text-[11px] text-[#687267] dark:text-[#bdc8bc]">Know where it comes from</p>
+                <p className="mt-2 text-[11px] text-[#687267] dark:text-[#bdc8bc]">Know where it comes from</p>
               </div>
             </div>
           </div>
@@ -235,21 +235,21 @@ export default function HomePage() {
       </section>
 
       <section className="border-y border-[#e5e2d7] bg-[#efeee6] dark:border-white/10 dark:bg-[#16221a]">
-        <div className="mx-auto grid max-w-7xl gap-8 px-5 py-9 sm:px-8 md:grid-cols-[1.1fr_2fr] md:items-center lg:px-12">
+        <div className="mx-auto grid max-w-7xl gap-8 px-6 py-8 sm:px-8 md:grid-cols-[1.1fr_2fr] md:items-center lg:px-12">
           <p className="font-display text-xl font-semibold leading-snug tracking-tight sm:text-2xl">
             A shorter journey from soil to supper.
           </p>
-          <div className="grid gap-5 sm:grid-cols-3">
+          <div className="grid gap-6 sm:grid-cols-3">
             {[
               ['01', 'Meet your grower', 'Know the people behind your food.'],
               ['02', 'Choose what is fresh', 'Browse harvests from farms nearby.'],
               ['03', 'Bring it home', 'Order directly through Farm Connect.'],
             ].map(([number, title, detail]) => (
-              <div key={number} className="flex gap-3 border-t border-[#d8d8ca] pt-4 dark:border-white/15 sm:border-l sm:border-t-0 sm:pl-5 sm:pt-0">
+              <div key={number} className="flex gap-4 border-t border-[#d8d8ca] pt-4 dark:border-white/15 sm:border-l sm:border-t-0 sm:pl-6 sm:pt-0">
                 <span className="font-mono text-[11px] text-[#7a8d5c]">{number}</span>
                 <div>
                   <h2 className="text-sm font-bold">{title}</h2>
-                  <p className="mt-1 text-xs leading-5 text-[#657064] dark:text-[#bdc8bc]">{detail}</p>
+                  <p className="mt-2 text-xs leading-5 text-[#657064] dark:text-[#bdc8bc]">{detail}</p>
                 </div>
               </div>
             ))}
@@ -262,7 +262,7 @@ export default function HomePage() {
       <HarvestAtlasExperience />
 
       <section className="bg-[#1d3928] py-16 text-[#f4f1e7] dark:bg-[#19291e] sm:py-20">
-        <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-end lg:px-12">
+        <div className="mx-auto grid max-w-7xl gap-8 px-6 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-end lg:px-12">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#c5d69f]">Your local food community</p>
             <h2 className="mt-4 max-w-xl font-display text-3xl font-semibold leading-tight tracking-[-0.045em] sm:text-5xl">
@@ -276,7 +276,7 @@ export default function HomePage() {
             </p>
             <Link
               href="/farmers"
-              className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-full bg-[#e5edcf] px-5 text-sm font-semibold text-[#203a29] transition-colors hover:bg-white"
+              className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-full bg-[#e5edcf] px-6 text-sm font-semibold text-[#203a29] transition-colors hover:bg-white"
             >
               Meet the growers <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
@@ -284,19 +284,19 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-24">
+      <section className="mx-auto max-w-7xl px-6 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-24">
         <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#718a51] dark:text-[#b5ce8b]">
               Around your neighbourhood
             </p>
-            <h2 className="mt-3 font-display text-3xl font-semibold tracking-[-0.04em] sm:text-4xl">
+            <h2 className="mt-4 font-display text-3xl font-semibold tracking-[-0.04em] sm:text-4xl">
               Farms worth knowing.
             </h2>
           </div>
           <Link
             href="/farmers"
-            className="inline-flex min-h-11 items-center gap-2 self-start text-sm font-semibold text-[#385a3c] hover:gap-3 dark:text-[#c8dda7] sm:self-auto"
+            className="inline-flex min-h-11 items-center gap-2 self-start text-sm font-semibold text-[#385a3c] hover:gap-4 dark:text-[#c8dda7] sm:self-auto"
           >
             All local farms <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
@@ -319,18 +319,18 @@ export default function HomePage() {
                 <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#e8eddf] text-[#547543] dark:bg-[#293a2b] dark:text-[#c3d89f]">
                   <Sprout className="h-5 w-5" aria-hidden="true" />
                 </span>
-                <div className="mt-5 flex items-start justify-between gap-3">
+                <div className="mt-6 flex items-start justify-between gap-4">
                   <div>
                     <h3 className="font-display text-xl font-semibold tracking-tight">{farmer.name}</h3>
-                    <p className="mt-1 flex items-center gap-1.5 text-sm text-[#687267] dark:text-[#bdc8bc]">
+                    <p className="mt-2 flex items-center gap-2 text-sm text-[#687267] dark:text-[#bdc8bc]">
                       <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
                       {farmer.city || 'Local farm'}
                     </p>
                   </div>
-                  <ArrowRight className="mt-1 h-4 w-4 shrink-0 text-[#708b50] transition-transform group-hover:translate-x-1 dark:text-[#b5ce8b]" aria-hidden="true" />
+                  <ArrowRight className="mt-2 h-4 w-4 shrink-0 text-[#708b50] transition-transform group-hover:translate-x-1 dark:text-[#b5ce8b]" aria-hidden="true" />
                 </div>
                 {typeof farmer.distance_km === 'number' && (
-                  <p className="mt-5 border-t border-[#e9e7dd] pt-4 text-xs font-medium text-[#687267] dark:border-white/10 dark:text-[#bdc8bc]">
+                  <p className="mt-6 border-t border-[#e9e7dd] pt-4 text-xs font-medium text-[#687267] dark:border-white/10 dark:text-[#bdc8bc]">
                     {farmer.distance_km.toFixed(1)} km from you
                   </p>
                 )}
@@ -338,7 +338,7 @@ export default function HomePage() {
             ))}
           </div>
         ) : (
-          <div className="flex flex-col items-start justify-between gap-5 rounded-3xl border border-[#e3e1d7] bg-white/60 p-6 sm:flex-row sm:items-center sm:p-8 dark:border-white/10 dark:bg-white/[0.03]">
+          <div className="flex flex-col items-start justify-between gap-6 rounded-3xl border border-[#e3e1d7] bg-white/60 p-6 sm:flex-row sm:items-center sm:p-8 dark:border-white/10 dark:bg-white/[0.03]">
             <div>
               <h3 className="font-display text-xl font-semibold">Your next favourite farm is out there.</h3>
               <p className="mt-2 max-w-xl text-sm leading-6 text-[#687267] dark:text-[#bdc8bc]">
@@ -347,7 +347,7 @@ export default function HomePage() {
             </div>
             <Link
               href="/farmers"
-              className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border border-[#cbd1c4] px-5 text-sm font-semibold hover:bg-white dark:border-white/20 dark:hover:bg-white/5"
+              className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border border-[#cbd1c4] px-6 text-sm font-semibold hover:bg-white dark:border-white/20 dark:hover:bg-white/5"
             >
               Explore farms <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
@@ -355,13 +355,13 @@ export default function HomePage() {
         )}
       </section>
 
-      <section className="px-5 pb-16 sm:px-8 sm:pb-20 lg:px-12">
-        <div className="mx-auto flex max-w-7xl flex-col gap-6 rounded-[2rem] bg-[#e9eddf] px-6 py-9 dark:bg-[#1d2b20] sm:flex-row sm:items-center sm:justify-between sm:px-10 sm:py-11 lg:px-14">
+      <section className="px-6 pb-16 sm:px-8 sm:pb-20 lg:px-12">
+        <div className="mx-auto flex max-w-7xl flex-col gap-6 rounded-[2rem] bg-[#e9eddf] px-6 py-8 dark:bg-[#1d2b20] sm:flex-row sm:items-center sm:justify-between sm:px-10 sm:py-12 lg:px-14">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#718a51] dark:text-[#b5ce8b]">
               For farmers and growers
             </p>
-            <h2 className="mt-3 max-w-2xl font-display text-2xl font-semibold tracking-[-0.035em] sm:text-3xl">
+            <h2 className="mt-4 max-w-2xl font-display text-2xl font-semibold tracking-[-0.035em] sm:text-3xl">
               Your harvest deserves a direct connection.
             </h2>
             <p className="mt-2 max-w-xl text-sm leading-6 text-[#59645a] dark:text-[#c0c9bd]">
@@ -378,14 +378,14 @@ export default function HomePage() {
       </section>
 
       <footer className="border-t border-[#e5e2d7] dark:border-white/10">
-        <div className="mx-auto flex max-w-7xl flex-col gap-6 px-5 py-8 text-sm sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-12">
+        <div className="mx-auto flex max-w-7xl flex-col gap-6 px-6 py-8 text-sm sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-12">
           <Link href="/" className="font-display text-base font-bold tracking-tight">
             farm<span className="text-[#748d54] dark:text-[#b5ce8b]">connect</span>
           </Link>
           <p className="text-xs text-[#687267] dark:text-[#bdc8bc]">
             A closer connection between local farms and your table.
           </p>
-          <div className="flex flex-wrap gap-x-5 gap-y-2 text-xs font-semibold text-[#576258] dark:text-[#c0c9bd]">
+          <div className="flex flex-wrap gap-x-6 gap-y-2 text-xs font-semibold text-[#576258] dark:text-[#c0c9bd]">
             <Link href="/marketplace" className="hover:text-[#1f4933] dark:hover:text-white">Marketplace</Link>
             <Link href="/farmers" className="hover:text-[#1f4933] dark:hover:text-white">Farmers</Link>
             <Link href="/farmer/login" className="hover:text-[#1f4933] dark:hover:text-white">Farmer sign in</Link>

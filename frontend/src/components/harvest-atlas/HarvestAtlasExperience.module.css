@@ -5,9 +5,7 @@
   border-top: 1px solid rgb(60 81 59 / 12%);
   border-bottom: 1px solid rgb(60 81 59 / 12%);
   color: #233629;
-  background:
-    radial-gradient(ellipse at 75% 15%, rgb(226 232 206 / 60%), transparent 32rem),
-    #f6f5ee;
+  background: #f7f6f1;
 }
 
 .hero {
@@ -240,8 +238,7 @@
   inset: 12% 8% 6%;
   z-index: -1;
   border-radius: 50%;
-  background: radial-gradient(ellipse, rgb(195 207 159 / 42%), rgb(195 207 159 / 0%) 68%);
-  filter: blur(1.2rem);
+  background: none;
 }
 
 .fieldArt {
@@ -305,18 +302,9 @@
   place-items: center;
   border-radius: 0.75rem;
   color: #e8f0d7;
-  background: linear-gradient(145deg, #668a57, #315c3e);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 38%), 0 0.25rem 0.5rem rgb(41 70 42 / 20%);
-}
-
-.pin2 .pinIcon {
-  color: #6b5228;
-  background: linear-gradient(145deg, #f3dc8e, #d7ad4d);
-}
-
-.pin3 .pinIcon {
-  color: #f7eee3;
-  background: linear-gradient(145deg, #dc9366, #a9553c);
+  color: #f7f6f1;
+  background: #648b4c;
+  box-shadow: none;
 }
 
 .pinText {
@@ -565,9 +553,7 @@
 :global(.dark) .page {
   color: #edf0e7;
   border-color: rgb(207 221 185 / 12%);
-  background:
-    radial-gradient(ellipse at 75% 15%, rgb(79 104 67 / 20%), transparent 32rem),
-    #101b17;
+  background: #101b17;
 }
 
 :global(.dark) .backLink,
@@ -786,5 +772,196 @@
   .secondaryAction,
   .harvestPin {
     transition: none;
+  }
+}
+
+.page {
+  max-width: 1200px;
+}
+
+.hero {
+  padding: 24px clamp(24px, 5vw, 80px);
+}
+
+.heroGrid {
+  gap: 48px;
+  padding: 32px 0 24px;
+}
+
+.intro {
+  padding-bottom: 8px;
+}
+
+.intro h1 {
+  margin-top: 32px;
+  font-size: clamp(48px, 6vw, 64px);
+  line-height: 1.05;
+}
+
+.lede {
+  margin-top: 24px;
+  font-size: 18px;
+}
+
+.locationLine {
+  gap: 8px;
+  margin-top: 24px;
+  font-size: 14px;
+}
+
+.actions {
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.primaryAction,
+.secondaryAction {
+  gap: 8px;
+  padding: 16px 24px;
+  font-size: 14px;
+}
+
+.sceneLabel {
+  padding: 0 8px 8px;
+}
+
+.harvestPin {
+  gap: 8px;
+  padding: 8px 16px 8px 8px;
+}
+
+.pinText {
+  gap: 8px;
+}
+
+.pinIcon,
+.harvestMark {
+  border-radius: 8px;
+}
+
+.sceneEmpty,
+.sceneLoading {
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 16px;
+}
+
+.sceneCaption {
+  margin: 0;
+}
+
+.backLink,
+.edition,
+.sceneLabel,
+.panelEyebrow,
+.eyebrow,
+.pinText small,
+.sceneEmpty,
+.sceneLoading,
+.sceneCaption,
+.harvestCategory,
+.harvestPrice span,
+.viewHarvest,
+.productState button,
+.footerNote {
+  font-size: 13px;
+}
+
+.backLink,
+.eyebrow,
+.viewHarvest,
+.productState button,
+.footerNote span:first-child {
+  gap: 8px;
+}
+
+.viewHarvest,
+.productState a,
+.productState button {
+  padding: 8px 16px;
+}
+
+.pinText strong,
+.harvestPrice strong,
+.productState {
+  font-size: 16px;
+}
+
+.harvestPanel {
+  gap: 32px;
+  padding: 24px;
+  border-radius: 16px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+}
+
+.panelIntro h2 {
+  margin-top: 8px;
+  font-size: 32px;
+}
+
+.panelIntro p {
+  margin-top: 8px;
+  font-size: 16px;
+}
+
+.harvestCard {
+  gap: 16px;
+  padding: 16px;
+  border-radius: 16px;
+}
+
+.harvestInfo h3 {
+  margin: 8px 0;
+  font-size: 24px;
+}
+
+.harvestInfo p {
+  font-size: 16px;
+}
+
+.productState {
+  gap: 16px;
+  padding: 16px;
+}
+
+.footerNote {
+  gap: 16px;
+  padding-top: 16px;
+}
+
+@media (max-width: 900px) {
+  .heroGrid {
+    gap: 32px;
+    padding: 32px 0 24px;
+  }
+}
+
+@media (max-width: 560px) {
+  .hero {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .heroGrid {
+    gap: 24px;
+    padding-top: 24px;
+  }
+
+  .intro h1 {
+    font-size: 48px;
+  }
+
+  .harvestPanel {
+    gap: 16px;
+    padding: 16px;
+  }
+
+  .harvestCard {
+    gap: 16px;
+  }
+
+  .footerNote {
+    gap: 16px;
+    padding-top: 16px;
   }
 }
